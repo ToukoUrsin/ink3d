@@ -1,0 +1,23 @@
+[
+ {
+  "name": "quality_l3c",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -4,
+   3
+  ]
+ }
+]

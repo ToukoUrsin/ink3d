@@ -1,0 +1,16 @@
+docs/umbilicus_handmade_check.py, 22.12.2026. Median distance (mm) to a hand-made axis over slices every 128 z; "reserved" = the slices
+of the reserved run (from its --zroi start). core = ink3d.umbilicus --method core, legacy = --method legacy.
+None of these six files was used to choose the settings of either method. Rule written before the run: core counts as a useful
+estimator if it is closer than legacy on at least 4 of 6 scrolls AND its median over the scrolls is at most 1.66 mm (the figure
+villa PR #2123 gives for vc_gen_umbilicus --uncrush 1.5 on its own 7 held-out scrolls; other slices and partly other scrolls,
+so a yardstick, not a paired comparison). Result: 5 of 6, but 2.57 mm. The rule is NOT met.
+
+PHerc0191 src PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr z 1968.0 18840.0 n 132 | core 5.86 mm legacy 5.75 mm | reserved n 50 core/legacy [5.708477936972448, 6.272432276228027]
+PHerc0257 src PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr z 1984.0 18176.0 n 127 | core 2.48 mm legacy 5.33 mm | reserved n 45 core/legacy [2.865305813413963, 4.327784089794397]
+PHerc0268 src PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr z 4992.0 13568.0 n 68 | core 10.51 mm legacy 10.65 mm | reserved n 30 core/legacy [7.928196244755801, 7.831090823700057]
+PHerc1218 src PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr z 1232.0 22064.0 n 163 | core 2.14 mm legacy 2.79 mm | reserved n 52 core/legacy [2.2126450749957467, 3.4796376257797554]
+PHerc1218_dopico src None z 32.0 23040.0 n 180 | core 0.69 mm legacy 2.65 mm | reserved n 60 core/legacy [0.8297607293909195, 3.6063118833294308]
+PHerc1447 src PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr z 1656.0 23064.0 n 168 | core 2.37 mm legacy 5.20 mm | reserved n 55 core/legacy [6.784227614665609, 4.8974218210777]
+PHerc1545 src PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr z 1584.0 20600.0 n 148 | core 2.65 mm legacy 4.93 mm | reserved n 52 core/legacy [2.4663077947082, 6.782211367948233]
+core closer than legacy on 5 of 6 ; median over scrolls core 2.57 legacy 5.27 mm
+reserved only: core closer on 4 of 6 ; median core 4.29 legacy 5.58 mm

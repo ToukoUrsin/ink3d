@@ -1,0 +1,25 @@
+{
+ "z_range": [
+  12642.39445678711,
+  16228.259807739258
+ ],
+ "crops": 0,
+ "sec_per_crop": null,
+ "points": 3563800,
+ "covered": 0.9441660587013861,
+ "config": {
+  "from_zarr": "/z/w00.zarr",
+  "mode": "entry",
+  "seamless": true,
+  "single_pass": true,
+  "crop": 256,
+  "step": 128,
+  "spacing_um": 9.366,
+  "entry": true
+ },
+ "pearson_point": 0.7354003239921016,
+ "pearson_max": 0.7016854686621965,
+ "pearson_mean": 0.7314070013424241,
+ "auc_vs_mesh_top15_max": 0.872493425705474,
+ "auc_vs_mesh_top15_mean": 0.8747712564880399
+}

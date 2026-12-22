@@ -1,0 +1,149 @@
+{
+ "note": "The 6 reserved scrolls without an official umbilicus: ink3d.umbilicus --method core (data/umb/estimated_core/, what data/reserved_manifest.json now uses) vs the legacy estimate (data/umb/estimated/, kept for the benchmarks). spread = median distance (level-0 voxels) of the slice's coherent sheet-normal lines from the axis (the tool's fit-quality number; warning level 700); 'reserved' = slices from the run's zroi start (floor(z_reserved_exact / 128) * 128) to the volume end. legacy_vs_core = recto-side agreement of the two axes on level-3 slices every 128 z in the reserved third (bench/umb_core.py reserved-agree). Hand-check images: docs/umb_check_<scroll>.png. Run ves-rel6-2 (REL6 job 2).",
+ "scrolls": {
+  "PHerc0191": {
+   "zroi": [
+    12544,
+    18977
+   ],
+   "core": {
+    "median_spread_reserved": 603.3,
+    "slices_reserved": 26,
+    "slices_above_700_reserved": 4,
+    "median_spread_volume": 572.3
+   },
+   "legacy": {
+    "median_spread_reserved": 579.5,
+    "slices_reserved": 26,
+    "slices_above_700_reserved": 4,
+    "median_spread_volume": 535.2
+   },
+   "legacy_vs_core_reserved": {
+    "agree_mean": 0.9861,
+    "agree_min": 0.9352,
+    "dist_median": 191.3,
+    "n_slices": 50
+   }
+  },
+  "PHerc0257": {
+   "zroi": [
+    12544,
+    18872
+   ],
+   "core": {
+    "median_spread_reserved": 632.5,
+    "slices_reserved": 23,
+    "slices_above_700_reserved": 7,
+    "median_spread_volume": 595.2
+   },
+   "legacy": {
+    "median_spread_reserved": 610.0,
+    "slices_reserved": 23,
+    "slices_above_700_reserved": 1,
+    "median_spread_volume": 551.8
+   },
+   "legacy_vs_core_reserved": {
+    "agree_mean": 0.9394,
+    "agree_min": 0.8316,
+    "dist_median": 345.8,
+    "n_slices": 45
+   }
+  },
+  "PHerc0268": {
+   "zroi": [
+    9856,
+    14833
+   ],
+   "core": {
+    "median_spread_reserved": 781.5,
+    "slices_reserved": 18,
+    "slices_above_700_reserved": 12,
+    "median_spread_volume": 963.2
+   },
+   "legacy": {
+    "median_spread_reserved": 756.8,
+    "slices_reserved": 18,
+    "slices_above_700_reserved": 12,
+    "median_spread_volume": 930.6
+   },
+   "legacy_vs_core_reserved": {
+    "agree_mean": 0.9872,
+    "agree_min": 0.8761,
+    "dist_median": 244.3,
+    "n_slices": 33
+   }
+  },
+  "PHerc1218": {
+   "zroi": [
+    15488,
+    23247
+   ],
+   "core": {
+    "median_spread_reserved": 755.0,
+    "slices_reserved": 28,
+    "slices_above_700_reserved": 17,
+    "median_spread_volume": 630.5
+   },
+   "legacy": {
+    "median_spread_reserved": 717.2,
+    "slices_reserved": 28,
+    "slices_above_700_reserved": 15,
+    "median_spread_volume": 587.8
+   },
+   "legacy_vs_core_reserved": {
+    "agree_mean": 0.9097,
+    "agree_min": 0.6435,
+    "dist_median": 425.4,
+    "n_slices": 58
+   }
+  },
+  "PHerc1447": {
+   "zroi": [
+    16128,
+    24297
+   ],
+   "core": {
+    "median_spread_reserved": 615.9,
+    "slices_reserved": 29,
+    "slices_above_700_reserved": 6,
+    "median_spread_volume": 595.9
+   },
+   "legacy": {
+    "median_spread_reserved": null,
+    "slices_reserved": 0,
+    "slices_above_700_reserved": null,
+    "median_spread_volume": null
+   },
+   "legacy_vs_core_reserved": {
+    "agree_mean": 0.9345,
+    "agree_min": 0.2529,
+    "dist_median": 241.9,
+    "n_slices": 60
+   }
+  },
+  "PHerc1545": {
+   "zroi": [
+    13952,
+    20961
+   ],
+   "core": {
+    "median_spread_reserved": 793.8,
+    "slices_reserved": 27,
+    "slices_above_700_reserved": 22,
+    "median_spread_volume": 703.4
+   },
+   "legacy": {
+    "median_spread_reserved": 693.2,
+    "slices_reserved": 27,
+    "slices_above_700_reserved": 12,
+    "median_spread_volume": 631.9
+   },
+   "legacy_vs_core_reserved": {
+    "agree_mean": 0.8497,
+    "agree_min": 0.569,
+    "dist_median": 541.9,
+    "n_slices": 53
+   }
+  }
+ }
+}

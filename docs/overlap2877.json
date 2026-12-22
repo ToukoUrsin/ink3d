@@ -1,0 +1,66 @@
+{
+ "20260220213127-w00": {
+  "points": 30905,
+  "kept": 12699,
+  "scored": 30905,
+  "ours_all": 0.8646876570781894,
+  "ours_kept": 0.8577451054258354,
+  "ours_point_all": 0.7755562416558393,
+  "ours_point_kept": 0.7527978503570478,
+  "mesh_rv3_all": 0.9075078307224888,
+  "mesh_rv3_kept": 0.9226397153265695,
+  "mesh_argus_all": 0.9239490289716096,
+  "mesh_argus_kept": 0.9321171558982511
+ },
+ "20260220214732-auto_grown_20260220144552896": {
+  "points": 18750,
+  "kept": 5258,
+  "scored": 18750,
+  "ours_all": 0.8702148106520585,
+  "ours_kept": 0.8545096376648952,
+  "ours_point_all": 0.7939165225493506,
+  "ours_point_kept": 0.7893086727793703,
+  "mesh_rv3_all": 0.8888972700602658,
+  "mesh_rv3_kept": 0.8629845715938537,
+  "mesh_argus_all": 0.9041043068684548,
+  "mesh_argus_kept": 0.8838802645015785
+ },
+ "20260221022814-auto_grown_20260220174252405": {
+  "points": 10558,
+  "kept": 1417,
+  "scored": 10558,
+  "ours_all": 0.8131923527073992,
+  "ours_kept": 0.6917493877197165,
+  "ours_point_all": 0.7510545337232819,
+  "ours_point_kept": 0.8264916881596913,
+  "mesh_rv3_all": 0.8056082896289913,
+  "mesh_rv3_kept": 0.8629494570753592,
+  "mesh_argus_all": 0.8139480001799456,
+  "mesh_argus_kept": 0.8130025574893257
+ },
+ "mean": {
+  "ours_all": 0.8493649401458824,
+  "ours_kept": 0.801334710270149,
+  "ours_point_all": 0.7735090993094906,
+  "ours_point_kept": 0.7895327370987032,
+  "mesh_rv3_all": 0.8673377968039153,
+  "mesh_rv3_kept": 0.8828579146652609,
+  "mesh_argus_all": 0.88066711200667,
+  "mesh_argus_kept": 0.8763333259630518
+ },
+ "mean_pointweighted": {
+  "ours_all": 0.8573793798949108,
+  "ours_kept": 0.8447262130196934,
+  "ours_point_all": 0.7769773008025582,
+  "ours_point_kept": 0.768096605000535,
+  "mesh_rv3_all": 0.8838451105909253,
+  "mesh_rv3_kept": 0.9020839270697003,
+  "mesh_argus_all": 0.898481448857406,
+  "mesh_argus_kept": 0.910313968073891
+ },
+ "offsets": [
+  -4,
+  4
+ ],
+ "note": "ours = max over offsets -4..4 of the bench npz profile (bench/bench0841.py, config entry); ours_point = offset 0; _all = every scored point, _kept = without the points near an atlas-mini-h training window (superset rule); mesh_* = the official 2D maps on the organisers' mesh at the same points. mean = unweighted over the 3 segments; mean_pointweighted = weighted by scored points (_all) or kept points (_kept)."
+}

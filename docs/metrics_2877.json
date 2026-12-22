@@ -1,0 +1,251 @@
+{
+ "table": {
+  "20260220213127-w00": {
+   "rows": {
+    "bench entry": {
+     "point": 0.7756,
+     "max4": 0.8647,
+     "mean3": 0.7861,
+     "far_near_ink": 0.9658,
+     "n": 30905
+    },
+    "infer.py entry --seamless": {
+     "point": 0.8015,
+     "max4": 0.8658,
+     "mean3": 0.8041,
+     "far_near_ink": 0.9669,
+     "n": 30905,
+     "zero_at_point_frac": 0.0703
+    },
+    "mesh ink9um-hybrid3d2d": {
+     "point": 0.7696026099794386
+    },
+    "mesh reader-v3": {
+     "point": 0.9075078307224888
+    },
+    "mesh argus-v3": {
+     "point": 0.9239490289716096
+    },
+    "mesh reader-v4": {
+     "point": 0.8953402684173195
+    }
+   },
+   "crops": 282,
+   "sec": 3535.4,
+   "points": 30905
+  },
+  "20260220214732-auto_grown_20260220144552896": {
+   "rows": {
+    "bench entry": {
+     "point": 0.7939,
+     "max4": 0.8702,
+     "mean3": 0.8024,
+     "far_near_ink": 0.814,
+     "n": 18750
+    },
+    "infer.py entry --seamless": {
+     "point": 0.8133,
+     "max4": 0.8731,
+     "mean3": 0.8158,
+     "far_near_ink": 0.8228,
+     "n": 18750,
+     "zero_at_point_frac": 0.0641
+    },
+    "mesh ink9um-hybrid3d2d": {
+     "point": 0.7622668636416683
+    },
+    "mesh reader-v3": {
+     "point": 0.8888972700602658
+    },
+    "mesh argus-v3": {
+     "point": 0.9041043068684548
+    },
+    "mesh reader-v4": {
+     "point": 0.8777821735241864
+    }
+   },
+   "crops": 217,
+   "sec": 3170.3,
+   "points": 18750
+  },
+  "20260221022814-auto_grown_20260220174252405": {
+   "rows": {
+    "bench entry": {
+     "point": 0.7511,
+     "max4": 0.8132,
+     "mean3": 0.7655,
+     "far_near_ink": 0.7697,
+     "n": 10558
+    },
+    "infer.py entry --seamless": {
+     "point": 0.7574,
+     "max4": 0.8106,
+     "mean3": 0.7697,
+     "far_near_ink": 0.7989,
+     "n": 10558,
+     "zero_at_point_frac": 0.1058
+    },
+    "mesh ink9um-hybrid3d2d": {
+     "point": 0.7155829207714698
+    },
+    "mesh reader-v3": {
+     "point": 0.8056082896289913
+    },
+    "mesh argus-v3": {
+     "point": 0.8139480001799456
+    },
+    "mesh reader-v4": {
+     "point": 0.7363738763649089
+    }
+   },
+   "crops": 116,
+   "sec": 1995.5,
+   "points": 10558
+  }
+ },
+ "means": {
+  "bench entry": {
+   "point": 0.7735333333333333,
+   "max4": 0.8493666666666666,
+   "mean3": 0.7846666666666667,
+   "far_near_ink": 0.8498333333333333
+  },
+  "infer.py entry --seamless": {
+   "point": 0.7907333333333333,
+   "max4": 0.8498333333333333,
+   "mean3": 0.7965333333333334,
+   "far_near_ink": 0.8628666666666667
+  },
+  "mesh argus-v3": {
+   "point": 0.88066711200667,
+   "max4": null,
+   "mean3": null,
+   "far_near_ink": null
+  },
+  "mesh ink9um-hybrid3d2d": {
+   "point": 0.7491507981308589,
+   "max4": null,
+   "mean3": null,
+   "far_near_ink": null
+  },
+  "mesh reader-v3": {
+   "point": 0.8673377968039153,
+   "max4": null,
+   "mean3": null,
+   "far_near_ink": null
+  },
+  "mesh reader-v4": {
+   "point": 0.836498772768805,
+   "max4": null,
+   "mean3": null,
+   "far_near_ink": null
+  }
+ },
+ "checks": [
+  {
+   "check": "bench_entry",
+   "segment": "20260220213127-w00",
+   "metric": "max4",
+   "got": 0.8647,
+   "expect": 0.8647,
+   "status": "OK"
+  },
+  {
+   "check": "bench_entry",
+   "segment": "20260220213127-w00",
+   "metric": "point",
+   "got": 0.7756,
+   "expect": 0.7756,
+   "status": "OK"
+  },
+  {
+   "check": "bench_entry",
+   "segment": "20260220214732-auto_grown_20260220144552896",
+   "metric": "max4",
+   "got": 0.8702,
+   "expect": 0.8702,
+   "status": "OK"
+  },
+  {
+   "check": "bench_entry",
+   "segment": "20260220214732-auto_grown_20260220144552896",
+   "metric": "point",
+   "got": 0.7939,
+   "expect": 0.7939,
+   "status": "OK"
+  },
+  {
+   "check": "bench_entry",
+   "segment": "20260221022814-auto_grown_20260220174252405",
+   "metric": "max4",
+   "got": 0.8132,
+   "expect": 0.8132,
+   "status": "OK"
+  },
+  {
+   "check": "bench_entry",
+   "segment": "20260221022814-auto_grown_20260220174252405",
+   "metric": "point",
+   "got": 0.7511,
+   "expect": 0.7511,
+   "status": "OK"
+  },
+  {
+   "check": "infer_entry",
+   "segment": "20260220213127-w00",
+   "metric": "max4",
+   "got": 0.8658,
+   "expect": 0.8658,
+   "status": "OK"
+  },
+  {
+   "check": "infer_entry",
+   "segment": "20260220213127-w00",
+   "metric": "point",
+   "got": 0.8015,
+   "expect": 0.8015,
+   "status": "OK"
+  },
+  {
+   "check": "infer_entry",
+   "segment": "20260220214732-auto_grown_20260220144552896",
+   "metric": "max4",
+   "got": 0.8731,
+   "expect": 0.8731,
+   "status": "OK"
+  },
+  {
+   "check": "infer_entry",
+   "segment": "20260220214732-auto_grown_20260220144552896",
+   "metric": "point",
+   "got": 0.8133,
+   "expect": 0.8133,
+   "status": "OK"
+  },
+  {
+   "check": "infer_entry",
+   "segment": "20260221022814-auto_grown_20260220174252405",
+   "metric": "max4",
+   "got": 0.8106,
+   "expect": 0.8106,
+   "status": "OK"
+  },
+  {
+   "check": "infer_entry",
+   "segment": "20260221022814-auto_grown_20260220174252405",
+   "metric": "point",
+   "got": 0.7574,
+   "expect": 0.7574,
+   "status": "OK"
+  }
+ ],
+ "tol": 0.005,
+ "pass": true,
+ "verdict": "PASS",
+ "checked": 12,
+ "problems": [],
+ "expect_source": {
+  "bench_entry": "run ves-rel3-1 (20.12.2026, fresh AWS g6e.4xlarge spot, 1 x NVIDIA L40S; code hash bff4dca09930f14e4d62166309f8354545ee6f2b09f48772432be62f586f890d): bench/run_fallback_2877.sh = bench0841.py config quality_rv3 (the same settings as bench/cfg_entry.json quality_rv3), blended stride 128, offsets -12..12; the values of docs/fallback_rv3_2877.json (\"fallback\"). Run ves-rel4-1 (below) reproduced all 6 to 4 decimals.",
+  "infer_entry": "run ves-rel4-1 (21.12.2026, fresh AWS g6e.4xlarge spot, 1 x NVIDIA L40S; docker build + env/repro.sh, REPRO INCOMPLETE with the 6 bench_entry values OK; code hash 2afae000939329ac7ac1a4931a24b476404eacdc65252bee35850e9582286265, which differs from this file's code only in these 6 values and this note): infer.py --mode quality_rv3 --seamless on the #2877 tiles, the values of its metrics.json (infer.py quality_rv3 --seamless rows)."
+ }
+}

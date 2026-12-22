@@ -1,0 +1,65 @@
+{
+ "note": "PHerc0841 #2877, one run (18.12.2026) of both slab settings, blended stride 128 (bench0841.py --blend-stride 128, BENCH_OFFSETS=-12,12), metrics from the per-point values: point = on the mesh, max4 = max over -4..+4, mean3 = mean over -3..+3, far_near_ink = mean over ink points of max(|offset| 8..12) / max(|offset| <= 2). Segments: 20260220213127 = w00, 20260220214732 = ...896, 20260221022814 = ...405.",
+ "segments": {
+  "20260220213127": {
+   "entry": {
+    "point": 0.7945,
+    "max1": 0.8304,
+    "max2": 0.8472,
+    "max4": 0.8654,
+    "mean3": 0.8268,
+    "n": 30905,
+    "far_near_ink": 0.9832
+   },
+   "old_slab_-1..2": {
+    "point": 0.6797,
+    "max1": 0.7424,
+    "max2": 0.7911,
+    "max4": 0.8387,
+    "mean3": 0.7676,
+    "n": 30905,
+    "far_near_ink": 0.9706
+   }
+  },
+  "20260220214732": {
+   "entry": {
+    "point": 0.7953,
+    "max1": 0.8176,
+    "max2": 0.8357,
+    "max4": 0.8677,
+    "mean3": 0.8125,
+    "n": 18750,
+    "far_near_ink": 0.6964
+   },
+   "old_slab_-1..2": {
+    "point": 0.6993,
+    "max1": 0.7585,
+    "max2": 0.7927,
+    "max4": 0.8216,
+    "mean3": 0.7726,
+    "n": 18750,
+    "far_near_ink": 0.661
+   }
+  },
+  "20260221022814": {
+   "entry": {
+    "point": 0.7704,
+    "max1": 0.7998,
+    "max2": 0.8185,
+    "max4": 0.8399,
+    "mean3": 0.8008,
+    "n": 10558,
+    "far_near_ink": 0.7073
+   },
+   "old_slab_-1..2": {
+    "point": 0.6735,
+    "max1": 0.7289,
+    "max2": 0.7804,
+    "max4": 0.8373,
+    "mean3": 0.7729,
+    "n": 10558,
+    "far_near_ink": 0.4909
+   }
+  }
+ }
+}

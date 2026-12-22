@@ -1,0 +1,1038 @@
+{
+ "note": "#2877: the 6 evaluation tiles (bench0841.DEFAULT_TILES, 104 x 104 label px; 3 + 2 + 1 per segment) are the resampling unit. Per tile and config: AUC at the point (offset 0) and +-4 (max over offsets -4..+4), from the per-point profiles (bench0841 npz OUT/b2877_*.<seg>.<config>.npz; infer.py's own output: OUT/infer2877.<segment>.npz, same points and order, tiles from the bench npz). Statistic = mean of the per-tile AUCs over the drawn tiles; 2000 draws of 6 tiles with replacement; 95 % interval = 2.5th..97.5th percentile. The observed mean of per-tile AUCs differs slightly from the headline (per-segment AUC over all points of a segment, then the mean of 3 segments), which is given next to it. #2877 entry run (env/repro.sh outputs): configs entry (THE ENTRY, infer.py --mode entry, reader-v3), alt_argus (the same with argus-v3; only when the run had argus-v3, image build arg WITH_ARGUS=1) and infer.py's own output (infer_entry); with --ablation also, on the same points and tiles, the ablation run's A_stock (incrop-3d-ink as published) and quality_v21 (argus-v3, the previous slab -1..2) as abl_A_stock and abl_quality_v21, and its quality (= alt_argus, argus-v3) as abl_quality. Paired deltas: entry - alt_argus (when present), entry - abl_quality (argus-v3 from the ablation run, so the reader comparison is there without argus-v3 in this image), entry - abl_A_stock, entry - abl_quality_v21 (old slab). Old config names in a run directory (quality_rv3, quality, fast) are read as entry, alt_argus, alt_argus_fast. Ablation steps (docs/ablation.md, configs of bench/cfg_ablation.json, npz ABL_DIR/abl_*.<seg>.<config>.npz): paired deltas (config b - config a on the same drawn tiles), with the share of draws where the delta is <= 0. Second benchmark (bench/clean/run_clean.sh outputs): units = tiles of the PHerc1447 tile sets (2 x 4), sheets of PHerc0846A (7; per-sheet AUC over its 4 tiles), and the 4 PHerc1447 windows; configs (labels of bench/clean/summarize.py) entry (THE ENTRY), alt_argus (argus-v3), alt_argus_fast (alt_argus without the TTA), alt_argus_old_slab (alt_argus with the previous slab -1..2), stock_incrop (incrop-3d-ink as published, config A_stock); the alt_argus* configs only when the run had argus-v3. Deltas entry - alt_argus, entry - stock_incrop, entry - alt_argus_old_slab (the slab and the reader together), alt_argus - alt_argus_old_slab (the slab alone), alt_argus - alt_argus_fast, alt_argus_fast - alt_argus_old_slab; deltas whose configs are missing are skipped. Nothing here is heavy: AUCs are computed once per unit, the draws only resample unit indices.",
+ "draws": 2000,
+ "seed": 0,
+ "b2877_entry_run": {
+  "source": "/r",
+  "ablation_source": "/a",
+  "units": [
+   "20260220213127 tile 312,624",
+   "20260220213127 tile 416,624",
+   "20260220213127 tile 520,520",
+   "20260220214732 tile 520,312",
+   "20260220214732 tile 156,416",
+   "20260221022814 tile 208,468"
+  ],
+  "headline_mean_of_segments": {
+   "entry": {
+    "point": 0.7735,
+    "max4": 0.8494
+   },
+   "infer_entry": {
+    "point": 0.7907,
+    "max4": 0.8498
+   },
+   "abl_A_stock": {
+    "point": 0.6668,
+    "max4": 0.805
+   },
+   "abl_quality_v21": {
+    "point": 0.6935,
+    "max4": 0.8277
+   },
+   "abl_quality": {
+    "point": 0.7853,
+    "max4": 0.8552
+   }
+  },
+  "configs": {
+   "entry": {
+    "point": {
+     "mean_of_units": 0.7767,
+     "ci95": [
+      0.7426,
+      0.8168
+     ],
+     "per_unit": [
+      0.7733,
+      0.8091,
+      0.746,
+      0.7197,
+      0.8612,
+      0.7511
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8584,
+     "ci95": [
+      0.8169,
+      0.9017
+     ],
+     "per_unit": [
+      0.8603,
+      0.8907,
+      0.8532,
+      0.7844,
+      0.9488,
+      0.8132
+     ]
+    }
+   },
+   "infer_entry": {
+    "point": {
+     "mean_of_units": 0.7961,
+     "ci95": [
+      0.7601,
+      0.8367
+     ],
+     "per_unit": [
+      0.7888,
+      0.8456,
+      0.7685,
+      0.7401,
+      0.8761,
+      0.7574
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8596,
+     "ci95": [
+      0.8187,
+      0.9031
+     ],
+     "per_unit": [
+      0.8594,
+      0.8911,
+      0.8567,
+      0.7873,
+      0.9524,
+      0.8106
+     ]
+    }
+   },
+   "abl_A_stock": {
+    "point": {
+     "mean_of_units": 0.6671,
+     "ci95": [
+      0.6446,
+      0.7018
+     ],
+     "per_unit": [
+      0.664,
+      0.6574,
+      0.6434,
+      0.6358,
+      0.7495,
+      0.6525
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8066,
+     "ci95": [
+      0.7599,
+      0.8548
+     ],
+     "per_unit": [
+      0.7825,
+      0.8711,
+      0.7874,
+      0.7074,
+      0.8921,
+      0.799
+     ]
+    }
+   },
+   "abl_quality_v21": {
+    "point": {
+     "mean_of_units": 0.6928,
+     "ci95": [
+      0.6722,
+      0.7215
+     ],
+     "per_unit": [
+      0.6755,
+      0.6972,
+      0.6617,
+      0.6802,
+      0.7633,
+      0.6786
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8251,
+     "ci95": [
+      0.7845,
+      0.8675
+     ],
+     "per_unit": [
+      0.7679,
+      0.8937,
+      0.8121,
+      0.7614,
+      0.8858,
+      0.8297
+     ]
+    }
+   },
+   "abl_quality": {
+    "point": {
+     "mean_of_units": 0.7855,
+     "ci95": [
+      0.7474,
+      0.8268
+     ],
+     "per_unit": [
+      0.7374,
+      0.8399,
+      0.766,
+      0.7365,
+      0.8646,
+      0.7687
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8609,
+     "ci95": [
+      0.8221,
+      0.902
+     ],
+     "per_unit": [
+      0.8252,
+      0.9067,
+      0.8597,
+      0.7968,
+      0.9477,
+      0.8291
+     ]
+    }
+   }
+  },
+  "steps": {
+   "abl_quality -> entry": {
+    "point": {
+     "delta": -0.0088,
+     "ci95": [
+      -0.0226,
+      0.0107
+     ],
+     "share_of_draws_delta_le_0": 0.8205
+    },
+    "max4": {
+     "delta": -0.0024,
+     "ci95": [
+      -0.0136,
+      0.013
+     ],
+     "share_of_draws_delta_le_0": 0.6545
+    }
+   },
+   "abl_A_stock -> entry": {
+    "point": {
+     "delta": 0.1096,
+     "ci95": [
+      0.0952,
+      0.1287
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0518,
+     "ci95": [
+      0.0311,
+      0.0719
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    }
+   },
+   "abl_quality_v21 -> entry": {
+    "point": {
+     "delta": 0.084,
+     "ci95": [
+      0.0642,
+      0.1003
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0333,
+     "ci95": [
+      0.0049,
+      0.0642
+     ],
+     "share_of_draws_delta_le_0": 0.011
+    }
+   },
+   "entry -> infer_entry": {
+    "point": {
+     "delta": 0.0193,
+     "ci95": [
+      0.0125,
+      0.027
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0012,
+     "ci95": [
+      -0.0008,
+      0.0029
+     ],
+     "share_of_draws_delta_le_0": 0.1275
+    }
+   }
+  }
+ },
+ "b2877_ablation": {
+  "source": "/a",
+  "units": [
+   "20260220213127 tile 312,624",
+   "20260220213127 tile 416,624",
+   "20260220213127 tile 520,520",
+   "20260220214732 tile 520,312",
+   "20260220214732 tile 156,416",
+   "20260221022814 tile 208,468"
+  ],
+  "headline_mean_of_segments": {
+   "A_stock": {
+    "point": 0.6668,
+    "max4": 0.805
+   },
+   "B_ours_rv3": {
+    "point": 0.6668,
+    "max4": 0.805
+   },
+   "C2_draft_w27b": {
+    "point": 0.6856,
+    "max4": 0.8176
+   },
+   "C_draft": {
+    "point": 0.6853,
+    "max4": 0.8187
+   },
+   "D_ctx": {
+    "point": 0.6936,
+    "max4": 0.8282
+   },
+   "fast": {
+    "point": 0.7852,
+    "max4": 0.8549
+   },
+   "quality": {
+    "point": 0.7853,
+    "max4": 0.8552
+   },
+   "quality_v21": {
+    "point": 0.6935,
+    "max4": 0.8277
+   }
+  },
+  "configs": {
+   "A_stock": {
+    "point": {
+     "mean_of_units": 0.6671,
+     "ci95": [
+      0.6446,
+      0.7018
+     ],
+     "per_unit": [
+      0.664,
+      0.6574,
+      0.6434,
+      0.6358,
+      0.7495,
+      0.6525
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8066,
+     "ci95": [
+      0.7599,
+      0.8548
+     ],
+     "per_unit": [
+      0.7825,
+      0.8711,
+      0.7874,
+      0.7074,
+      0.8921,
+      0.799
+     ]
+    }
+   },
+   "B_ours_rv3": {
+    "point": {
+     "mean_of_units": 0.6671,
+     "ci95": [
+      0.6446,
+      0.7018
+     ],
+     "per_unit": [
+      0.664,
+      0.6574,
+      0.6434,
+      0.6358,
+      0.7495,
+      0.6525
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8066,
+     "ci95": [
+      0.7599,
+      0.8548
+     ],
+     "per_unit": [
+      0.7825,
+      0.8711,
+      0.7874,
+      0.7074,
+      0.8921,
+      0.799
+     ]
+    }
+   },
+   "C2_draft_w27b": {
+    "point": {
+     "mean_of_units": 0.6839,
+     "ci95": [
+      0.6587,
+      0.7164
+     ],
+     "per_unit": [
+      0.6584,
+      0.6983,
+      0.6508,
+      0.6576,
+      0.7614,
+      0.6771
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8127,
+     "ci95": [
+      0.7618,
+      0.8652
+     ],
+     "per_unit": [
+      0.7399,
+      0.8953,
+      0.7892,
+      0.7319,
+      0.8895,
+      0.8303
+     ]
+    }
+   },
+   "C_draft": {
+    "point": {
+     "mean_of_units": 0.6833,
+     "ci95": [
+      0.6613,
+      0.7148
+     ],
+     "per_unit": [
+      0.6584,
+      0.6858,
+      0.6604,
+      0.6569,
+      0.7614,
+      0.677
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8143,
+     "ci95": [
+      0.7635,
+      0.8649
+     ],
+     "per_unit": [
+      0.7434,
+      0.8891,
+      0.8039,
+      0.7302,
+      0.8894,
+      0.8298
+     ]
+    }
+   },
+   "D_ctx": {
+    "point": {
+     "mean_of_units": 0.6933,
+     "ci95": [
+      0.6722,
+      0.7229
+     ],
+     "per_unit": [
+      0.6762,
+      0.7007,
+      0.6631,
+      0.6748,
+      0.7642,
+      0.6809
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8258,
+     "ci95": [
+      0.7809,
+      0.8707
+     ],
+     "per_unit": [
+      0.771,
+      0.9024,
+      0.8113,
+      0.749,
+      0.8871,
+      0.8338
+     ]
+    }
+   },
+   "fast": {
+    "point": {
+     "mean_of_units": 0.7866,
+     "ci95": [
+      0.7467,
+      0.8299
+     ],
+     "per_unit": [
+      0.7464,
+      0.8466,
+      0.7664,
+      0.7216,
+      0.8667,
+      0.7721
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8613,
+     "ci95": [
+      0.8192,
+      0.9075
+     ],
+     "per_unit": [
+      0.8225,
+      0.917,
+      0.857,
+      0.7918,
+      0.9499,
+      0.8298
+     ]
+    }
+   },
+   "quality": {
+    "point": {
+     "mean_of_units": 0.7855,
+     "ci95": [
+      0.7474,
+      0.8268
+     ],
+     "per_unit": [
+      0.7374,
+      0.8399,
+      0.766,
+      0.7365,
+      0.8646,
+      0.7687
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8609,
+     "ci95": [
+      0.8221,
+      0.902
+     ],
+     "per_unit": [
+      0.8252,
+      0.9067,
+      0.8597,
+      0.7968,
+      0.9477,
+      0.8291
+     ]
+    }
+   },
+   "quality_v21": {
+    "point": {
+     "mean_of_units": 0.6928,
+     "ci95": [
+      0.6722,
+      0.7215
+     ],
+     "per_unit": [
+      0.6755,
+      0.6972,
+      0.6617,
+      0.6802,
+      0.7633,
+      0.6786
+     ]
+    },
+    "max4": {
+     "mean_of_units": 0.8251,
+     "ci95": [
+      0.7845,
+      0.8675
+     ],
+     "per_unit": [
+      0.7679,
+      0.8937,
+      0.8121,
+      0.7614,
+      0.8858,
+      0.8297
+     ]
+    }
+   }
+  },
+  "steps": {
+   "A_stock -> B_ours_rv3": {
+    "point": {
+     "delta": -0.0,
+     "ci95": [
+      -0.0,
+      0.0
+     ],
+     "share_of_draws_delta_le_0": 0.8175
+    },
+    "max4": {
+     "delta": -0.0,
+     "ci95": [
+      -0.0,
+      -0.0
+     ],
+     "share_of_draws_delta_le_0": 0.995
+    }
+   },
+   "B_ours_rv3 -> C_draft": {
+    "point": {
+     "delta": 0.0162,
+     "ci95": [
+      0.0068,
+      0.0239
+     ],
+     "share_of_draws_delta_le_0": 0.001
+    },
+    "max4": {
+     "delta": 0.0077,
+     "ci95": [
+      -0.0119,
+      0.0233
+     ],
+     "share_of_draws_delta_le_0": 0.2075
+    }
+   },
+   "C_draft -> D_ctx": {
+    "point": {
+     "delta": 0.01,
+     "ci95": [
+      0.005,
+      0.0153
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0115,
+     "ci95": [
+      0.0043,
+      0.019
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    }
+   },
+   "D_ctx -> quality_v21": {
+    "point": {
+     "delta": -0.0006,
+     "ci95": [
+      -0.0023,
+      0.002
+     ],
+     "share_of_draws_delta_le_0": 0.7155
+    },
+    "max4": {
+     "delta": -0.0006,
+     "ci95": [
+      -0.0052,
+      0.0053
+     ],
+     "share_of_draws_delta_le_0": 0.604
+    }
+   },
+   "quality_v21 -> quality": {
+    "point": {
+     "delta": 0.0928,
+     "ci95": [
+      0.0709,
+      0.1156
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0357,
+     "ci95": [
+      0.0173,
+      0.0535
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    }
+   },
+   "quality -> fast": {
+    "point": {
+     "delta": 0.0011,
+     "ci95": [
+      -0.0058,
+      0.0062
+     ],
+     "share_of_draws_delta_le_0": 0.3345
+    },
+    "max4": {
+     "delta": 0.0005,
+     "ci95": [
+      -0.003,
+      0.0049
+     ],
+     "share_of_draws_delta_le_0": 0.457
+    }
+   },
+   "D_ctx -> fast": {
+    "point": {
+     "delta": 0.0933,
+     "ci95": [
+      0.069,
+      0.1188
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0356,
+     "ci95": [
+      0.0162,
+      0.0529
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    }
+   },
+   "A_stock -> fast": {
+    "point": {
+     "delta": 0.1195,
+     "ci95": [
+      0.0955,
+      0.1493
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0547,
+     "ci95": [
+      0.0409,
+      0.0701
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    }
+   },
+   "A_stock -> quality": {
+    "point": {
+     "delta": 0.1184,
+     "ci95": [
+      0.0946,
+      0.1477
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    },
+    "max4": {
+     "delta": 0.0543,
+     "ci95": [
+      0.0383,
+      0.0724
+     ],
+     "share_of_draws_delta_le_0": 0.0
+    }
+   }
+  }
+ },
+ "second_benchmark": {
+  "source": "/o/clean/bench",
+  "PHerc1447_tiles": {
+   "units": [
+    "PHerc1447_w058 tile 0",
+    "PHerc1447_w058 tile 1",
+    "PHerc1447_w058 tile 2",
+    "PHerc1447_w058 tile 3",
+    "PHerc1447_w060 tile 0",
+    "PHerc1447_w060 tile 1",
+    "PHerc1447_w060 tile 2",
+    "PHerc1447_w060 tile 3"
+   ],
+   "configs": {
+    "stock_incrop": {
+     "point": {
+      "mean_of_units": 0.5887,
+      "ci95": [
+       0.4968,
+       0.6801
+      ],
+      "per_unit": [
+       0.8283,
+       0.443,
+       0.5955,
+       0.6793,
+       0.4409,
+       0.5208,
+       0.4831,
+       0.7184
+      ]
+     },
+     "max4": {
+      "mean_of_units": 0.6029,
+      "ci95": [
+       0.4171,
+       0.7835
+      ],
+      "per_unit": [
+       0.8091,
+       0.5394,
+       0.9331,
+       0.9871,
+       0.278,
+       0.5661,
+       0.2322,
+       0.478
+      ]
+     }
+    },
+    "entry": {
+     "point": {
+      "mean_of_units": 0.66,
+      "ci95": [
+       0.5378,
+       0.7806
+      ],
+      "per_unit": [
+       0.7758,
+       0.6532,
+       0.8432,
+       0.954,
+       0.4133,
+       0.6402,
+       0.4435,
+       0.5566
+      ]
+     },
+     "max4": {
+      "mean_of_units": 0.6367,
+      "ci95": [
+       0.4671,
+       0.8061
+      ],
+      "per_unit": [
+       0.7741,
+       0.6198,
+       0.9456,
+       0.9864,
+       0.2553,
+       0.6344,
+       0.3222,
+       0.5559
+      ]
+     }
+    }
+   },
+   "steps": {
+    "stock_incrop -> entry": {
+     "point": {
+      "delta": 0.0713,
+      "ci95": [
+       -0.0342,
+       0.175
+      ],
+      "share_of_draws_delta_le_0": 0.0955
+     },
+     "max4": {
+      "delta": 0.0339,
+      "ci95": [
+       0.0022,
+       0.0672
+      ],
+      "share_of_draws_delta_le_0": 0.0195
+     }
+    }
+   }
+  },
+  "PHerc0846A_sheets": {
+   "units": [
+    "PHerc0846A_20260921094413",
+    "PHerc0846A_20261012065813",
+    "PHerc0846A_20261012065817",
+    "PHerc0846A_20261012065819",
+    "PHerc0846A_20261012065821",
+    "PHerc0846A_20261012065823",
+    "PHerc0846A_20261012073244"
+   ],
+   "configs": {
+    "stock_incrop": {
+     "point": {
+      "mean_of_units": 0.5389,
+      "ci95": [
+       0.489,
+       0.5905
+      ],
+      "per_unit": [
+       0.5562,
+       0.5765,
+       0.6038,
+       0.4385,
+       0.6325,
+       0.4281,
+       0.5369
+      ]
+     },
+     "max4": {
+      "mean_of_units": 0.5501,
+      "ci95": [
+       0.5012,
+       0.6161
+      ],
+      "per_unit": [
+       0.5778,
+       0.5396,
+       0.7322,
+       0.4585,
+       0.5406,
+       0.5089,
+       0.4932
+      ]
+     }
+    },
+    "entry": {
+     "point": {
+      "mean_of_units": 0.5653,
+      "ci95": [
+       0.5035,
+       0.6244
+      ],
+      "per_unit": [
+       0.5647,
+       0.6064,
+       0.6528,
+       0.4133,
+       0.5928,
+       0.4673,
+       0.6598
+      ]
+     },
+     "max4": {
+      "mean_of_units": 0.6298,
+      "ci95": [
+       0.5582,
+       0.6969
+      ],
+      "per_unit": [
+       0.5983,
+       0.7607,
+       0.7262,
+       0.4954,
+       0.514,
+       0.6872,
+       0.6267
+      ]
+     }
+    }
+   },
+   "steps": {
+    "stock_incrop -> entry": {
+     "point": {
+      "delta": 0.0263,
+      "ci95": [
+       -0.0092,
+       0.0663
+      ],
+      "share_of_draws_delta_le_0": 0.079
+     },
+     "max4": {
+      "delta": 0.0797,
+      "ci95": [
+       0.0132,
+       0.1487
+      ],
+      "share_of_draws_delta_le_0": 0.007
+     }
+    }
+   }
+  },
+  "PHerc1447_windows": {
+   "units": [
+    "w058_0",
+    "w058_1",
+    "w060_0",
+    "w060_1"
+   ],
+   "configs": {
+    "stock_incrop": {
+     "point": {
+      "mean_of_units": 0.6679,
+      "ci95": [
+       0.6405,
+       0.7028
+      ],
+      "per_unit": [
+       0.7216,
+       0.6464,
+       0.669,
+       0.6345
+      ]
+     },
+     "max4": {
+      "mean_of_units": 0.7974,
+      "ci95": [
+       0.7471,
+       0.8319
+      ],
+      "per_unit": [
+       0.8397,
+       0.8177,
+       0.8086,
+       0.7235
+      ]
+     }
+    },
+    "entry": {
+     "point": {
+      "mean_of_units": 0.7858,
+      "ci95": [
+       0.7458,
+       0.8153
+      ],
+      "per_unit": [
+       0.7911,
+       0.8012,
+       0.8234,
+       0.7273
+      ]
+     },
+     "max4": {
+      "mean_of_units": 0.8153,
+      "ci95": [
+       0.7695,
+       0.8448
+      ],
+      "per_unit": [
+       0.8259,
+       0.8484,
+       0.8412,
+       0.7456
+      ]
+     }
+    }
+   },
+   "steps": {
+    "stock_incrop -> entry": {
+     "point": {
+      "delta": 0.1179,
+      "ci95": [
+       0.0812,
+       0.1546
+      ],
+      "share_of_draws_delta_le_0": 0.0
+     },
+     "max4": {
+      "delta": 0.0179,
+      "ci95": [
+       -0.0027,
+       0.0317
+      ],
+      "share_of_draws_delta_le_0": 0.044
+     }
+    }
+   }
+  }
+ }
+}

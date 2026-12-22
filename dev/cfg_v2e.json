@@ -1,0 +1,51 @@
+[
+ {
+  "name": "a_fast",
+  "fast": true,
+  "reader": "argusv3"
+ },
+ {
+  "name": "a_slow",
+  "readers": [
+   "argusv3"
+  ]
+ },
+ {
+  "name": "a_refine3",
+  "fast": true,
+  "reader": "argusv3",
+  "refine": 3
+ },
+ {
+  "name": "a_sig1",
+  "fast": true,
+  "reader": "argusv3",
+  "sigma": 1
+ },
+ {
+  "name": "a_sig1_ref3",
+  "fast": true,
+  "reader": "argusv3",
+  "sigma": 1,
+  "refine": 3
+ },
+ {
+  "name": "a_link08",
+  "fast": true,
+  "reader": "argusv3",
+  "link": 0.8
+ },
+ {
+  "name": "a_sh5",
+  "readers": [
+   "argusv3"
+  ],
+  "shifts": [
+   -4,
+   -2,
+   0,
+   2,
+   4
+  ]
+ }
+]

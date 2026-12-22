@@ -1,0 +1,40 @@
+segment                                        row                                   point          +-4      mean+-3        bleed            n
+20260220213127-w00                             bench entry                           0.776        0.865        0.786        0.966        30905
+20260220213127-w00                             infer.py entry --seamless             0.801        0.866        0.804        0.967        30905
+20260220213127-w00                             mesh argus-v3                         0.924            -            -            -            -
+20260220213127-w00                             mesh ink9um-hybrid3d2d                0.770            -            -            -            -
+20260220213127-w00                             mesh reader-v3                        0.908            -            -            -            -
+20260220213127-w00                             mesh reader-v4                        0.895            -            -            -            -
+20260220214732-auto_grown_20260220144552896    bench entry                           0.794        0.870        0.802        0.814        18750
+20260220214732-auto_grown_20260220144552896    infer.py entry --seamless             0.813        0.873        0.816        0.823        18750
+20260220214732-auto_grown_20260220144552896    mesh argus-v3                         0.904            -            -            -            -
+20260220214732-auto_grown_20260220144552896    mesh ink9um-hybrid3d2d                0.762            -            -            -            -
+20260220214732-auto_grown_20260220144552896    mesh reader-v3                        0.889            -            -            -            -
+20260220214732-auto_grown_20260220144552896    mesh reader-v4                        0.878            -            -            -            -
+20260221022814-auto_grown_20260220174252405    bench entry                           0.751        0.813        0.765        0.770        10558
+20260221022814-auto_grown_20260220174252405    infer.py entry --seamless             0.757        0.811        0.770        0.799        10558
+20260221022814-auto_grown_20260220174252405    mesh argus-v3                         0.814            -            -            -            -
+20260221022814-auto_grown_20260220174252405    mesh ink9um-hybrid3d2d                0.716            -            -            -            -
+20260221022814-auto_grown_20260220174252405    mesh reader-v3                        0.806            -            -            -            -
+20260221022814-auto_grown_20260220174252405    mesh reader-v4                        0.736            -            -            -            -
+mean of 3                                      bench entry                           0.774        0.849        0.785        0.850
+mean of 3                                      infer.py entry --seamless             0.791        0.850        0.797        0.863
+mean of 3                                      mesh argus-v3                         0.881            -            -            -
+mean of 3                                      mesh ink9um-hybrid3d2d                0.749            -            -            -
+mean of 3                                      mesh reader-v3                        0.867            -            -            -
+mean of 3                                      mesh reader-v4                        0.836            -            -            -
+
+bench_entry  20260220213127-w00                             max4   got  0.865 expect  0.865 OK
+bench_entry  20260220213127-w00                             point  got  0.776 expect  0.776 OK
+bench_entry  20260220214732-auto_grown_20260220144552896    max4   got  0.870 expect  0.870 OK
+bench_entry  20260220214732-auto_grown_20260220144552896    point  got  0.794 expect  0.794 OK
+bench_entry  20260221022814-auto_grown_20260220174252405    max4   got  0.813 expect  0.813 OK
+bench_entry  20260221022814-auto_grown_20260220174252405    point  got  0.751 expect  0.751 OK
+infer_entry  20260220213127-w00                             max4   got  0.866 expect  0.866 OK
+infer_entry  20260220213127-w00                             point  got  0.801 expect  0.801 OK
+infer_entry  20260220214732-auto_grown_20260220144552896    max4   got  0.873 expect  0.873 OK
+infer_entry  20260220214732-auto_grown_20260220144552896    point  got  0.813 expect  0.813 OK
+infer_entry  20260221022814-auto_grown_20260220174252405    max4   got  0.811 expect  0.811 OK
+infer_entry  20260221022814-auto_grown_20260220174252405    point  got  0.757 expect  0.757 OK
+checked 12 of 12 values (tolerance 0.005); the rest are reported only
+REPRO PASS

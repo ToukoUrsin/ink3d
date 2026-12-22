@@ -1,0 +1,10 @@
+[
+ {"name":"A_stock","stock":true,"surface_mode":"w27","fast":false},
+ {"name":"B_ours_rv3","fast":true,"reader":"readerv3","ctx":0,"syms":[0],"surface_mode":"w27"},
+ {"name":"C_draft","fast":true,"reader":"argusv3","ctx":0,"syms":[0],"surface_mode":"w27"},
+ {"name":"C2_draft_w27b","fast":true,"reader":"argusv3","ctx":0,"syms":[0],"surface_mode":"w27b"},
+ {"name":"D_ctx","fast":true,"reader":"argusv3","ctx":-1,"syms":[0],"surface_mode":"w27b"},
+ {"name":"quality_v21","fast":true,"reader":"argusv3","ctx":-1,"syms":[0,1,2,3,4,5,6,7],"surface_mode":"w27b"},
+ {"name":"quality","fast":true,"reader":"argusv3","ctx":-1,"syms":[0,1,2,3,4,5,6,7],"surface_mode":"w27b","slab":[-4,3]},
+ {"name":"fast","fast":true,"reader":"argusv3","ctx":-1,"syms":[0],"surface_mode":"w27b","slab":[-4,3]}
+]

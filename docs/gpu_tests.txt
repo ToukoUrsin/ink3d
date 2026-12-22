@@ -1,0 +1,36 @@
+pytest tests with INK3D_REQUIRE_GPU=1 (GPU tests must run, not skip), in the image of run ves-rel6-1b, on GPU 0 of g6e.4xlarge (NVIDIA L40S); exit 0, 149 s
+....................................                                     [100%]
+=============================== warnings summary ===============================
+../../root/villa/vesuvius/.venv/lib/python3.14/site-packages/anyio/pytest_plugin.py:14
+  /root/villa/vesuvius/.venv/lib/python3.14/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_infer.py::test_resume_after_kill_equals_uninterrupted
+  /root/villa/vesuvius/.venv/lib/python3.14/site-packages/zarr/core/group.py:3624: ZarrUserWarning: Object at ink3d_done is not recognized as a component of a Zarr hierarchy.
+    warnings.warn(
+
+tests/test_rules.py::test_entry_predictor_real_crop_nonzero_and_stateless
+  /root/villa/vesuvius/.venv/lib/python3.14/site-packages/torch/jit/_script.py:1640: DeprecationWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+    warnings.warn(
+
+tests/test_rules.py::test_entry_predictor_real_crop_nonzero_and_stateless
+tests/test_rules.py::test_entry_predictor_real_crop_nonzero_and_stateless
+tests/test_rules.py::test_entry_predictor_real_crop_nonzero_and_stateless
+tests/test_rules.py::test_entry_predictor_real_crop_nonzero_and_stateless
+  /root/villa/vesuvius/.venv/lib/python3.14/site-packages/triton/compiler/code_generator.py:629: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 7 warnings in 145.16s (0:02:25)
+
+--near-points on the GPU (run ves-rel6-1b, same image; bench/check_single_pass.py, docs/single_pass_check.json): PHerc0841, bbox 13824 3712 3328 14464 4352 3968
+(640^3, around the first #2877 w00 label tile), --mode entry. Full --seamless run of the bbox (block schedule, --block 384)
+against --near-points runs (the w00 mesh points at --ds 4, radius 13), compared on every voxel of the boxes the
+near-points rule covers fully (floor(p - 13) .. ceil(p + 13) around each point):
+  single pass --near-points: 19659561 voxels, max |diff| 1/255, 1 voxels differ; coverage 0 differ
+  block schedule --near-points: 19659561 voxels, max |diff| 1/255, 1 voxels differ; coverage 0 differ
+  crops: full 729 (block schedule); near-points single pass 197 , block schedule 472
+  verdict: {"single_pass_within_1_255": true, "single_pass_bit_identical": false, "near_points_within_1_255_at_points": true, "near_points_bit_identical_at_points": false}

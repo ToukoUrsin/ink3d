@@ -1,0 +1,156 @@
+{
+ "note": "Whole-cross-section run of the entry (infer.py defaults: --mode entry, --seamless, --block 1024) on PHerc0211 20250821151803 z 8704-9216 (every y and x; not in the reserved third, which starts at z 12944), no --near-points, 4 processes --worker i --workers 4 (one per L40S) into one zarr; worker 0 killed after ~30 min (docker kill) and restarted with --resume. GPU-h busy = sum of the processes' wall times; allocated = 4 x wall. Made by docs/release_jobs/full_slab_0211_report.py from the logs (docs/full_slab_0211_logs.txt).",
+ "volume": "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr",
+ "zroi": [
+  8704,
+  9216
+ ],
+ "zarr_ink3d_attrs": {
+  "mode": "entry",
+  "entry": true,
+  "seamless": true,
+  "crop": 256,
+  "step": 128,
+  "spacing_um": 9.362,
+  "predictor": "incrop"
+ },
+ "blocks": 64,
+ "blocks_with_crops": 24,
+ "crops": 6705,
+ "wall_s": 11640,
+ "wall_h": 3.23,
+ "gpu_hours_busy": 11.29,
+ "gpu_hours_allocated": 12.93,
+ "sec_per_crop_busy": 6.06,
+ "output": {
+  "chunk_files": 5338,
+  "bytes": 1184492019,
+  "gb": 1.184,
+  "ink_chunks": 2669,
+  "ink_bytes": 1076358046,
+  "coverage_chunks": 2669,
+  "coverage_bytes": 108131711,
+  "tree_sha256": "c1206cb419bcc86b31814695eed3641737bf9737fcfe49ced1f2103bbce6d699",
+  "tree_files": 5344,
+  "tree_sha256_rule": "sha256 of the sorted 'sha256  relpath' lines of every file of the zarr except ink3d_done/"
+ },
+ "runs": {
+  "w0": {
+   "start_utc_epoch": 1797860052,
+   "end_utc_epoch": 1797861853,
+   "exit": 137,
+   "wall_s": 1801,
+   "blocks_of_worker": 16,
+   "of_blocks": 64,
+   "blocks_finished": 5,
+   "blocks_with_crops": 2,
+   "blocks_skipped_resume": 0,
+   "crops": 67,
+   "skipped_empty_crops": 2933,
+   "done_line": null,
+   "last_block_sec": 447.1
+  },
+  "w0r": {
+   "start_utc_epoch": 1797861854,
+   "end_utc_epoch": 1797871692,
+   "exit": 0,
+   "wall_s": 9838,
+   "blocks_of_worker": 16,
+   "of_blocks": 64,
+   "blocks_finished": 11,
+   "blocks_with_crops": 6,
+   "blocks_skipped_resume": 5,
+   "crops": 1720,
+   "skipped_empty_crops": 4640,
+   "done_line": {
+    "done": true,
+    "blocks": 16,
+    "blocks_without_crops": 5,
+    "crops": 1720,
+    "blocks_skipped_resume": 5,
+    "sec": 9825.1
+   },
+   "last_block_sec": 9825.1,
+   "blocks_done_before": 5
+  },
+  "w1": {
+   "start_utc_epoch": 1797860082,
+   "end_utc_epoch": 1797869177,
+   "exit": 0,
+   "wall_s": 9095,
+   "blocks_of_worker": 16,
+   "of_blocks": 64,
+   "blocks_finished": 16,
+   "blocks_with_crops": 6,
+   "blocks_skipped_resume": 0,
+   "crops": 1650,
+   "skipped_empty_crops": 7710,
+   "done_line": {
+    "done": true,
+    "blocks": 16,
+    "blocks_without_crops": 10,
+    "crops": 1650,
+    "sec": 9082.0
+   },
+   "last_block_sec": 9082.0
+  },
+  "w2": {
+   "start_utc_epoch": 1797860082,
+   "end_utc_epoch": 1797869310,
+   "exit": 0,
+   "wall_s": 9228,
+   "blocks_of_worker": 16,
+   "of_blocks": 64,
+   "blocks_finished": 16,
+   "blocks_with_crops": 5,
+   "blocks_skipped_resume": 0,
+   "crops": 1486,
+   "skipped_empty_crops": 7874,
+   "done_line": {
+    "done": true,
+    "blocks": 16,
+    "blocks_without_crops": 11,
+    "crops": 1486,
+    "sec": 9214.9
+   },
+   "last_block_sec": 9214.9
+  },
+  "w3": {
+   "start_utc_epoch": 1797860082,
+   "end_utc_epoch": 1797870773,
+   "exit": 0,
+   "wall_s": 10691,
+   "blocks_of_worker": 16,
+   "of_blocks": 64,
+   "blocks_finished": 16,
+   "blocks_with_crops": 5,
+   "blocks_skipped_resume": 0,
+   "crops": 1782,
+   "skipped_empty_crops": 6642,
+   "done_line": {
+    "done": true,
+    "blocks": 16,
+    "blocks_without_crops": 11,
+    "crops": 1782,
+    "sec": 10677.1
+   },
+   "last_block_sec": 10677.1
+  }
+ },
+ "resume_test": {
+  "killed": "worker 0 (docker kill, SIGKILL) at 1801 s into its run",
+  "w0_blocks_finished_before_kill": 5,
+  "w0_blocks_with_crops_before_kill": 2,
+  "w0_crops_in_finished_blocks": 67,
+  "w0_work_lost_s": 1353.9,
+  "markers_of_w0_at_kill": 5,
+  "resume_run_blocks_done_before": 5,
+  "resume_run_skipped": 5,
+  "resume_run_computed": 11,
+  "skipped_blocks_chunks_unchanged": true,
+  "chunks_checked": 12,
+  "markers_at_end": 64,
+  "all_blocks_done": true,
+  "pass": true
+ }
+}

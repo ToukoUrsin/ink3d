@@ -1,0 +1,41 @@
+{
+ "note": "Where the mesh-free result loses against the same reader on the hand-made mesh (#2877, segments w00 and ...896; Dec 14 bridge v2, argus-v3 TTA8x3, before reader context and the slab change). Points binned by the distance between the hand-made mesh and our nearest predicted sheet. Recomputed from the development diagnostics (gap_{w00,896}.npz) on 18.12.2026.",
+ "label_points_with_a_sheet_within_6_voxels": {
+  "896": 0.915,
+  "w00": 0.916
+ },
+ "within_1_voxel_laterally": {
+  "896": 0.889,
+  "w00": 0.882
+ },
+ "median_offset_voxels": {
+  "896": 1.96,
+  "w00": 1.81
+ },
+ "normal_agreement_ge_0_97": {
+  "896": 0.824,
+  "w00": 0.752
+ },
+ "no_sheet_fraction": {
+  "896": 0.085,
+  "w00": 0.084
+ },
+ "auc_where_no_sheet": {
+  "896": 0.551,
+  "w00": 0.541
+ },
+ "auc_where_sheet_on_mesh_offset_lt_1": {
+  "ours_argus": {
+   "896": 0.888,
+   "w00": 0.873
+  },
+  "reader_v3_mesh_map": {
+   "896": 0.933,
+   "w00": 0.93
+  },
+  "argus_v3_mesh_map": {
+   "896": 0.936,
+   "w00": 0.955
+  }
+ }
+}

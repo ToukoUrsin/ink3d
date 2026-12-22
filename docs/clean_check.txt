@@ -1,0 +1,53 @@
+set                                config     metric            expected       got
+PHerc1447_w058                     entry      point               0.7849    0.7849
+PHerc1447_w058                     entry      max4                0.8029    0.8029
+PHerc1447_w060                     entry      point               0.5241    0.5241
+PHerc1447_w060                     entry      max4                0.5039    0.5039
+PHerc0846A_20260921094413          entry      point               0.5647    0.5647
+PHerc0846A_20260921094413          entry      max4                0.5983    0.5983
+PHerc0846A_20261012065813          entry      point               0.6064    0.6064
+PHerc0846A_20261012065813          entry      max4                0.7607    0.7607
+PHerc0846A_20261012065817          entry      point               0.6528    0.6528
+PHerc0846A_20261012065817          entry      max4                0.7262    0.7262
+PHerc0846A_20261012065819          entry      point               0.4133    0.4133
+PHerc0846A_20261012065819          entry      max4                0.4954    0.4954
+PHerc0846A_20261012065821          entry      point               0.5928    0.5928
+PHerc0846A_20261012065821          entry      max4                0.5140    0.5140
+PHerc0846A_20261012065823          entry      point               0.4673    0.4673
+PHerc0846A_20261012065823          entry      max4                0.6872    0.6872
+PHerc0846A_20261012073244          entry      point               0.6598    0.6598
+PHerc0846A_20261012073244          entry      max4                0.6267    0.6267
+w058_0                             entry      point               0.7911    0.7911
+w058_0                             entry      max4                0.8259    0.8259
+w058_1                             entry      point               0.8012    0.8012
+w058_1                             entry      max4                0.8484    0.8484
+w060_0                             entry      point               0.8234    0.8234
+w060_0                             entry      max4                0.8412    0.8412
+w060_1                             entry      point               0.7273    0.7273
+w060_1                             entry      max4                0.7456    0.7456
+PHerc0846A_20260921094413          control_2d readerv3|s+1|c+0    0.5430    0.5430
+PHerc0846A_20261012065813          control_2d readerv3|s+1|c+0    0.8930    0.8930
+PHerc0846A_20261012065817          control_2d readerv3|s+1|c+0    0.8220    0.8220
+PHerc0846A_20261012065819          control_2d readerv3|s+1|c+0    0.6970    0.6970
+PHerc0846A_20261012065821          control_2d readerv3|s+1|c+0    0.7150    0.7150
+PHerc0846A_20261012065823          control_2d readerv3|s+1|c+0    0.7470    0.7470
+PHerc0846A_20261012073244          control_2d readerv3|s+1|c+0    0.6570    0.6570
+PHerc1447_w058                     control_2d readerv3|s+1|c+0    0.8270    0.8270
+PHerc1447_w060                     control_2d readerv3|s+1|c+0    0.6020    0.6020
+checked 35 values, tolerance 0.01: 35 within, 0 off, missing or not set (0 expected values not set)
+report only, not checked: the 96 argus-v3 values of expect_clean.json report_only (alt_argus, alt_argus_fast, alt_argus_old_slab, control argus-v3/mean2) are absent from this run (the image has no argus-v3 unless built with --build-arg WITH_ARGUS=1)
+report only (not checked):
+PHerc0846A_20260921094413          stock_incrop point 0.5562  max4 0.5778  bleed 0.7818
+PHerc0846A_20261012065813          stock_incrop point 0.5765  max4 0.5396  bleed 1.3903
+PHerc0846A_20261012065817          stock_incrop point 0.6038  max4 0.7322  bleed 0.9929
+PHerc0846A_20261012065819          stock_incrop point 0.4385  max4 0.4585  bleed 1.1468
+PHerc0846A_20261012065821          stock_incrop point 0.6325  max4 0.5406  bleed 1.0361
+PHerc0846A_20261012065823          stock_incrop point 0.4281  max4 0.5089  bleed 1.4449
+PHerc0846A_20261012073244          stock_incrop point 0.5369  max4 0.4932  bleed 1.1242
+PHerc1447_w058                     stock_incrop point 0.6082  max4 0.8057  bleed 0.6089
+PHerc1447_w060                     stock_incrop point 0.5215  max4 0.4749  bleed 1.0991
+w058_0                             stock_incrop point 0.7216  max4 0.8397  bleed 0.4659
+w058_1                             stock_incrop point 0.6464  max4 0.8177  bleed 0.6348
+w060_0                             stock_incrop point 0.6690  max4 0.8086  bleed 0.5884
+w060_1                             stock_incrop point 0.6345  max4 0.7235  bleed 0.6159
+CLEAN PASS

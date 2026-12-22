@@ -1,0 +1,27 @@
+{
+ "z_range": [
+  7557.8272790527335,
+  9176.32975402832
+ ],
+ "crops": 664,
+ "sec_per_crop": 4.446244815386922,
+ "points": 883700,
+ "covered": 0.9887461808305986,
+ "config": {
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -4,
+   3
+  ]
+ },
+ "pearson_max": 0.8224151610556992,
+ "pearson_mean": 0.8092068418326107,
+ "auc_vs_mesh_top15_max": 0.9359737289535879,
+ "auc_vs_mesh_top15_mean": 0.9281460470894973
+}

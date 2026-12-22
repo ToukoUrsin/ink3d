@@ -1,0 +1,399 @@
+==== w0.log (w0 rc=137 start=1797860052 end=1797861853)
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"start": true, "mode": "entry", "seamless": true, "spacing_um": 9.362, "spacing_source": "volume name", "blocks": 16, "of_blocks": 64, "worker": 0, "workers": 4}
+{"block": [8704, 0, 0, 9216, 1024, 1024], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 1, "of": 16, "sec": 26.6, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 0, 4096, 9216, 1024, 5120], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 2, "of": 16, "sec": 54.1, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 1024, 0, 9216, 2048, 1024], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 3, "of": 16, "sec": 82.7, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 1024, 4096, 9216, 2048, 5120], "seamless": true, "crops": 15, "skipped_empty": 585, "i": 4, "of": 16, "sec": 193.4}
+{"block": [8704, 2048, 0, 9216, 3072, 1024], "seamless": true, "crops": 52, "skipped_empty": 548, "i": 5, "of": 16, "sec": 447.1}
+/root/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-jdzp8svz'}
+  warnings.warn(
+==== w0r.log (w0r rc=0 start=1797861854 end=1797871692)
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"start": true, "mode": "entry", "seamless": true, "spacing_um": 9.362, "spacing_source": "volume name", "blocks": 16, "of_blocks": 64, "worker": 0, "workers": 4, "resume": true, "blocks_done_before": 5}
+{"block": [8704, 0, 0, 9216, 1024, 1024], "skipped": "done marker (--resume)", "i": 1, "of": 16}
+{"block": [8704, 0, 4096, 9216, 1024, 5120], "skipped": "done marker (--resume)", "i": 2, "of": 16}
+{"block": [8704, 1024, 0, 9216, 2048, 1024], "skipped": "done marker (--resume)", "i": 3, "of": 16}
+{"block": [8704, 1024, 4096, 9216, 2048, 5120], "skipped": "done marker (--resume)", "i": 4, "of": 16}
+{"block": [8704, 2048, 0, 9216, 3072, 1024], "skipped": "done marker (--resume)", "i": 5, "of": 16}
+{"block": [8704, 2048, 4096, 9216, 3072, 5120], "seamless": true, "crops": 323, "skipped_empty": 277, "i": 6, "of": 16, "sec": 1775.4}
+{"block": [8704, 3072, 0, 9216, 4096, 1024], "seamless": true, "crops": 168, "skipped_empty": 432, "i": 7, "of": 16, "sec": 2583.6}
+{"block": [8704, 3072, 4096, 9216, 4096, 5120], "seamless": true, "crops": 540, "skipped_empty": 60, "i": 8, "of": 16, "sec": 5690.8}
+{"block": [8704, 4096, 0, 9216, 5120, 1024], "seamless": true, "crops": 7, "skipped_empty": 593, "i": 9, "of": 16, "sec": 5743.6}
+{"block": [8704, 4096, 4096, 9216, 5120, 5120], "seamless": true, "crops": 581, "skipped_empty": 19, "i": 10, "of": 16, "sec": 9236.5}
+{"block": [8704, 5120, 0, 9216, 6144, 1024], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 11, "of": 16, "sec": 9265.8, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 5120, 4096, 9216, 6144, 5120], "seamless": true, "crops": 101, "skipped_empty": 499, "i": 12, "of": 16, "sec": 9720.2}
+{"block": [8704, 6144, 0, 9216, 7168, 1024], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 13, "of": 16, "sec": 9751.2, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 6144, 4096, 9216, 7168, 5120], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 14, "of": 16, "sec": 9780.4, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 0, 9216, 7948, 1024], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 15, "of": 16, "sec": 9801.9, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 4096, 9216, 7948, 5120], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 16, "of": 16, "sec": 9825.1, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"done": true, "blocks": 16, "blocks_without_crops": 5, "crops": 1720, "blocks_skipped_resume": 5, "sec": 9825.1}
+WARNING: 5 of 16 blocks got zero crops and were left at 0: [(8704, 5120, 0, 9216, 6144, 1024), (8704, 6144, 0, 9216, 7168, 1024), (8704, 6144, 4096, 9216, 7168, 5120), (8704, 7168, 0, 9216, 7948, 1024), (8704, 7168, 4096, 9216, 7948, 5120)]
+==== w1.log (w1 rc=0 start=1797860082 end=1797869177)
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"start": true, "mode": "entry", "seamless": true, "spacing_um": 9.362, "spacing_source": "volume name", "blocks": 16, "of_blocks": 64, "worker": 1, "workers": 4}
+{"block": [8704, 0, 1024, 9216, 1024, 2048], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 1, "of": 16, "sec": 26.9, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 0, 5120, 9216, 1024, 6144], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 2, "of": 16, "sec": 59.8, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 1024, 1024, 9216, 2048, 2048], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 3, "of": 16, "sec": 88.4, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 1024, 5120, 9216, 2048, 6144], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 4, "of": 16, "sec": 117.2, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 2048, 1024, 9216, 3072, 2048], "seamless": true, "crops": 286, "skipped_empty": 314, "i": 5, "of": 16, "sec": 1656.4}
+{"block": [8704, 2048, 5120, 9216, 3072, 6144], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 6, "of": 16, "sec": 1687.5, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 3072, 1024, 9216, 4096, 2048], "seamless": true, "crops": 566, "skipped_empty": 34, "i": 7, "of": 16, "sec": 4946.9}
+{"block": [8704, 3072, 5120, 9216, 4096, 6144], "seamless": true, "crops": 119, "skipped_empty": 481, "i": 8, "of": 16, "sec": 5471.7}
+{"block": [8704, 4096, 1024, 9216, 5120, 2048], "seamless": true, "crops": 195, "skipped_empty": 405, "i": 9, "of": 16, "sec": 6365.5}
+{"block": [8704, 4096, 5120, 9216, 5120, 6144], "seamless": true, "crops": 416, "skipped_empty": 184, "i": 10, "of": 16, "sec": 8633.0}
+{"block": [8704, 5120, 1024, 9216, 6144, 2048], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 11, "of": 16, "sec": 8662.8, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 5120, 5120, 9216, 6144, 6144], "seamless": true, "crops": 68, "skipped_empty": 532, "i": 12, "of": 16, "sec": 8970.1}
+{"block": [8704, 6144, 1024, 9216, 7168, 2048], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 13, "of": 16, "sec": 9002.0, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 6144, 5120, 9216, 7168, 6144], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 14, "of": 16, "sec": 9033.0, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 1024, 9216, 7948, 2048], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 15, "of": 16, "sec": 9056.3, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 5120, 9216, 7948, 6144], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 16, "of": 16, "sec": 9082.0, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"done": true, "blocks": 16, "blocks_without_crops": 10, "crops": 1650, "sec": 9082.0}
+WARNING: 10 of 16 blocks got zero crops and were left at 0: [(8704, 0, 1024, 9216, 1024, 2048), (8704, 0, 5120, 9216, 1024, 6144), (8704, 1024, 1024, 9216, 2048, 2048), (8704, 1024, 5120, 9216, 2048, 6144), (8704, 2048, 5120, 9216, 3072, 6144), (8704, 5120, 1024, 9216, 6144, 2048), (8704, 6144, 1024, 9216, 7168, 2048), (8704, 6144, 5120, 9216, 7168, 6144)] ...
+==== w2.log (w2 rc=0 start=1797860082 end=1797869310)
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"start": true, "mode": "entry", "seamless": true, "spacing_um": 9.362, "spacing_source": "volume name", "blocks": 16, "of_blocks": 64, "worker": 2, "workers": 4}
+{"block": [8704, 0, 2048, 9216, 1024, 3072], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 1, "of": 16, "sec": 26.9, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 0, 6144, 9216, 1024, 7168], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 2, "of": 16, "sec": 55.1, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 1024, 2048, 9216, 2048, 3072], "seamless": true, "crops": 1, "skipped_empty": 599, "i": 3, "of": 16, "sec": 94.9}
+{"block": [8704, 1024, 6144, 9216, 2048, 7168], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 4, "of": 16, "sec": 125.3, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 2048, 2048, 9216, 3072, 3072], "seamless": true, "crops": 404, "skipped_empty": 196, "i": 5, "of": 16, "sec": 2499.7}
+{"block": [8704, 2048, 6144, 9216, 3072, 7168], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 6, "of": 16, "sec": 2529.7, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 3072, 2048, 9216, 4096, 3072], "seamless": true, "crops": 600, "skipped_empty": 0, "i": 7, "of": 16, "sec": 6223.1}
+{"block": [8704, 3072, 6144, 9216, 4096, 7168], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 8, "of": 16, "sec": 6253.8, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 4096, 2048, 9216, 5120, 3072], "seamless": true, "crops": 469, "skipped_empty": 131, "i": 9, "of": 16, "sec": 8965.0}
+{"block": [8704, 4096, 6144, 9216, 5120, 7168], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 10, "of": 16, "sec": 9001.0, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 5120, 2048, 9216, 6144, 3072], "seamless": true, "crops": 12, "skipped_empty": 588, "i": 11, "of": 16, "sec": 9074.2}
+{"block": [8704, 5120, 6144, 9216, 6144, 7168], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 12, "of": 16, "sec": 9106.7, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 6144, 2048, 9216, 7168, 3072], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 13, "of": 16, "sec": 9137.6, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 6144, 6144, 9216, 7168, 7168], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 14, "of": 16, "sec": 9168.2, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 2048, 9216, 7948, 3072], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 15, "of": 16, "sec": 9192.1, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 6144, 9216, 7948, 7168], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 16, "of": 16, "sec": 9214.9, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"done": true, "blocks": 16, "blocks_without_crops": 11, "crops": 1486, "sec": 9214.9}
+WARNING: 11 of 16 blocks got zero crops and were left at 0: [(8704, 0, 2048, 9216, 1024, 3072), (8704, 0, 6144, 9216, 1024, 7168), (8704, 1024, 6144, 9216, 2048, 7168), (8704, 2048, 6144, 9216, 3072, 7168), (8704, 3072, 6144, 9216, 4096, 7168), (8704, 4096, 6144, 9216, 5120, 7168), (8704, 5120, 6144, 9216, 6144, 7168), (8704, 6144, 2048, 9216, 7168, 3072)] ...
+==== w3.log (w3 rc=0 start=1797860082 end=1797870773)
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"start": true, "mode": "entry", "seamless": true, "spacing_um": 9.362, "spacing_source": "volume name", "blocks": 16, "of_blocks": 64, "worker": 3, "workers": 4}
+{"block": [8704, 0, 3072, 9216, 1024, 4096], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 1, "of": 16, "sec": 26.9, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 0, 7168, 9216, 1024, 7948], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 2, "of": 16, "sec": 52.1, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 1024, 3072, 9216, 2048, 4096], "seamless": true, "crops": 51, "skipped_empty": 549, "i": 3, "of": 16, "sec": 277.6}
+{"block": [8704, 1024, 7168, 9216, 2048, 7948], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 4, "of": 16, "sec": 302.0, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 2048, 3072, 9216, 3072, 4096], "seamless": true, "crops": 531, "skipped_empty": 69, "i": 5, "of": 16, "sec": 3558.7}
+{"block": [8704, 2048, 7168, 9216, 3072, 7948], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 6, "of": 16, "sec": 3583.8, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 3072, 3072, 9216, 4096, 4096], "seamless": true, "crops": 600, "skipped_empty": 0, "i": 7, "of": 16, "sec": 7068.1}
+{"block": [8704, 3072, 7168, 9216, 4096, 7948], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 8, "of": 16, "sec": 7091.4, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 4096, 3072, 9216, 5120, 4096], "seamless": true, "crops": 540, "skipped_empty": 60, "i": 9, "of": 16, "sec": 10290.4}
+{"block": [8704, 4096, 7168, 9216, 5120, 7948], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 10, "of": 16, "sec": 10314.2, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 5120, 3072, 9216, 6144, 4096], "seamless": true, "crops": 60, "skipped_empty": 540, "i": 11, "of": 16, "sec": 10558.2}
+{"block": [8704, 5120, 7168, 9216, 6144, 7948], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 12, "of": 16, "sec": 10583.1, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 6144, 3072, 9216, 7168, 4096], "seamless": true, "crops": 0, "skipped_empty": 600, "i": 13, "of": 16, "sec": 10612.7, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 6144, 7168, 9216, 7168, 7948], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 14, "of": 16, "sec": 10636.3, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 3072, 9216, 7948, 4096], "seamless": true, "crops": 0, "skipped_empty": 480, "i": 15, "of": 16, "sec": 10659.2, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"block": [8704, 7168, 7168, 9216, 7948, 7948], "seamless": true, "crops": 0, "skipped_empty": 384, "i": 16, "of": 16, "sec": 10677.1, "warning": "no crop in this block: not written, stays 0 (all its crops are near-empty CT)"}
+{"done": true, "blocks": 16, "blocks_without_crops": 11, "crops": 1782, "sec": 10677.1}
+WARNING: 11 of 16 blocks got zero crops and were left at 0: [(8704, 0, 3072, 9216, 1024, 4096), (8704, 0, 7168, 9216, 1024, 7948), (8704, 1024, 7168, 9216, 2048, 7948), (8704, 2048, 7168, 9216, 3072, 7948), (8704, 3072, 7168, 9216, 4096, 7948), (8704, 4096, 7168, 9216, 5120, 7948), (8704, 5120, 7168, 9216, 6144, 7948), (8704, 6144, 3072, 9216, 7168, 4096)] ...

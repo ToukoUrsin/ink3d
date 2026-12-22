@@ -1,0 +1,372 @@
+{
+ "note": "The 13 reserved regions of the 3D Ink Prize (top third of each listed level-0 volume, z >= z_reserved_exact) as env/run_reserved.sh runs them with the entry (infer.py defaults: --mode entry --seamless, single pass, --resume). Written by python3 bench/reserved_manifest.py build; see its docstring for the sources and the checks. volume = the open-data level-0 OME-Zarr ('-masked.zarr', not a vcd3d variant); umbilicus = data/umb/official/<scroll>.json when published, else data/umb/estimated_core/<scroll>.json (umbilicus_estimated true, umbilicus_kind estimated_core: the CT-only estimate of python -m ink3d.umbilicus --method core, with umbilicus_spread = its median fit spread over the run's z range in level-0 voxels, the slices above the warning level 700 and the slices counted; use an official file instead when one exists); zroi = [floor(z_reserved_exact / 128) * 128, shape_z]: 128-aligned so infer.py accepts it, which starts the run slices_below_reserved (< 128) slices below the reserved start (not reserved; ignore them when judging). crops = 256^3 crops at stride 128 with >= 2 % papyrus in the reserved third (bench/count_third.py, crops_source); l40s_hours_est = crops x crops_factor x sec_per_crop_l40s / 3600 (an estimate; the single pass computes each crop of the grid once; l40s_hours_est_block_schedule = the same with the block schedule --no-single-pass, x block_factor; split it over --workers).",
+ "crops_factor": 1.0,
+ "block_factor": 1.953,
+ "sec_per_crop_l40s": 6.19,
+ "crop": 256,
+ "z_align": 128,
+ "scrolls": {
+  "PHerc0125": {
+   "volume_id": "20250821151825",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    20840,
+    8387,
+    8387
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/official/PHerc0125.json",
+   "umbilicus_estimated": false,
+   "umbilicus_kind": "official",
+   "z_reserved_exact": 13893,
+   "zroi": [
+    13824,
+    20840
+   ],
+   "slices_below_reserved": 69,
+   "crops": 56104,
+   "crops_source": "docs/count_PHerc0125_t2.json",
+   "l40s_hours_est": 96.5,
+   "l40s_hours_est_block_schedule": 188.4
+  },
+  "PHerc0191": {
+   "volume_id": "20250821151635",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    18977,
+    8387,
+    8387
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/estimated_core/PHerc0191.json",
+   "umbilicus_estimated": true,
+   "umbilicus_kind": "estimated_core",
+   "umbilicus_spread": {
+    "median": 603.3,
+    "slices": 26,
+    "above_warn": 4,
+    "warn": 700.0
+   },
+   "z_reserved_exact": 12651,
+   "zroi": [
+    12544,
+    18977
+   ],
+   "slices_below_reserved": 107,
+   "crops": 69525,
+   "crops_source": "docs/count_PHerc0191_t2.json",
+   "l40s_hours_est": 119.5,
+   "l40s_hours_est_block_schedule": 233.5
+  },
+  "PHerc0211": {
+   "volume_id": "20250821151803",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    19416,
+    7948,
+    7948
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/official/PHerc0211.json",
+   "umbilicus_estimated": false,
+   "umbilicus_kind": "official",
+   "z_reserved_exact": 12944,
+   "zroi": [
+    12928,
+    19416
+   ],
+   "slices_below_reserved": 16,
+   "crops": 55013,
+   "crops_source": "docs/count_PHerc0211_t2.json",
+   "l40s_hours_est": 94.6,
+   "l40s_hours_est_block_schedule": 184.7
+  },
+  "PHerc0257": {
+   "volume_id": "20250821151750",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    18872,
+    8388,
+    8388
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/estimated_core/PHerc0257.json",
+   "umbilicus_estimated": true,
+   "umbilicus_kind": "estimated_core",
+   "umbilicus_spread": {
+    "median": 632.5,
+    "slices": 23,
+    "above_warn": 7,
+    "warn": 700.0
+   },
+   "z_reserved_exact": 12581,
+   "zroi": [
+    12544,
+    18872
+   ],
+   "slices_below_reserved": 37,
+   "crops": 42981,
+   "crops_source": "docs/count_PHerc0257_t2.json",
+   "l40s_hours_est": 73.9,
+   "l40s_hours_est_block_schedule": 144.3
+  },
+  "PHerc0268": {
+   "volume_id": "20251110183117",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr",
+   "shape_zyx": [
+    14833,
+    12145,
+    12145
+   ],
+   "spacing_um": 8.64,
+   "crop_mm": 2.212,
+   "umbilicus": "data/umb/estimated_core/PHerc0268.json",
+   "umbilicus_estimated": true,
+   "umbilicus_kind": "estimated_core",
+   "umbilicus_spread": {
+    "median": 781.5,
+    "slices": 18,
+    "above_warn": 12,
+    "warn": 700.0
+   },
+   "z_reserved_exact": 9888,
+   "zroi": [
+    9856,
+    14833
+   ],
+   "slices_below_reserved": 32,
+   "crops": 112694,
+   "crops_source": "docs/count_PHerc0268_t2.json",
+   "l40s_hours_est": 193.8,
+   "l40s_hours_est_block_schedule": 378.4
+  },
+  "PHerc0358": {
+   "volume_id": "20250821151737",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    14744,
+    7783,
+    7783
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/official/PHerc0358.json",
+   "umbilicus_estimated": false,
+   "umbilicus_kind": "official",
+   "z_reserved_exact": 9829,
+   "zroi": [
+    9728,
+    14744
+   ],
+   "slices_below_reserved": 101,
+   "crops": 38922,
+   "crops_source": "docs/count_PHerc0358_t2.json",
+   "l40s_hours_est": 66.9,
+   "l40s_hours_est_block_schedule": 130.7
+  },
+  "PHerc0800": {
+   "volume_id": "20250521135224",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr",
+   "shape_zyx": [
+    24298,
+    9867,
+    9867
+   ],
+   "spacing_um": 8.64,
+   "crop_mm": 2.212,
+   "umbilicus": "data/umb/official/PHerc0800.json",
+   "umbilicus_estimated": false,
+   "umbilicus_kind": "official",
+   "z_reserved_exact": 16198,
+   "zroi": [
+    16128,
+    24298
+   ],
+   "slices_below_reserved": 70,
+   "crops": 115619,
+   "crops_source": "docs/count_PHerc0800_t2.json",
+   "l40s_hours_est": 198.8,
+   "l40s_hours_est_block_schedule": 388.3
+  },
+  "PHerc0813": {
+   "volume_id": "20250821151723",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    16993,
+    7947,
+    7947
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/official/PHerc0813.json",
+   "umbilicus_estimated": false,
+   "umbilicus_kind": "official",
+   "z_reserved_exact": 11328,
+   "zroi": [
+    11264,
+    16993
+   ],
+   "slices_below_reserved": 64,
+   "crops": 47634,
+   "crops_source": "docs/count_PHerc0813_t2.json",
+   "l40s_hours_est": 81.9,
+   "l40s_hours_est_block_schedule": 160.0
+  },
+  "PHerc0826": {
+   "volume_id": "20250821151701",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    16920,
+    8169,
+    8169
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/official/PHerc0826.json",
+   "umbilicus_estimated": false,
+   "umbilicus_kind": "official",
+   "z_reserved_exact": 11280,
+   "zroi": [
+    11264,
+    16920
+   ],
+   "slices_below_reserved": 16,
+   "crops": 30835,
+   "crops_source": "docs/count_PHerc0826_t2.json",
+   "l40s_hours_est": 53.0,
+   "l40s_hours_est_block_schedule": 103.5
+  },
+  "PHerc1203": {
+   "volume_id": "20250820131727",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    18977,
+    6844,
+    6844
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/official/PHerc1203.json",
+   "umbilicus_estimated": false,
+   "umbilicus_kind": "official",
+   "z_reserved_exact": 12651,
+   "zroi": [
+    12544,
+    18977
+   ],
+   "slices_below_reserved": 107,
+   "crops": 50722,
+   "crops_source": "docs/count_PHerc1203_t2.json",
+   "l40s_hours_est": 87.2,
+   "l40s_hours_est_block_schedule": 170.3
+  },
+  "PHerc1218": {
+   "volume_id": "20250521120456",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr",
+   "shape_zyx": [
+    23247,
+    7593,
+    7593
+   ],
+   "spacing_um": 8.64,
+   "crop_mm": 2.212,
+   "umbilicus": "data/umb/estimated_core/PHerc1218.json",
+   "umbilicus_estimated": true,
+   "umbilicus_kind": "estimated_core",
+   "umbilicus_spread": {
+    "median": 755.0,
+    "slices": 28,
+    "above_warn": 17,
+    "warn": 700.0
+   },
+   "z_reserved_exact": 15498,
+   "zroi": [
+    15488,
+    23247
+   ],
+   "slices_below_reserved": 10,
+   "crops": 51372,
+   "crops_source": "docs/count_PHerc1218_t2.json",
+   "l40s_hours_est": 88.3,
+   "l40s_hours_est_block_schedule": 172.5
+  },
+  "PHerc1447": {
+   "volume_id": "20250521151220",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
+   "shape_zyx": [
+    24297,
+    8343,
+    8343
+   ],
+   "spacing_um": 8.64,
+   "crop_mm": 2.212,
+   "umbilicus": "data/umb/estimated_core/PHerc1447.json",
+   "umbilicus_estimated": true,
+   "umbilicus_kind": "estimated_core",
+   "umbilicus_spread": {
+    "median": 615.9,
+    "slices": 29,
+    "above_warn": 6,
+    "warn": 700.0
+   },
+   "z_reserved_exact": 16198,
+   "zroi": [
+    16128,
+    24297
+   ],
+   "slices_below_reserved": 70,
+   "crops": 76685,
+   "crops_source": "docs/count_PHerc1447_t2.json",
+   "l40s_hours_est": 131.9,
+   "l40s_hours_est_block_schedule": 257.5
+  },
+  "PHerc1545": {
+   "volume_id": "20250821151648",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr",
+   "shape_zyx": [
+    20961,
+    7506,
+    7506
+   ],
+   "spacing_um": 9.362,
+   "crop_mm": 2.397,
+   "umbilicus": "data/umb/estimated_core/PHerc1545.json",
+   "umbilicus_estimated": true,
+   "umbilicus_kind": "estimated_core",
+   "umbilicus_spread": {
+    "median": 793.8,
+    "slices": 27,
+    "above_warn": 22,
+    "warn": 700.0
+   },
+   "z_reserved_exact": 13974,
+   "zroi": [
+    13952,
+    20961
+   ],
+   "slices_below_reserved": 22,
+   "crops": 34540,
+   "crops_source": "docs/count_PHerc1545_t2.json",
+   "l40s_hours_est": 59.4,
+   "l40s_hours_est_block_schedule": 116.0
+  }
+ },
+ "total": {
+  "scrolls": 13,
+  "crops": 782646,
+  "l40s_hours_est": 1345.7,
+  "l40s_hours_est_block_schedule": 2628.2,
+  "umbilicus_estimated": [
+   "PHerc0191",
+   "PHerc0257",
+   "PHerc0268",
+   "PHerc1218",
+   "PHerc1447",
+   "PHerc1545"
+  ]
+ }
+}

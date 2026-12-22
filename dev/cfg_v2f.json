@@ -1,0 +1,41 @@
+[
+ {
+  "name": "a_fast",
+  "fast": true,
+  "reader": "argusv3"
+ },
+ {
+  "name": "a_ctx16",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": 16
+ },
+ {
+  "name": "a_ctx48",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": 48
+ },
+ {
+  "name": "a_ctxall",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1
+ },
+ {
+  "name": "a8_ctx48",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": 48,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ }
+]

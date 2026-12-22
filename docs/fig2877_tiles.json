@@ -1,0 +1,78 @@
+{
+ "note": "per-tile AUC at the #2877 label points of each tile: ref_point = official reader-v3 2D map on the mesh; ours_point = ours at offset 0 (on the label mesh); ours_max4 = ours, max over offsets -4..+4 along the mesh normal (the image in the figure)",
+ "config": "entry",
+ "tiles": [
+  {
+   "segment": "20260220213127-w00",
+   "tile_yx": [
+    312,
+    624
+   ],
+   "points": 10792,
+   "ink_fraction": 0.1941,
+   "ref_point": 0.9114,
+   "ours_point": 0.7733,
+   "ours_max4": 0.8603
+  },
+  {
+   "segment": "20260220213127-w00",
+   "tile_yx": [
+    416,
+    624
+   ],
+   "points": 10117,
+   "ink_fraction": 0.2459,
+   "ref_point": 0.8913,
+   "ours_point": 0.8091,
+   "ours_max4": 0.8907
+  },
+  {
+   "segment": "20260220213127-w00",
+   "tile_yx": [
+    520,
+    520
+   ],
+   "points": 9996,
+   "ink_fraction": 0.285,
+   "ref_point": 0.9284,
+   "ours_point": 0.746,
+   "ours_max4": 0.8532
+  },
+  {
+   "segment": "20260220214732-auto_grown_20260220144552896",
+   "tile_yx": [
+    520,
+    312
+   ],
+   "points": 9419,
+   "ink_fraction": 0.3496,
+   "ref_point": 0.8245,
+   "ours_point": 0.7197,
+   "ours_max4": 0.7844
+  },
+  {
+   "segment": "20260220214732-auto_grown_20260220144552896",
+   "tile_yx": [
+    156,
+    416
+   ],
+   "points": 9331,
+   "ink_fraction": 0.3023,
+   "ref_point": 0.9585,
+   "ours_point": 0.8612,
+   "ours_max4": 0.9488
+  },
+  {
+   "segment": "20260221022814-auto_grown_20260220174252405",
+   "tile_yx": [
+    208,
+    468
+   ],
+   "points": 10558,
+   "ink_fraction": 0.2363,
+   "ref_point": 0.8056,
+   "ours_point": 0.7511,
+   "ours_max4": 0.8132
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+ "note": "Reads OUT_DIR/b2877_*.<seg>.<config>.npz (bench0841.py, offsets -12..12, blended as infer.py --seamless: the entry's predictions at every #2877 label point, with the official reader-v3 map value per point (ref_rv3) and, from this code version on, argus-v3 (ref_argus)) and, when present, OUT_DIR/infer2877.<segment>.npz (bench/score_zarr.py profiles of infer.py's own output zarr at the same points). When ref_argus is missing it is read from the S3 map tif in --cache at the points' render coordinates, exactly as bench0841.reference_scores does.  Labelled points are the strict #2877 points (supervision & validation masks); \"blank\" = labelled, no ink. For every score (ours on the mesh = offset 0; ours +-4 = max over offsets -4..+4 along the mesh normal; the official reader-v3 and argus-v3 2D maps on the hand-made mesh) and each recall R in (0.8, 0.9): the threshold that keeps R of the ink points, and the false-positive rate = fraction of blank points at or above it. For ours also: the fraction of blank points with predicted ink > 0.5, and of all points with ink > 0.5 at 8..12 voxels off the sheet (|offset| 8..12: neighbouring sheets or air, where nothing on this sheet should be read). Per segment and pooled over the 3 segments. Uncovered samples (no crop, NaN in the bench profile) count as 0, as infer.py writes them.",
+ "config": "entry",
+ "segments": {
+  "20260220213127-w00": {
+   "points": 30905,
+   "ink_points": 7432,
+   "blank_points": 23473,
+   "argus_values_from": "bench npz",
+   "ours_bench_point": {
+    "auc": 0.7756,
+    "at_recall_80": {
+     "threshold": 0.2652,
+     "recall": 0.8001,
+     "fpr": 0.4908
+    },
+    "at_recall_90": {
+     "threshold": 0.0385,
+     "recall": 0.9,
+     "fpr": 0.9137
+    },
+    "blank_gt_0.5": 0.0121,
+    "ink_gt_0.5": 0.2894
+   },
+   "ours_bench_max4": {
+    "auc": 0.8647,
+    "at_recall_80": {
+     "threshold": 0.3124,
+     "recall": 0.8001,
+     "fpr": 0.1882
+    },
+    "at_recall_90": {
+     "threshold": 0.2872,
+     "recall": 0.9,
+     "fpr": 0.375
+    },
+    "blank_gt_0.5": 0.0352,
+    "ink_gt_0.5": 0.3796
+   },
+   "ours_infer_point": {
+    "auc": 0.8015,
+    "at_recall_80": {
+     "threshold": 0.2784,
+     "recall": 0.8001,
+     "fpr": 0.3214
+    },
+    "at_recall_90": {
+     "threshold": 0.0617,
+     "recall": 0.9,
+     "fpr": 0.9155
+    },
+    "blank_gt_0.5": 0.0141,
+    "ink_gt_0.5": 0.314
+   },
+   "ours_infer_max4": {
+    "auc": 0.8658,
+    "at_recall_80": {
+     "threshold": 0.3178,
+     "recall": 0.8001,
+     "fpr": 0.1892
+    },
+    "at_recall_90": {
+     "threshold": 0.2904,
+     "recall": 0.9,
+     "fpr": 0.3715
+    },
+    "blank_gt_0.5": 0.0391,
+    "ink_gt_0.5": 0.3955
+   },
+   "map_reader_v3": {
+    "auc": 0.9075,
+    "at_recall_80": {
+     "threshold": 93.0,
+     "recall": 0.8019,
+     "fpr": 0.149
+    },
+    "at_recall_90": {
+     "threshold": 76.0,
+     "recall": 0.9045,
+     "fpr": 0.2796
+    }
+   },
+   "map_argus_v3": {
+    "auc": 0.9239,
+    "at_recall_80": {
+     "threshold": 122.0,
+     "recall": 0.8021,
+     "fpr": 0.11
+    },
+    "at_recall_90": {
+     "threshold": 72.0,
+     "recall": 0.9002,
+     "fpr": 0.2238
+    }
+   },
+   "ours_bench_off_sheet_gt_0.5": {
+    "blank": 0.116,
+    "ink": 0.2624
+   }
+  },
+  "20260220214732-auto_grown_20260220144552896": {
+   "points": 18750,
+   "ink_points": 6114,
+   "blank_points": 12636,
+   "argus_values_from": "bench npz",
+   "ours_bench_point": {
+    "auc": 0.7939,
+    "at_recall_80": {
+     "threshold": 0.2917,
+     "recall": 0.8001,
+     "fpr": 0.4069
+    },
+    "at_recall_90": {
+     "threshold": 0.1968,
+     "recall": 0.9001,
+     "fpr": 0.8524
+    },
+    "blank_gt_0.5": 0.0568,
+    "ink_gt_0.5": 0.5321
+   },
+   "ours_bench_max4": {
+    "auc": 0.8702,
+    "at_recall_80": {
+     "threshold": 0.3768,
+     "recall": 0.8001,
+     "fpr": 0.1904
+    },
+    "at_recall_90": {
+     "threshold": 0.3156,
+     "recall": 0.9001,
+     "fpr": 0.3837
+    },
+    "blank_gt_0.5": 0.0756,
+    "ink_gt_0.5": 0.6268
+   },
+   "ours_infer_point": {
+    "auc": 0.8133,
+    "at_recall_80": {
+     "threshold": 0.3082,
+     "recall": 0.8001,
+     "fpr": 0.3392
+    },
+    "at_recall_90": {
+     "threshold": 0.2714,
+     "recall": 0.9001,
+     "fpr": 0.6457
+    },
+    "blank_gt_0.5": 0.0589,
+    "ink_gt_0.5": 0.5499
+   },
+   "ours_infer_max4": {
+    "auc": 0.8731,
+    "at_recall_80": {
+     "threshold": 0.3844,
+     "recall": 0.8001,
+     "fpr": 0.1858
+    },
+    "at_recall_90": {
+     "threshold": 0.3216,
+     "recall": 0.9006,
+     "fpr": 0.3811
+    },
+    "blank_gt_0.5": 0.0797,
+    "ink_gt_0.5": 0.6402
+   },
+   "map_reader_v3": {
+    "auc": 0.8889,
+    "at_recall_80": {
+     "threshold": 112.0,
+     "recall": 0.8005,
+     "fpr": 0.1435
+    },
+    "at_recall_90": {
+     "threshold": 82.0,
+     "recall": 0.9043,
+     "fpr": 0.289
+    }
+   },
+   "map_argus_v3": {
+    "auc": 0.9041,
+    "at_recall_80": {
+     "threshold": 181.0,
+     "recall": 0.8003,
+     "fpr": 0.1189
+    },
+    "at_recall_90": {
+     "threshold": 117.0,
+     "recall": 0.9004,
+     "fpr": 0.2096
+    }
+   },
+   "ours_bench_off_sheet_gt_0.5": {
+    "blank": 0.1077,
+    "ink": 0.2843
+   }
+  },
+  "20260221022814-auto_grown_20260220174252405": {
+   "points": 10558,
+   "ink_points": 2495,
+   "blank_points": 8063,
+   "argus_values_from": "bench npz",
+   "ours_bench_point": {
+    "auc": 0.7511,
+    "at_recall_80": {
+     "threshold": 0.2671,
+     "recall": 0.8,
+     "fpr": 0.5224
+    },
+    "at_recall_90": {
+     "threshold": 0.0299,
+     "recall": 0.9002,
+     "fpr": 0.8664
+    },
+    "blank_gt_0.5": 0.0454,
+    "ink_gt_0.5": 0.3884
+   },
+   "ours_bench_max4": {
+    "auc": 0.8132,
+    "at_recall_80": {
+     "threshold": 0.3184,
+     "recall": 0.8,
+     "fpr": 0.36
+    },
+    "at_recall_90": {
+     "threshold": 0.2757,
+     "recall": 0.9002,
+     "fpr": 0.6277
+    },
+    "blank_gt_0.5": 0.0699,
+    "ink_gt_0.5": 0.5066
+   },
+   "ours_infer_point": {
+    "auc": 0.7574,
+    "at_recall_80": {
+     "threshold": 0.2719,
+     "recall": 0.8,
+     "fpr": 0.528
+    },
+    "at_recall_90": {
+     "threshold": 0.0548,
+     "recall": 0.9002,
+     "fpr": 0.8647
+    },
+    "blank_gt_0.5": 0.0475,
+    "ink_gt_0.5": 0.4008
+   },
+   "ours_infer_max4": {
+    "auc": 0.8106,
+    "at_recall_80": {
+     "threshold": 0.3222,
+     "recall": 0.8,
+     "fpr": 0.3686
+    },
+    "at_recall_90": {
+     "threshold": 0.2775,
+     "recall": 0.9002,
+     "fpr": 0.6437
+    },
+    "blank_gt_0.5": 0.0738,
+    "ink_gt_0.5": 0.5154
+   },
+   "map_reader_v3": {
+    "auc": 0.8056,
+    "at_recall_80": {
+     "threshold": 74.0,
+     "recall": 0.8,
+     "fpr": 0.4052
+    },
+    "at_recall_90": {
+     "threshold": 67.0,
+     "recall": 0.9078,
+     "fpr": 0.6623
+    }
+   },
+   "map_argus_v3": {
+    "auc": 0.8139,
+    "at_recall_80": {
+     "threshold": 72.0,
+     "recall": 0.8008,
+     "fpr": 0.3537
+    },
+    "at_recall_90": {
+     "threshold": 45.0,
+     "recall": 0.9034,
+     "fpr": 0.6752
+    }
+   },
+   "ours_bench_off_sheet_gt_0.5": {
+    "blank": 0.1798,
+    "ink": 0.3138
+   }
+  }
+ },
+ "pooled": {
+  "ours_bench_point": {
+   "auc": 0.7781,
+   "at_recall_80": {
+    "threshold": 0.2749,
+    "recall": 0.8,
+    "fpr": 0.4177
+   },
+   "at_recall_90": {
+    "threshold": 0.0842,
+    "recall": 0.9,
+    "fpr": 0.8851
+   },
+   "blank_gt_0.5": 0.0309,
+   "ink_gt_0.5": 0.3973
+  },
+  "ours_bench_max4": {
+   "auc": 0.8563,
+   "at_recall_80": {
+    "threshold": 0.3309,
+    "recall": 0.8,
+    "fpr": 0.2222
+   },
+   "at_recall_90": {
+    "threshold": 0.2909,
+    "recall": 0.9,
+    "fpr": 0.4262
+   },
+   "blank_gt_0.5": 0.0531,
+   "ink_gt_0.5": 0.4935
+  },
+  "ours_infer_point": {
+   "auc": 0.7981,
+   "at_recall_80": {
+    "threshold": 0.2863,
+    "recall": 0.8004,
+    "fpr": 0.3529
+   },
+   "at_recall_90": {
+    "threshold": 0.1632,
+    "recall": 0.9,
+    "fpr": 0.8857
+   },
+   "blank_gt_0.5": 0.033,
+   "ink_gt_0.5": 0.4174
+  },
+  "ours_infer_max4": {
+   "auc": 0.8575,
+   "at_recall_80": {
+    "threshold": 0.3376,
+    "recall": 0.8,
+    "fpr": 0.2208
+   },
+   "at_recall_90": {
+    "threshold": 0.2949,
+    "recall": 0.9,
+    "fpr": 0.4208
+   },
+   "blank_gt_0.5": 0.057,
+   "ink_gt_0.5": 0.5074
+  },
+  "map_reader_v3": {
+   "auc": 0.887,
+   "at_recall_80": {
+    "threshold": 93.0,
+    "recall": 0.802,
+    "fpr": 0.167
+   },
+   "at_recall_90": {
+    "threshold": 74.0,
+    "recall": 0.9029,
+    "fpr": 0.351
+   }
+  },
+  "map_argus_v3": {
+   "auc": 0.8999,
+   "at_recall_80": {
+    "threshold": 133.0,
+    "recall": 0.8009,
+    "fpr": 0.1303
+   },
+   "at_recall_90": {
+    "threshold": 69.0,
+    "recall": 0.9011,
+    "fpr": 0.2978
+   }
+  }
+ },
+ "mean_of_segments": {
+  "ours_bench_point": {
+   "auc": 0.7735,
+   "fpr_at_recall_80": 0.4734,
+   "fpr_at_recall_90": 0.8775,
+   "blank_gt_0.5": 0.0381,
+   "ink_gt_0.5": 0.4033
+  },
+  "ours_bench_max4": {
+   "auc": 0.8494,
+   "fpr_at_recall_80": 0.2462,
+   "fpr_at_recall_90": 0.4621,
+   "blank_gt_0.5": 0.0602,
+   "ink_gt_0.5": 0.5043
+  },
+  "ours_infer_point": {
+   "auc": 0.7907,
+   "fpr_at_recall_80": 0.3962,
+   "fpr_at_recall_90": 0.8086,
+   "blank_gt_0.5": 0.0402,
+   "ink_gt_0.5": 0.4216
+  },
+  "ours_infer_max4": {
+   "auc": 0.8498,
+   "fpr_at_recall_80": 0.2479,
+   "fpr_at_recall_90": 0.4654,
+   "blank_gt_0.5": 0.0642,
+   "ink_gt_0.5": 0.517
+  },
+  "map_reader_v3": {
+   "auc": 0.8673,
+   "fpr_at_recall_80": 0.2326,
+   "fpr_at_recall_90": 0.4103
+  },
+  "map_argus_v3": {
+   "auc": 0.8806,
+   "fpr_at_recall_80": 0.1942,
+   "fpr_at_recall_90": 0.3695
+  }
+ },
+ "reading": "fpr at recall R: the share of labelled blank points the score calls ink when its threshold keeps R of the ink points. threshold 0 means the score is 0 at more than 1 - R of the ink points (the slab missed them), so every point is called ink at that recall. Lower fpr = fewer false positives."
+}

@@ -1,0 +1,37 @@
+{
+ "note": "Expected values for bench/check_table.py (AUC, tolerance tol) for THE ENTRY, infer.py --mode entry (entry_mode; old name quality_rv3, the same settings). bench_entry = bench0841 config entry (bench/cfg_entry.json; config quality_rv3 in the source runs, the same settings), blended stride 128 as infer.py --seamless (#2877, 3 segments); infer_entry = infer.py --mode entry --seamless output zarr on the #2877 tile bboxes, scored at the label points by bench/score_zarr.py. max4 = max over offsets -4..+4 along the label-mesh normal; point = at offset 0. Only the entry is checked; the argus-v3 alternatives (alt_argus, alt_argus_fast) are printed when present, never required. The values come from named runs (see source: run name, code hash of the code it ran, machine, date); check_table.py says REPRO PASS when a run reproduces them within tol, which shows reproducibility, not correctness. null = not yet filled: check_table.py then reports REPRO INCOMPLETE.",
+ "entry_mode": "entry",
+ "tol": 0.005,
+ "bench_entry": {
+  "20260220213127-w00": {
+   "max4": 0.8647,
+   "point": 0.7756
+  },
+  "20260220214732-auto_grown_20260220144552896": {
+   "max4": 0.8702,
+   "point": 0.7939
+  },
+  "20260221022814-auto_grown_20260220174252405": {
+   "max4": 0.8132,
+   "point": 0.7511
+  }
+ },
+ "infer_entry": {
+  "20260220213127-w00": {
+   "max4": 0.8658,
+   "point": 0.8015
+  },
+  "20260220214732-auto_grown_20260220144552896": {
+   "max4": 0.8731,
+   "point": 0.8133
+  },
+  "20260221022814-auto_grown_20260220174252405": {
+   "max4": 0.8106,
+   "point": 0.7574
+  }
+ },
+ "source": {
+  "bench_entry": "run ves-rel3-1 (20.12.2026, fresh AWS g6e.4xlarge spot, 1 x NVIDIA L40S; code hash bff4dca09930f14e4d62166309f8354545ee6f2b09f48772432be62f586f890d): bench/run_fallback_2877.sh = bench0841.py config quality_rv3 (the same settings as bench/cfg_entry.json quality_rv3), blended stride 128, offsets -12..12; the values of docs/fallback_rv3_2877.json (\"fallback\"). Run ves-rel4-1 (below) reproduced all 6 to 4 decimals.",
+  "infer_entry": "run ves-rel4-1 (21.12.2026, fresh AWS g6e.4xlarge spot, 1 x NVIDIA L40S; docker build + env/repro.sh, REPRO INCOMPLETE with the 6 bench_entry values OK; code hash 2afae000939329ac7ac1a4931a24b476404eacdc65252bee35850e9582286265, which differs from this file's code only in these 6 values and this note): infer.py --mode quality_rv3 --seamless on the #2877 tiles, the values of its metrics.json (infer.py quality_rv3 --seamless rows)."
+ }
+}

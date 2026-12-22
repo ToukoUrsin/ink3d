@@ -1,0 +1,268 @@
+{
+ "note": "Superset rule of bench/overlap2877.py applied to the second benchmark: drop every label point that a 256^3 crop touching an atlas-mini-h-allowed training window (geometry only, no ink) of the same scan could produce. Windows on PHerc1447 20250521151220: 1458; on PHerc0846A 20250728152254: 873. Config entry (entry = the entry, infer.py --mode entry; alt_argus = --mode alt_argus, argus-v3); max4 = max over -4..4 voxels along the label-mesh normal, point = on the mesh. Written by bench/overlap_second.py from the outputs of bench/clean/run_clean.sh. Windows list sha256 db85c2053ee7e9637d48fc2fbc9c5c6be60cebb42befc015353bc5f72755b35c.",
+ "config": "entry",
+ "offsets": [
+  -4,
+  4
+ ],
+ "sets": {
+  "PHerc1447_w058": {
+   "points": 40000,
+   "kept": 19970,
+   "max4_all": 0.8029,
+   "max4_kept": 0.7016,
+   "point_all": 0.7849,
+   "point_kept": 0.7061
+  },
+  "PHerc1447_w060": {
+   "points": 40000,
+   "kept": 20015,
+   "max4_all": 0.5039,
+   "max4_kept": 0.595,
+   "point_all": 0.5241,
+   "point_kept": 0.6041
+  },
+  "PHerc0846A_20260921094413": {
+   "points": 40000,
+   "kept": 0,
+   "max4_all": 0.5983,
+   "max4_kept": null,
+   "point_all": 0.5647,
+   "point_kept": null
+  },
+  "PHerc0846A_20261012065813": {
+   "points": 40000,
+   "kept": 40000,
+   "max4_all": 0.7607,
+   "max4_kept": 0.7607,
+   "point_all": 0.6064,
+   "point_kept": 0.6064
+  },
+  "PHerc0846A_20261012065817": {
+   "points": 40000,
+   "kept": 40000,
+   "max4_all": 0.7262,
+   "max4_kept": 0.7262,
+   "point_all": 0.6528,
+   "point_kept": 0.6528
+  },
+  "PHerc0846A_20261012065819": {
+   "points": 40000,
+   "kept": 40000,
+   "max4_all": 0.4954,
+   "max4_kept": 0.4954,
+   "point_all": 0.4133,
+   "point_kept": 0.4133
+  },
+  "PHerc0846A_20261012065821": {
+   "points": 40000,
+   "kept": 40000,
+   "max4_all": 0.514,
+   "max4_kept": 0.514,
+   "point_all": 0.5928,
+   "point_kept": 0.5928
+  },
+  "PHerc0846A_20261012065823": {
+   "points": 40000,
+   "kept": 40000,
+   "max4_all": 0.6872,
+   "max4_kept": 0.6872,
+   "point_all": 0.4673,
+   "point_kept": 0.4673
+  },
+  "PHerc0846A_20261012073244": {
+   "points": 40000,
+   "kept": 40000,
+   "max4_all": 0.6267,
+   "max4_kept": 0.6267,
+   "point_all": 0.6598,
+   "point_kept": 0.6598
+  },
+  "w058_0": {
+   "points": 25000,
+   "kept": 7766,
+   "max4_all": 0.8259,
+   "max4_kept": 0.7509,
+   "point_all": 0.7911,
+   "point_kept": 0.7255
+  },
+  "w058_1": {
+   "points": 25000,
+   "kept": 14907,
+   "max4_all": 0.8484,
+   "max4_kept": 0.8923,
+   "point_all": 0.8012,
+   "point_kept": 0.8611
+  },
+  "w060_0": {
+   "points": 25000,
+   "kept": 10344,
+   "max4_all": 0.8412,
+   "max4_kept": 0.8879,
+   "point_all": 0.8234,
+   "point_kept": 0.8886
+  },
+  "w060_1": {
+   "points": 25000,
+   "kept": 9427,
+   "max4_all": 0.7456,
+   "max4_kept": 0.7751,
+   "point_all": 0.7273,
+   "point_kept": 0.7809
+  }
+ },
+ "summary": {
+  "1447_windows_max4_mean_all": 0.815,
+  "1447_windows_max4_mean_kept": 0.827,
+  "1447_windows_point_mean_all": 0.786,
+  "1447_windows_point_mean_kept": 0.814,
+  "1447_tiles_w058_max4_all_kept": [
+   0.803,
+   0.702
+  ],
+  "1447_tiles_w058_point_all_kept": [
+   0.785,
+   0.706
+  ],
+  "1447_tiles_w060_max4_all_kept": [
+   0.504,
+   0.595
+  ],
+  "1447_tiles_w060_point_all_kept": [
+   0.524,
+   0.604
+  ]
+ },
+ "also": {
+  "A_stock": {
+   "sets": {
+    "PHerc1447_w058": {
+     "points": 40000,
+     "kept": 19970,
+     "max4_all": 0.8057,
+     "max4_kept": 0.6864,
+     "point_all": 0.6082,
+     "point_kept": 0.5113
+    },
+    "PHerc1447_w060": {
+     "points": 40000,
+     "kept": 20015,
+     "max4_all": 0.4749,
+     "max4_kept": 0.5383,
+     "point_all": 0.5215,
+     "point_kept": 0.6137
+    },
+    "PHerc0846A_20260921094413": {
+     "points": 40000,
+     "kept": 0,
+     "max4_all": 0.5778,
+     "max4_kept": null,
+     "point_all": 0.5562,
+     "point_kept": null
+    },
+    "PHerc0846A_20261012065813": {
+     "points": 40000,
+     "kept": 40000,
+     "max4_all": 0.5396,
+     "max4_kept": 0.5396,
+     "point_all": 0.5765,
+     "point_kept": 0.5765
+    },
+    "PHerc0846A_20261012065817": {
+     "points": 40000,
+     "kept": 40000,
+     "max4_all": 0.7322,
+     "max4_kept": 0.7322,
+     "point_all": 0.6038,
+     "point_kept": 0.6038
+    },
+    "PHerc0846A_20261012065819": {
+     "points": 40000,
+     "kept": 40000,
+     "max4_all": 0.4585,
+     "max4_kept": 0.4585,
+     "point_all": 0.4385,
+     "point_kept": 0.4385
+    },
+    "PHerc0846A_20261012065821": {
+     "points": 40000,
+     "kept": 40000,
+     "max4_all": 0.5406,
+     "max4_kept": 0.5406,
+     "point_all": 0.6325,
+     "point_kept": 0.6325
+    },
+    "PHerc0846A_20261012065823": {
+     "points": 40000,
+     "kept": 40000,
+     "max4_all": 0.5089,
+     "max4_kept": 0.5089,
+     "point_all": 0.4281,
+     "point_kept": 0.4281
+    },
+    "PHerc0846A_20261012073244": {
+     "points": 40000,
+     "kept": 40000,
+     "max4_all": 0.4932,
+     "max4_kept": 0.4932,
+     "point_all": 0.5369,
+     "point_kept": 0.5369
+    },
+    "w058_0": {
+     "points": 25000,
+     "kept": 7766,
+     "max4_all": 0.8397,
+     "max4_kept": 0.7805,
+     "point_all": 0.7216,
+     "point_kept": 0.6889
+    },
+    "w058_1": {
+     "points": 25000,
+     "kept": 14907,
+     "max4_all": 0.8177,
+     "max4_kept": 0.8841,
+     "point_all": 0.6464,
+     "point_kept": 0.7519
+    },
+    "w060_0": {
+     "points": 25000,
+     "kept": 10344,
+     "max4_all": 0.8086,
+     "max4_kept": 0.8701,
+     "point_all": 0.669,
+     "point_kept": 0.8034
+    },
+    "w060_1": {
+     "points": 25000,
+     "kept": 9427,
+     "max4_all": 0.7235,
+     "max4_kept": 0.7759,
+     "point_all": 0.6345,
+     "point_kept": 0.6864
+    }
+   },
+   "summary": {
+    "1447_windows_max4_mean_all": 0.797,
+    "1447_windows_max4_mean_kept": 0.828,
+    "1447_windows_point_mean_all": 0.668,
+    "1447_windows_point_mean_kept": 0.733,
+    "1447_tiles_w058_max4_all_kept": [
+     0.806,
+     0.686
+    ],
+    "1447_tiles_w058_point_all_kept": [
+     0.608,
+     0.511
+    ],
+    "1447_tiles_w060_max4_all_kept": [
+     0.475,
+     0.538
+    ],
+    "1447_tiles_w060_point_all_kept": [
+     0.521,
+     0.614
+    ]
+   }
+  }
+ }
+}

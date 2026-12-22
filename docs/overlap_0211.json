@@ -1,0 +1,14 @@
+{
+ "windows_on_scan": 131,
+ "all": {
+  "points": 873755,
+  "pearson_max": 0.8224151610556992,
+  "auc_vs_mesh_top15_max": 0.9359737291863436
+ },
+ "kept": {
+  "points": 729744,
+  "pearson_max": 0.8169590091138923,
+  "auc_vs_mesh_top15_max": 0.9358455702375651
+ },
+ "kept_fraction": 0.8351814868012201
+}

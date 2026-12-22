@@ -1,0 +1,269 @@
+{
+ "note": "Second benchmark (confirmation set): AUC of the 3D output at label points; max4 = max over -4..+4 voxels along the label mesh normal, point = on the mesh; far_near_ink = mean over ink points of max(|offset| 8..12) / max(|offset| <= 2). entry = the entry, infer.py --mode entry (reader-v3, slab -4..3, dihedral TTA x8); stock_incrop = incrop-3d-ink as published (its surface pass, its read with reader-v3, its slab -1..2; report only, not checked); only when the run had argus-v3 (report only): alt_argus = the entry with argus-v3 (infer.py --mode alt_argus), alt_argus_fast = alt_argus without the TTA, alt_argus_old_slab = alt_argus with the previous slab -1..2. Blended stride 128 (infer.py --seamless blending). Points: PHerc1447 windows from bench/prep1447.py; PHerc1447 tiles (bench/clean/build_1447_tiles.py) and PHerc0846A sheets (bench/clean/build_846a.py), 4 tiles of 104 px per segment, 40k points. Rebuilt by bench/clean/run_clean.sh.",
+ "sets": {
+  "PHerc0846A_20260921094413": {
+   "stock_incrop": {
+    "point": 0.5562,
+    "max4": 0.5778,
+    "max1": 0.5654,
+    "mean3": 0.5454,
+    "far_near_ink": 0.7818,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.5647,
+    "max4": 0.5983,
+    "max1": 0.5771,
+    "mean3": 0.5717,
+    "far_near_ink": 1.0211,
+    "n": 40000
+   }
+  },
+  "PHerc0846A_20261012065813": {
+   "stock_incrop": {
+    "point": 0.5765,
+    "max4": 0.5396,
+    "max1": 0.575,
+    "mean3": 0.5792,
+    "far_near_ink": 1.3903,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.6064,
+    "max4": 0.7607,
+    "max1": 0.6391,
+    "mean3": 0.635,
+    "far_near_ink": 1.0933,
+    "n": 40000
+   }
+  },
+  "PHerc0846A_20261012065817": {
+   "stock_incrop": {
+    "point": 0.6038,
+    "max4": 0.7322,
+    "max1": 0.626,
+    "mean3": 0.626,
+    "far_near_ink": 0.9929,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.6528,
+    "max4": 0.7262,
+    "max1": 0.7052,
+    "mean3": 0.6618,
+    "far_near_ink": 0.986,
+    "n": 40000
+   }
+  },
+  "PHerc0846A_20261012065819": {
+   "stock_incrop": {
+    "point": 0.4385,
+    "max4": 0.4585,
+    "max1": 0.4502,
+    "mean3": 0.4266,
+    "far_near_ink": 1.1468,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.4133,
+    "max4": 0.4954,
+    "max1": 0.443,
+    "mean3": 0.3912,
+    "far_near_ink": 1.0946,
+    "n": 40000
+   }
+  },
+  "PHerc0846A_20261012065821": {
+   "stock_incrop": {
+    "point": 0.6325,
+    "max4": 0.5406,
+    "max1": 0.6122,
+    "mean3": 0.6203,
+    "far_near_ink": 1.0361,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.5928,
+    "max4": 0.514,
+    "max1": 0.5467,
+    "mean3": 0.6512,
+    "far_near_ink": 1.027,
+    "n": 40000
+   }
+  },
+  "PHerc0846A_20261012065823": {
+   "stock_incrop": {
+    "point": 0.4281,
+    "max4": 0.5089,
+    "max1": 0.4569,
+    "mean3": 0.4561,
+    "far_near_ink": 1.4449,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.4673,
+    "max4": 0.6872,
+    "max1": 0.5358,
+    "mean3": 0.5261,
+    "far_near_ink": 1.1731,
+    "n": 40000
+   }
+  },
+  "PHerc0846A_20261012073244": {
+   "stock_incrop": {
+    "point": 0.5369,
+    "max4": 0.4932,
+    "max1": 0.5282,
+    "mean3": 0.4504,
+    "far_near_ink": 1.1242,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.6598,
+    "max4": 0.6267,
+    "max1": 0.6717,
+    "mean3": 0.5943,
+    "far_near_ink": 1.034,
+    "n": 40000
+   }
+  },
+  "PHerc1447_w058": {
+   "stock_incrop": {
+    "point": 0.6082,
+    "max4": 0.8057,
+    "max1": 0.6769,
+    "mean3": 0.6939,
+    "far_near_ink": 0.6089,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.7849,
+    "max4": 0.8029,
+    "max1": 0.8063,
+    "mean3": 0.7617,
+    "far_near_ink": 0.6599,
+    "n": 40000
+   }
+  },
+  "PHerc1447_w060": {
+   "stock_incrop": {
+    "point": 0.5215,
+    "max4": 0.4749,
+    "max1": 0.4857,
+    "mean3": 0.5193,
+    "far_near_ink": 1.0991,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.5241,
+    "max4": 0.5039,
+    "max1": 0.5071,
+    "mean3": 0.5092,
+    "far_near_ink": 1.1274,
+    "n": 40000
+   }
+  },
+  "w058_0": {
+   "stock_incrop": {
+    "point": 0.7216,
+    "max4": 0.8397,
+    "max1": 0.7877,
+    "mean3": 0.7763,
+    "far_near_ink": 0.4659,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.7911,
+    "max4": 0.8259,
+    "max1": 0.8162,
+    "mean3": 0.7818,
+    "far_near_ink": 0.6231,
+    "n": 25000
+   }
+  },
+  "w058_1": {
+   "stock_incrop": {
+    "point": 0.6464,
+    "max4": 0.8177,
+    "max1": 0.7158,
+    "mean3": 0.7143,
+    "far_near_ink": 0.6348,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.8012,
+    "max4": 0.8484,
+    "max1": 0.8224,
+    "mean3": 0.7865,
+    "far_near_ink": 0.6894,
+    "n": 25000
+   }
+  },
+  "w060_0": {
+   "stock_incrop": {
+    "point": 0.669,
+    "max4": 0.8086,
+    "max1": 0.7461,
+    "mean3": 0.678,
+    "far_near_ink": 0.5884,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.8234,
+    "max4": 0.8412,
+    "max1": 0.8332,
+    "mean3": 0.7519,
+    "far_near_ink": 0.7172,
+    "n": 25000
+   }
+  },
+  "w060_1": {
+   "stock_incrop": {
+    "point": 0.6345,
+    "max4": 0.7235,
+    "max1": 0.6797,
+    "mean3": 0.6673,
+    "far_near_ink": 0.6159,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.7273,
+    "max4": 0.7456,
+    "max1": 0.7364,
+    "mean3": 0.7126,
+    "far_near_ink": 0.7696,
+    "n": 25000
+   }
+  }
+ },
+ "control_2d_note": "2D positive control (bench/clean/control2d.py): reader-v3 and, when the run had argus-v3, argus-v3 (base weights, no TTA) read on a 17-layer render of the LABEL MESH at the same tiles (uses the mesh, so not a mesh-free method), layers along +n (recto side), centred on the mesh; mean2 = mean of the two readers' probabilities (only with both).",
+ "control_2d": {
+  "PHerc0846A_20260921094413": {
+   "readerv3|s+1|c+0": 0.543
+  },
+  "PHerc0846A_20261012065813": {
+   "readerv3|s+1|c+0": 0.893
+  },
+  "PHerc0846A_20261012065817": {
+   "readerv3|s+1|c+0": 0.822
+  },
+  "PHerc0846A_20261012065819": {
+   "readerv3|s+1|c+0": 0.697
+  },
+  "PHerc0846A_20261012065821": {
+   "readerv3|s+1|c+0": 0.715
+  },
+  "PHerc0846A_20261012065823": {
+   "readerv3|s+1|c+0": 0.747
+  },
+  "PHerc0846A_20261012073244": {
+   "readerv3|s+1|c+0": 0.657
+  },
+  "PHerc1447_w058": {
+   "readerv3|s+1|c+0": 0.827
+  },
+  "PHerc1447_w060": {
+   "readerv3|s+1|c+0": 0.602
+  }
+ }
+}

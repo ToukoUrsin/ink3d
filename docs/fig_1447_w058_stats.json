@@ -1,0 +1,49 @@
+{
+ "panel_px": [
+  600,
+  1400
+ ],
+ "window_rows_cols": [
+  2700,
+  3900,
+  1000,
+  3800
+ ],
+ "ds": 2,
+ "scale_bar_px_per_mm": 57.87,
+ "labelled_px": 636930,
+ "labelled_and_covered_px": 635254,
+ "ink_frac": 0.22410405916373607,
+ "auc_max4_at_labelled_px": 0.8541473088143059,
+ "coverage_of_labelled_px": 0.9973686276356899,
+ "render_stats": {
+  "z_range": [
+   12923.302017211914,
+   14290.138717651367
+  ],
+  "crops": 667,
+  "sec_per_crop": 5.567643871907888,
+  "points": 840000,
+  "covered": 0.9949416666666666,
+  "config": {
+   "fast": true,
+   "reader": "readerv3",
+   "ctx": -1,
+   "syms": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "surface_mode": "w27b",
+   "slab": [
+    -4,
+    3
+   ]
+  }
+ }
+}

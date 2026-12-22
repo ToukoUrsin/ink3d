@@ -1,0 +1,101 @@
+{
+ "windows": 17098,
+ "by_reserved_volume": {
+  "PHerc0800_20250521135224": {
+   "n": 2403,
+   "max_z_end": 16128,
+   "z_reserved_exact": 16198
+  },
+  "PHerc1218_20250521120456": {
+   "n": 775,
+   "max_z_end": 15488,
+   "z_reserved_exact": 15498
+  },
+  "PHerc0813_20250821151723": {
+   "n": 444,
+   "max_z_end": 11136,
+   "z_reserved_exact": 11328
+  },
+  "PHerc0211_20250821151803": {
+   "n": 131,
+   "max_z_end": 9344,
+   "z_reserved_exact": 12944
+  },
+  "PHerc1447_20250521151220": {
+   "n": 1458,
+   "max_z_end": 16000,
+   "z_reserved_exact": 16198
+  },
+  "PHerc1203_20250820131727": {
+   "n": 673,
+   "max_z_end": 12544,
+   "z_reserved_exact": 12651
+  },
+  "PHerc0826_20250821151701": {
+   "n": 532,
+   "max_z_end": 11264,
+   "z_reserved_exact": 11280
+  },
+  "PHerc1545_20250821151648": {
+   "n": 705,
+   "max_z_end": 13952,
+   "z_reserved_exact": 13974
+  },
+  "PHerc0125_20250821151825": {
+   "n": 1093,
+   "max_z_end": 13824,
+   "z_reserved_exact": 13893
+  },
+  "PHerc0257_20250821151750": {
+   "n": 46,
+   "max_z_end": 12416,
+   "z_reserved_exact": 12581
+  },
+  "PHerc0358_20250821151737": {
+   "n": 71,
+   "max_z_end": 9728,
+   "z_reserved_exact": 9829
+  },
+  "PHerc0191_20250821151635": {
+   "n": 35,
+   "max_z_end": 10880,
+   "z_reserved_exact": 12651
+  },
+  "PHerc0268_20251110183117": {
+   "n": 6,
+   "max_z_end": 4224,
+   "z_reserved_exact": 9888
+  }
+ },
+ "violations": [],
+ "scrolls": {
+  "PHerc0800": 2403,
+  "PHerc0846A": 873,
+  "PHerc0846B": 719,
+  "PHerc1218": 775,
+  "PHerc0814": 852,
+  "PHerc0813": 444,
+  "PHerc0139": 1653,
+  "PHerc0211": 131,
+  "PHerc1447": 1458,
+  "PHerc0175A": 1653,
+  "PHerc0841": 645,
+  "PHerc1203": 673,
+  "PHerc0826": 532,
+  "PHerc0306B": 1629,
+  "PHerc1545": 705,
+  "PHerc0175B": 136,
+  "PHerc0009B": 223,
+  "PHerc0125": 1093,
+  "PHerc0483B": 39,
+  "PHerc0483A": 115,
+  "PHerc0257": 46,
+  "PHerc0358": 71,
+  "PHerc0191": 35,
+  "PHerc0343": 104,
+  "PHerc0490B": 59,
+  "PHerc0490A": 15,
+  "PHerc1451": 11,
+  "PHerc0268": 6
+ }
+}

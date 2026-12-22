@@ -1,0 +1,216 @@
+{
+ "region_zyx": [
+  13824,
+  3712,
+  3328,
+  14464,
+  4352,
+  3968
+ ],
+ "ref": {
+  "zarr_ink3d": {
+   "format": "ink3d-1",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
+   "level": 0,
+   "shape": [
+    19400,
+    7703,
+    7703
+   ],
+   "spacing_um": 9.366,
+   "spacing_um_level0": 9.366,
+   "spacing_source": "volume name",
+   "predictor": "incrop",
+   "mode": "entry",
+   "entry": true,
+   "crop": 256,
+   "step": 128,
+   "seamless": true,
+   "single_pass": false,
+   "ink": "uint8 0..255 = ink probability x 255",
+   "coverage": "uint8 1 = at least one crop wrote a sheet value here"
+  },
+  "schedule": "blocks",
+  "crops": 729,
+  "skipped_empty": 0,
+  "not_near_points": 0,
+  "sec": 4132.2,
+  "sec_per_crop": 5.668
+ },
+ "single_pass": {
+  "zarr_ink3d": {
+   "format": "ink3d-1",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
+   "level": 0,
+   "shape": [
+    19400,
+    7703,
+    7703
+   ],
+   "spacing_um": 9.366,
+   "spacing_um_level0": 9.366,
+   "spacing_source": "volume name",
+   "predictor": "incrop",
+   "mode": "entry",
+   "entry": true,
+   "crop": 256,
+   "step": 128,
+   "seamless": true,
+   "single_pass": true,
+   "ink": "uint8 0..255 = ink probability x 255",
+   "coverage": "uint8 1 = at least one crop wrote a sheet value here"
+  },
+  "schedule": "single pass",
+  "crops": 343,
+  "skipped_empty": 0,
+  "not_near_points": 0,
+  "sec": 1950.8,
+  "sec_per_crop": 5.687
+ },
+ "single_pass_vs_ref": {
+  "ink": {
+   "voxels": 262144000,
+   "max_abs_diff_uint8": 1,
+   "max_abs_diff": 0.003922,
+   "voxels_differ": 8,
+   "frac_differ": 3e-08,
+   "mean_abs_diff_uint8": 0.0
+  },
+  "coverage": {
+   "voxels": 262144000,
+   "max_abs_diff_uint8": 0,
+   "max_abs_diff": 0.0,
+   "voxels_differ": 0,
+   "frac_differ": 0.0,
+   "mean_abs_diff_uint8": 0.0
+  },
+  "ref_ink_nonzero_frac": 0.7525,
+  "ref_coverage_frac": 0.7525
+ },
+ "crops_ratio_ref_over_single_pass": 2.1254,
+ "near_points": {
+  "points_in_region": 32618,
+  "radius": 13.0,
+  "covered_voxels": 19659561,
+  "single_pass": {
+   "zarr_ink3d": {
+    "format": "ink3d-1",
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
+    "level": 0,
+    "shape": [
+     19400,
+     7703,
+     7703
+    ],
+    "spacing_um": 9.366,
+    "spacing_um_level0": 9.366,
+    "spacing_source": "volume name",
+    "predictor": "incrop",
+    "mode": "entry",
+    "entry": true,
+    "crop": 256,
+    "step": 128,
+    "seamless": true,
+    "single_pass": true,
+    "ink": "uint8 0..255 = ink probability x 255",
+    "coverage": "uint8 1 = at least one crop wrote a sheet value here"
+   },
+   "schedule": "single pass",
+   "crops": 197,
+   "skipped_empty": 0,
+   "not_near_points": 146,
+   "sec": 1149.3,
+   "sec_per_crop": 5.834
+  },
+  "vs_full_ref_at_points": {
+   "ink": {
+    "voxels": 19659561,
+    "max_abs_diff_uint8": 1,
+    "max_abs_diff": 0.003922,
+    "voxels_differ": 1,
+    "frac_differ": 5e-08,
+    "mean_abs_diff_uint8": 0.0
+   },
+   "coverage": {
+    "voxels": 19659561,
+    "max_abs_diff_uint8": 0,
+    "max_abs_diff": 0.0,
+    "voxels_differ": 0,
+    "frac_differ": 0.0,
+    "mean_abs_diff_uint8": 0.0
+   }
+  },
+  "blocks": {
+   "zarr_ink3d": {
+    "format": "ink3d-1",
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
+    "level": 0,
+    "shape": [
+     19400,
+     7703,
+     7703
+    ],
+    "spacing_um": 9.366,
+    "spacing_um_level0": 9.366,
+    "spacing_source": "volume name",
+    "predictor": "incrop",
+    "mode": "entry",
+    "entry": true,
+    "crop": 256,
+    "step": 128,
+    "seamless": true,
+    "single_pass": false,
+    "ink": "uint8 0..255 = ink probability x 255",
+    "coverage": "uint8 1 = at least one crop wrote a sheet value here"
+   },
+   "schedule": "blocks",
+   "crops": 472,
+   "skipped_empty": 0,
+   "not_near_points": 257,
+   "sec": 2717.4,
+   "sec_per_crop": 5.757
+  },
+  "blocks_vs_full_ref_at_points": {
+   "ink": {
+    "voxels": 19659561,
+    "max_abs_diff_uint8": 1,
+    "max_abs_diff": 0.003922,
+    "voxels_differ": 1,
+    "frac_differ": 5e-08,
+    "mean_abs_diff_uint8": 0.0
+   },
+   "coverage": {
+    "voxels": 19659561,
+    "max_abs_diff_uint8": 0,
+    "max_abs_diff": 0.0,
+    "voxels_differ": 0,
+    "frac_differ": 0.0,
+    "mean_abs_diff_uint8": 0.0
+   }
+  },
+  "single_pass_vs_blocks_everywhere": {
+   "ink": {
+    "voxels": 262144000,
+    "max_abs_diff_uint8": 1,
+    "max_abs_diff": 0.003922,
+    "voxels_differ": 6,
+    "frac_differ": 2e-08,
+    "mean_abs_diff_uint8": 0.0
+   },
+   "coverage": {
+    "voxels": 262144000,
+    "max_abs_diff_uint8": 0,
+    "max_abs_diff": 0.0,
+    "voxels_differ": 0,
+    "frac_differ": 0.0,
+    "mean_abs_diff_uint8": 0.0
+   }
+  }
+ },
+ "verdict": {
+  "single_pass_within_1_255": true,
+  "single_pass_bit_identical": false,
+  "near_points_within_1_255_at_points": true,
+  "near_points_bit_identical_at_points": false
+ }
+}

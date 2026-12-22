@@ -1,0 +1,356 @@
+{
+ "note": "Report only (not checked). fallback = config quality_rv3 (infer.py --mode quality_rv3: the entry with reader-v3, named on the prize page, instead of argus-v3); entry = config l3c (infer.py --mode quality). bench/metrics.py on bench/bench0841.py profiles blended as infer.py --seamless: point = AUC on the label mesh, max4 = max over -4..+4 along the normal, mean3 = mean over -3..+3, far_near_ink = bleed (above 1 = more signal on neighbouring sheets than on the labelled one). Means are unweighted over the sets of a group. Second benchmark: point sets of bench/clean/run_clean.sh (PHerc1447 tiles and windows, PHerc0846A sheets).",
+ "sets": {
+  "PHerc1447_w058": {
+   "fallback": {
+    "point": 0.7849,
+    "max4": 0.8029,
+    "mean3": 0.7617,
+    "far_near_ink": 0.6599,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.7467,
+    "max4": 0.7571,
+    "mean3": 0.7374,
+    "far_near_ink": 0.5183,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": 0.0382,
+    "max4": 0.0458,
+    "mean3": 0.0243,
+    "far_near_ink": 0.1416
+   }
+  },
+  "PHerc1447_w060": {
+   "fallback": {
+    "point": 0.5241,
+    "max4": 0.5039,
+    "mean3": 0.5092,
+    "far_near_ink": 1.1274,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.543,
+    "max4": 0.5186,
+    "mean3": 0.5251,
+    "far_near_ink": 1.0763,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": -0.0189,
+    "max4": -0.0147,
+    "mean3": -0.0159,
+    "far_near_ink": 0.0511
+   }
+  },
+  "PHerc0846A_20260921094413": {
+   "fallback": {
+    "point": 0.5647,
+    "max4": 0.5983,
+    "mean3": 0.5717,
+    "far_near_ink": 1.0211,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.5834,
+    "max4": 0.6129,
+    "mean3": 0.5936,
+    "far_near_ink": 0.8938,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": -0.0187,
+    "max4": -0.0146,
+    "mean3": -0.0219,
+    "far_near_ink": 0.1273
+   }
+  },
+  "PHerc0846A_20261012065813": {
+   "fallback": {
+    "point": 0.6064,
+    "max4": 0.7607,
+    "mean3": 0.635,
+    "far_near_ink": 1.0933,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.5784,
+    "max4": 0.7306,
+    "mean3": 0.6256,
+    "far_near_ink": 1.1727,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": 0.028,
+    "max4": 0.0301,
+    "mean3": 0.0094,
+    "far_near_ink": -0.0794
+   }
+  },
+  "PHerc0846A_20261012065817": {
+   "fallback": {
+    "point": 0.6528,
+    "max4": 0.7262,
+    "mean3": 0.6618,
+    "far_near_ink": 0.986,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.598,
+    "max4": 0.6697,
+    "mean3": 0.6109,
+    "far_near_ink": 1.0342,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": 0.0548,
+    "max4": 0.0565,
+    "mean3": 0.0509,
+    "far_near_ink": -0.0482
+   }
+  },
+  "PHerc0846A_20261012065819": {
+   "fallback": {
+    "point": 0.4133,
+    "max4": 0.4954,
+    "mean3": 0.3912,
+    "far_near_ink": 1.0946,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.4031,
+    "max4": 0.4642,
+    "mean3": 0.4015,
+    "far_near_ink": 1.1128,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": 0.0102,
+    "max4": 0.0312,
+    "mean3": -0.0103,
+    "far_near_ink": -0.0182
+   }
+  },
+  "PHerc0846A_20261012065821": {
+   "fallback": {
+    "point": 0.5928,
+    "max4": 0.514,
+    "mean3": 0.6512,
+    "far_near_ink": 1.027,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.6293,
+    "max4": 0.5473,
+    "mean3": 0.6656,
+    "far_near_ink": 1.0329,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": -0.0365,
+    "max4": -0.0333,
+    "mean3": -0.0144,
+    "far_near_ink": -0.0059
+   }
+  },
+  "PHerc0846A_20261012065823": {
+   "fallback": {
+    "point": 0.4673,
+    "max4": 0.6872,
+    "mean3": 0.5261,
+    "far_near_ink": 1.1731,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.465,
+    "max4": 0.6233,
+    "mean3": 0.512,
+    "far_near_ink": 1.3918,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": 0.0023,
+    "max4": 0.0639,
+    "mean3": 0.0141,
+    "far_near_ink": -0.2187
+   }
+  },
+  "PHerc0846A_20261012073244": {
+   "fallback": {
+    "point": 0.6598,
+    "max4": 0.6267,
+    "mean3": 0.5943,
+    "far_near_ink": 1.034,
+    "n": 40000
+   },
+   "entry": {
+    "point": 0.6528,
+    "max4": 0.5989,
+    "mean3": 0.6053,
+    "far_near_ink": 1.0523,
+    "n": 40000
+   },
+   "fallback_minus_entry": {
+    "point": 0.007,
+    "max4": 0.0278,
+    "mean3": -0.011,
+    "far_near_ink": -0.0183
+   }
+  },
+  "w058_0": {
+   "fallback": {
+    "point": 0.7911,
+    "max4": 0.8259,
+    "mean3": 0.7818,
+    "far_near_ink": 0.6231,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.7991,
+    "max4": 0.827,
+    "mean3": 0.8088,
+    "far_near_ink": 0.4592,
+    "n": 25000
+   },
+   "fallback_minus_entry": {
+    "point": -0.008,
+    "max4": -0.0011,
+    "mean3": -0.027,
+    "far_near_ink": 0.1639
+   }
+  },
+  "w058_1": {
+   "fallback": {
+    "point": 0.8012,
+    "max4": 0.8484,
+    "mean3": 0.7865,
+    "far_near_ink": 0.6894,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.809,
+    "max4": 0.8526,
+    "mean3": 0.8102,
+    "far_near_ink": 0.5303,
+    "n": 25000
+   },
+   "fallback_minus_entry": {
+    "point": -0.0078,
+    "max4": -0.0042,
+    "mean3": -0.0237,
+    "far_near_ink": 0.1591
+   }
+  },
+  "w060_0": {
+   "fallback": {
+    "point": 0.8234,
+    "max4": 0.8412,
+    "mean3": 0.7519,
+    "far_near_ink": 0.7172,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.8189,
+    "max4": 0.8326,
+    "mean3": 0.7664,
+    "far_near_ink": 0.6593,
+    "n": 25000
+   },
+   "fallback_minus_entry": {
+    "point": 0.0045,
+    "max4": 0.0086,
+    "mean3": -0.0145,
+    "far_near_ink": 0.0579
+   }
+  },
+  "w060_1": {
+   "fallback": {
+    "point": 0.7273,
+    "max4": 0.7456,
+    "mean3": 0.7126,
+    "far_near_ink": 0.7696,
+    "n": 25000
+   },
+   "entry": {
+    "point": 0.7279,
+    "max4": 0.743,
+    "mean3": 0.7293,
+    "far_near_ink": 0.6934,
+    "n": 25000
+   },
+   "fallback_minus_entry": {
+    "point": -0.0006,
+    "max4": 0.0026,
+    "mean3": -0.0167,
+    "far_near_ink": 0.0762
+   }
+  }
+ },
+ "means": {
+  "PHerc1447_tiles": {
+   "sets": 2,
+   "fallback": {
+    "point": 0.6545,
+    "max4": 0.6534,
+    "mean3": 0.6355,
+    "far_near_ink": 0.8937
+   },
+   "entry": {
+    "point": 0.6449,
+    "max4": 0.6379,
+    "mean3": 0.6313,
+    "far_near_ink": 0.7973
+   },
+   "fallback_minus_entry": {
+    "point": 0.0096,
+    "max4": 0.0155,
+    "mean3": 0.0042,
+    "far_near_ink": 0.0964
+   }
+  },
+  "PHerc0846A": {
+   "sets": 7,
+   "fallback": {
+    "point": 0.5653,
+    "max4": 0.6298,
+    "mean3": 0.5759,
+    "far_near_ink": 1.0613
+   },
+   "entry": {
+    "point": 0.5586,
+    "max4": 0.6067,
+    "mean3": 0.5735,
+    "far_near_ink": 1.0986
+   },
+   "fallback_minus_entry": {
+    "point": 0.0067,
+    "max4": 0.0231,
+    "mean3": 0.0024,
+    "far_near_ink": -0.0373
+   }
+  },
+  "PHerc1447_windows": {
+   "sets": 4,
+   "fallback": {
+    "point": 0.7858,
+    "max4": 0.8153,
+    "mean3": 0.7582,
+    "far_near_ink": 0.6998
+   },
+   "entry": {
+    "point": 0.7887,
+    "max4": 0.8138,
+    "mean3": 0.7787,
+    "far_near_ink": 0.5856
+   },
+   "fallback_minus_entry": {
+    "point": -0.0029,
+    "max4": 0.0015,
+    "mean3": -0.0205,
+    "far_near_ink": 0.1142
+   }
+  }
+ }
+}

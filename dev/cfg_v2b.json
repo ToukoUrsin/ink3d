@@ -1,0 +1,58 @@
+[
+ {
+  "name": "ens_tta8",
+  "readers": [
+   "readerv3",
+   "argusv3"
+  ],
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "name": "ens_tta8_sn",
+  "readers": [
+   "readerv3",
+   "argusv3"
+  ],
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "norm": "sheet"
+ },
+ {
+  "name": "argus_tta8x3",
+  "readers": [
+   "argusv3"
+  ],
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "shifts": [
+   -2,
+   0,
+   2
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+# data/: local datasets and caches are not part of the repo; the umbilicus files the entry ships (data/umb/) are
+data/*
+!data/umb/
+!data/reserved_manifest.json
+weights/
+*.npz
+*.pt
+*.pth

@@ -1,0 +1,11 @@
+docker build: 847 s (default build: WITH_ARGUS=0, no argus-v3 in the image)
+ink3d clean (bench/clean/run_clean.sh with CLEAN_GPUS="0 1 2 3": one bench process per point set over the 4 GPUs, alone on the machine): 7848 s (2026-12-22T03:43:55Z .. 2026-12-22T05:54:43Z); step times (UTC):
+  [03:43:57] argus-v3 not in this image (default build): the alt_argus* rows are skipped (report only; docker build --build-arg WITH_ARGUS=1 adds them); configs entry,A_stock
+  [03:43:57] points
+  [03:44:37] umbilicus PHerc0846A
+  [03:44:56] bench
+  [05:53:46] 2D control
+  [05:54:42] summary
+  [05:54:43] check
+  [05:54:43] done
+host: AWS g6e.12xlarge (spot, 4 x L40S), fresh machine, 22.12.2026, run ves-rel6-3b, code hash 6169e2fb67eb (CLEAN PASS, 35 values checked against bench/clean/expect_clean.json; argus-v3 rows absent, report only)

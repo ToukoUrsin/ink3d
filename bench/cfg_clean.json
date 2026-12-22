@@ -1,0 +1,144 @@
+[
+ {
+  "name": "alt_argus_fast",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -4,
+   3
+  ]
+ },
+ {
+  "name": "alt_argus_v21",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "surface_mode": "w27b"
+ },
+ {
+  "name": "alt_argus",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -4,
+   3
+  ]
+ },
+ {
+  "name": "info_s23",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -2,
+   3
+  ]
+ },
+ {
+  "name": "info_s53",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -5,
+   3
+  ]
+ },
+ {
+  "name": "info_s44",
+  "fast": true,
+  "reader": "argusv3",
+  "ctx": -1,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -4,
+   4
+  ]
+ },
+ {
+  "name": "entry",
+  "fast": true,
+  "reader": "readerv3",
+  "ctx": -1,
+  "syms": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "surface_mode": "w27b",
+  "slab": [
+   -4,
+   3
+  ]
+ },
+ {
+  "name": "A_stock",
+  "stock": true,
+  "surface_mode": "w27",
+  "fast": false
+ }
+]

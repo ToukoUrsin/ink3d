@@ -1,0 +1,18 @@
+# The environment of the entry is the Dockerfile (docker build -t ink3d .): villa's uv-locked venv plus the pins
+# below. These are the versions installed in that image (build log of the 18.12.2026 repro image, villa @ f182f60;
+# pip names as resolved there), for a light CPU checkout (tests that stub the networks, scoring, figures). The GPU
+# path also needs villa's 'vesuvius' package and nnunetv2 (env/setup_gpu_jammy.sh), so use the image for anything real.
+numpy==2.4.6
+scipy==1.18.0
+torch==2.12.1
+zarr==3.4.2
+numcodecs==0.16.6
+fsspec==2026.6.0
+aiohttp==3.14.5
+requests==2.34.2
+tifffile==2026.6.1
+huggingface_hub==1.22.0
+safetensors==0.8.0
+numba==0.66.0
+pillow==11.3.0
+pytest==9.2.0

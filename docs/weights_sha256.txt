@@ -1,0 +1,3 @@
+5e854ac95ddce4f25d1133e376a090d54b7cb3e38d090d86912860191cdd0195  ./dinovol_teacher_backbone.pt
+ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a  ./reader-v3.pth
+d08057e3e56edddb9e074e906c6e3e8c666eb333bdb0698c87c338f118b91926  ./atlas-mini-h.safetensors

@@ -1,0 +1,97 @@
+{
+ "note": "3D Ink Prize reserved regions: z index >= floor(2Z/3) of each listed level-0 volume (prize page 13.12.2026). The training guard (ink3d.volume.assert_trainable) blocks z >= z_reserved_from (a 256-slice safety margin below z_reserved_exact). Other scans of the reserved scrolls: only the volume ids in blocked_other_scans (listed in volumes with whole_volume_reserved) are blocked, whole; any other scan id of these scrolls is not checked by the guard.",
+ "blocked_other_scans": [
+  "20261202110721",
+  "20260319130212"
+ ],
+ "volumes": {
+  "20250821151825": {
+   "scroll": "PHerc0125",
+   "shape_z": 20840,
+   "z_reserved_exact": 13893,
+   "z_reserved_from": 13637
+  },
+  "20250821151635": {
+   "scroll": "PHerc0191",
+   "shape_z": 18977,
+   "z_reserved_exact": 12651,
+   "z_reserved_from": 12395
+  },
+  "20250821151803": {
+   "scroll": "PHerc0211",
+   "shape_z": 19416,
+   "z_reserved_exact": 12944,
+   "z_reserved_from": 12688
+  },
+  "20250821151750": {
+   "scroll": "PHerc0257",
+   "shape_z": 18872,
+   "z_reserved_exact": 12581,
+   "z_reserved_from": 12325
+  },
+  "20251110183117": {
+   "scroll": "PHerc0268",
+   "shape_z": 14833,
+   "z_reserved_exact": 9888,
+   "z_reserved_from": 9632
+  },
+  "20250821151737": {
+   "scroll": "PHerc0358",
+   "shape_z": 14744,
+   "z_reserved_exact": 9829,
+   "z_reserved_from": 9573
+  },
+  "20250521135224": {
+   "scroll": "PHerc0800",
+   "shape_z": 24298,
+   "z_reserved_exact": 16198,
+   "z_reserved_from": 15942
+  },
+  "20250821151723": {
+   "scroll": "PHerc0813",
+   "shape_z": 16993,
+   "z_reserved_exact": 11328,
+   "z_reserved_from": 11072
+  },
+  "20250821151701": {
+   "scroll": "PHerc0826",
+   "shape_z": 16920,
+   "z_reserved_exact": 11280,
+   "z_reserved_from": 11024
+  },
+  "20250820131727": {
+   "scroll": "PHerc1203",
+   "shape_z": 18977,
+   "z_reserved_exact": 12651,
+   "z_reserved_from": 12395
+  },
+  "20250521120456": {
+   "scroll": "PHerc1218",
+   "shape_z": 23247,
+   "z_reserved_exact": 15498,
+   "z_reserved_from": 15242
+  },
+  "20250521151220": {
+   "scroll": "PHerc1447",
+   "shape_z": 24297,
+   "z_reserved_exact": 16198,
+   "z_reserved_from": 15942
+  },
+  "20250821151648": {
+   "scroll": "PHerc1545",
+   "shape_z": 20961,
+   "z_reserved_exact": 13974,
+   "z_reserved_from": 13718
+  },
+  "20261202110721": {
+   "scroll": "PHerc0125",
+   "whole_volume_reserved": true,
+   "why": "pag1000 re-reconstruction of a reserved scroll; no z map registered"
+  },
+  "20260319130212": {
+   "scroll": "PHerc1203",
+   "whole_volume_reserved": true,
+   "why": "2.403um scan of a reserved scroll; registration to 9.362um not in catalog"
+  }
+ }
+}

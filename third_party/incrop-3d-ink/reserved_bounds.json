@@ -1,0 +1,486 @@
+{
+ "rule": "reserved: z >= floor(2/3*Z) at level 0",
+ "volumes": [
+  {
+   "scroll": "PHerc0125",
+   "volume": "20250821151825",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    20840,
+    8387,
+    8387
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 13893
+  },
+  {
+   "scroll": "PHerc0191",
+   "volume": "20250821151635",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    18977,
+    8387,
+    8387
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 12651
+  },
+  {
+   "scroll": "PHerc0211",
+   "volume": "20250821151803",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    19416,
+    7948,
+    7948
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 12944
+  },
+  {
+   "scroll": "PHerc0257",
+   "volume": "20250821151750",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    18872,
+    8388,
+    8388
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 12581
+  },
+  {
+   "scroll": "PHerc0268",
+   "volume": "20251110183117",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr/",
+   "shape_zyx": [
+    14833,
+    12145,
+    12145
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 9888
+  },
+  {
+   "scroll": "PHerc0358",
+   "volume": "20250821151737",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    14744,
+    7783,
+    7783
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 9829
+  },
+  {
+   "scroll": "PHerc0800",
+   "volume": "20250521135224",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr/",
+   "shape_zyx": [
+    24298,
+    9867,
+    9867
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 16198
+  },
+  {
+   "scroll": "PHerc0813",
+   "volume": "20250821151723",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    16993,
+    7947,
+    7947
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 11328
+  },
+  {
+   "scroll": "PHerc0826",
+   "volume": "20250821151701",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    16920,
+    8169,
+    8169
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 11280
+  },
+  {
+   "scroll": "PHerc1203",
+   "volume": "20250820131727",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    18977,
+    6844,
+    6844
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 12651
+  },
+  {
+   "scroll": "PHerc1218",
+   "volume": "20250521120456",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr/",
+   "shape_zyx": [
+    23247,
+    7593,
+    7593
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 15498
+  },
+  {
+   "scroll": "PHerc1447",
+   "volume": "20250521151220",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr/",
+   "shape_zyx": [
+    24297,
+    8343,
+    8343
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 16198
+  },
+  {
+   "scroll": "PHerc1545",
+   "volume": "20250821151648",
+   "zarr": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/",
+   "shape_zyx": [
+    20961,
+    7506,
+    7506
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "|u1",
+   "compressor": null,
+   "sep": "/",
+   "scale0": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "axes": [
+    "z",
+    "y",
+    "x"
+   ],
+   "levels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "z_reserved_start": 13974
+  }
+ ]
+}

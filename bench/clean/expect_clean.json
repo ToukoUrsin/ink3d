@@ -1,0 +1,342 @@
+{
+ "note": "Expected second-benchmark values (bench/clean/run_clean.sh -> OUT/clean/second_benchmark.json), checked by bench/clean/check_clean.py with tolerance tol. Checked (all must be within tol): sets = THE ENTRY (label entry, infer.py --mode entry, bench config entry (quality_rv3 in the source runs, the same settings): reader-v3, slab -4..3, dihedral TTA x8), point and max4 (max over -4..+4) AUC per point set; control_2d = the reader-v3 column of the 2D positive control (bench/clean/control2d.py, AUC per point set). Nothing that needs argus-v3 is checked: report_only holds the expected values of the argus-v3 rows (alt_argus = the entry with argus-v3, labelled quality before 21.12.2026; alt_argus_fast = without the TTA, labelled fast; alt_argus_old_slab = alt_argus with the previous slab -1..2, labelled old_slab; the control's argus-v3 and mean2 columns). check_clean.py compares them when a run has them (image built with --build-arg WITH_ARGUS=1) and prints them as report only; the default image has no argus-v3 and the rows are absent. stock_incrop (config A_stock: incrop-3d-ink as published) is printed as report only. null = not set: check_clean.py FAILS until it is filled from a named run.",
+ "tol": 0.01,
+ "source": {
+  "entry": "run ves-rel3-2 (20.12.2026, fresh AWS g6e.4xlarge spot, 1 x NVIDIA L40S; docker run ... ink3d clean; code hash bff4dca09930f14e4d62166309f8354545ee6f2b09f48772432be62f586f890d): its quality_rv3 values (reported there, not checked; docs/fallback_rv3_second.json \"fallback\").",
+  "control_2d_readerv3": "the reader-v3 column of control_2d, checked (within tol) and passed by the release runs ves-rel2-3, ves-rel3-2 and ves-rel4-2 (code hashes c0b2beb8..., bff4dca0..., 2afae000...).",
+  "report_only": "the values the release runs ves-rel2-3 (20.12.2026, code hash c0b2beb8bfff32a4e0057e83fdeebafa12403f6ccd1b7dd6d0db5e055ad4e8f4) and ves-rel3-2 (code hash bff4dca0..., above) both reproduced (CLEAN PASS 105/105, identical to 4 decimals; there alt_argus was labelled entry, later quality); first measured by development runs on 19.12.2026. Run ves-rel4-2 (21.12.2026, code hash 2afae000939329ac7ac1a4931a24b476404eacdc65252bee35850e9582286265) reproduced them again (CLEAN PASS 131/131, labels quality, fast, old_slab)."
+ },
+ "sets": {
+  "PHerc1447_w058": {
+   "entry": {
+    "point": 0.7849,
+    "max4": 0.8029
+   }
+  },
+  "PHerc1447_w060": {
+   "entry": {
+    "point": 0.5241,
+    "max4": 0.5039
+   }
+  },
+  "PHerc0846A_20260921094413": {
+   "entry": {
+    "point": 0.5647,
+    "max4": 0.5983
+   }
+  },
+  "PHerc0846A_20261012065813": {
+   "entry": {
+    "point": 0.6064,
+    "max4": 0.7607
+   }
+  },
+  "PHerc0846A_20261012065817": {
+   "entry": {
+    "point": 0.6528,
+    "max4": 0.7262
+   }
+  },
+  "PHerc0846A_20261012065819": {
+   "entry": {
+    "point": 0.4133,
+    "max4": 0.4954
+   }
+  },
+  "PHerc0846A_20261012065821": {
+   "entry": {
+    "point": 0.5928,
+    "max4": 0.514
+   }
+  },
+  "PHerc0846A_20261012065823": {
+   "entry": {
+    "point": 0.4673,
+    "max4": 0.6872
+   }
+  },
+  "PHerc0846A_20261012073244": {
+   "entry": {
+    "point": 0.6598,
+    "max4": 0.6267
+   }
+  },
+  "w058_0": {
+   "entry": {
+    "point": 0.7911,
+    "max4": 0.8259
+   }
+  },
+  "w058_1": {
+   "entry": {
+    "point": 0.8012,
+    "max4": 0.8484
+   }
+  },
+  "w060_0": {
+   "entry": {
+    "point": 0.8234,
+    "max4": 0.8412
+   }
+  },
+  "w060_1": {
+   "entry": {
+    "point": 0.7273,
+    "max4": 0.7456
+   }
+  }
+ },
+ "control_2d": {
+  "PHerc0846A_20260921094413": {
+   "readerv3|s+1|c+0": 0.543
+  },
+  "PHerc0846A_20261012065813": {
+   "readerv3|s+1|c+0": 0.893
+  },
+  "PHerc0846A_20261012065817": {
+   "readerv3|s+1|c+0": 0.822
+  },
+  "PHerc0846A_20261012065819": {
+   "readerv3|s+1|c+0": 0.697
+  },
+  "PHerc0846A_20261012065821": {
+   "readerv3|s+1|c+0": 0.715
+  },
+  "PHerc0846A_20261012065823": {
+   "readerv3|s+1|c+0": 0.747
+  },
+  "PHerc0846A_20261012073244": {
+   "readerv3|s+1|c+0": 0.657
+  },
+  "PHerc1447_w058": {
+   "readerv3|s+1|c+0": 0.827
+  },
+  "PHerc1447_w060": {
+   "readerv3|s+1|c+0": 0.602
+  }
+ },
+ "report_only": {
+  "sets": {
+   "PHerc1447_w058": {
+    "alt_argus": {
+     "point": 0.7467,
+     "max4": 0.7571
+    },
+    "alt_argus_fast": {
+     "point": 0.7379,
+     "max4": 0.7476
+    },
+    "alt_argus_old_slab": {
+     "point": 0.5994,
+     "max4": 0.7533
+    }
+   },
+   "PHerc1447_w060": {
+    "alt_argus": {
+     "point": 0.543,
+     "max4": 0.5186
+    },
+    "alt_argus_fast": {
+     "point": 0.5257,
+     "max4": 0.502
+    },
+    "alt_argus_old_slab": {
+     "point": 0.5492,
+     "max4": 0.531
+    }
+   },
+   "PHerc0846A_20260921094413": {
+    "alt_argus": {
+     "point": 0.5834,
+     "max4": 0.6129
+    },
+    "alt_argus_fast": {
+     "point": 0.593,
+     "max4": 0.6195
+    },
+    "alt_argus_old_slab": {
+     "point": 0.5607,
+     "max4": 0.5828
+    }
+   },
+   "PHerc0846A_20261012065813": {
+    "alt_argus": {
+     "point": 0.5784,
+     "max4": 0.7306
+    },
+    "alt_argus_fast": {
+     "point": 0.5738,
+     "max4": 0.7339
+    },
+    "alt_argus_old_slab": {
+     "point": 0.5872,
+     "max4": 0.688
+    }
+   },
+   "PHerc0846A_20261012065817": {
+    "alt_argus": {
+     "point": 0.598,
+     "max4": 0.6697
+    },
+    "alt_argus_fast": {
+     "point": 0.583,
+     "max4": 0.6423
+    },
+    "alt_argus_old_slab": {
+     "point": 0.5663,
+     "max4": 0.6841
+    }
+   },
+   "PHerc0846A_20261012065819": {
+    "alt_argus": {
+     "point": 0.4031,
+     "max4": 0.4642
+    },
+    "alt_argus_fast": {
+     "point": 0.4191,
+     "max4": 0.4918
+    },
+    "alt_argus_old_slab": {
+     "point": 0.4333,
+     "max4": 0.4484
+    }
+   },
+   "PHerc0846A_20261012065821": {
+    "alt_argus": {
+     "point": 0.6293,
+     "max4": 0.5473
+    },
+    "alt_argus_fast": {
+     "point": 0.6414,
+     "max4": 0.5663
+    },
+    "alt_argus_old_slab": {
+     "point": 0.6435,
+     "max4": 0.5674
+    }
+   },
+   "PHerc0846A_20261012065823": {
+    "alt_argus": {
+     "point": 0.465,
+     "max4": 0.6233
+    },
+    "alt_argus_fast": {
+     "point": 0.468,
+     "max4": 0.6145
+    },
+    "alt_argus_old_slab": {
+     "point": 0.4268,
+     "max4": 0.554
+    }
+   },
+   "PHerc0846A_20261012073244": {
+    "alt_argus": {
+     "point": 0.6528,
+     "max4": 0.5989
+    },
+    "alt_argus_fast": {
+     "point": 0.5853,
+     "max4": 0.5328
+    },
+    "alt_argus_old_slab": {
+     "point": 0.5526,
+     "max4": 0.5635
+    }
+   },
+   "w058_0": {
+    "alt_argus": {
+     "point": 0.7991,
+     "max4": 0.827
+    },
+    "alt_argus_fast": {
+     "point": 0.7983,
+     "max4": 0.8261
+    },
+    "alt_argus_old_slab": {
+     "point": 0.7321,
+     "max4": 0.8294
+    }
+   },
+   "w058_1": {
+    "alt_argus": {
+     "point": 0.809,
+     "max4": 0.8526
+    },
+    "alt_argus_fast": {
+     "point": 0.7943,
+     "max4": 0.84
+    },
+    "alt_argus_old_slab": {
+     "point": 0.6654,
+     "max4": 0.8442
+    }
+   },
+   "w060_0": {
+    "alt_argus": {
+     "point": 0.8189,
+     "max4": 0.8326
+    },
+    "alt_argus_fast": {
+     "point": 0.7919,
+     "max4": 0.8053
+    },
+    "alt_argus_old_slab": {
+     "point": 0.675,
+     "max4": 0.8321
+    }
+   },
+   "w060_1": {
+    "alt_argus": {
+     "point": 0.7279,
+     "max4": 0.743
+    },
+    "alt_argus_fast": {
+     "point": 0.7109,
+     "max4": 0.7213
+    },
+    "alt_argus_old_slab": {
+     "point": 0.6519,
+     "max4": 0.7398
+    }
+   }
+  },
+  "control_2d": {
+   "PHerc0846A_20260921094413": {
+    "argusv3|s+1|c+0": 0.584,
+    "mean2|s+1|c+0": 0.569
+   },
+   "PHerc0846A_20261012065813": {
+    "argusv3|s+1|c+0": 0.878,
+    "mean2|s+1|c+0": 0.888
+   },
+   "PHerc0846A_20261012065817": {
+    "argusv3|s+1|c+0": 0.839,
+    "mean2|s+1|c+0": 0.847
+   },
+   "PHerc0846A_20261012065819": {
+    "argusv3|s+1|c+0": 0.723,
+    "mean2|s+1|c+0": 0.727
+   },
+   "PHerc0846A_20261012065821": {
+    "argusv3|s+1|c+0": 0.741,
+    "mean2|s+1|c+0": 0.747
+   },
+   "PHerc0846A_20261012065823": {
+    "argusv3|s+1|c+0": 0.702,
+    "mean2|s+1|c+0": 0.742
+   },
+   "PHerc0846A_20261012073244": {
+    "argusv3|s+1|c+0": 0.786,
+    "mean2|s+1|c+0": 0.774
+   },
+   "PHerc1447_w058": {
+    "argusv3|s+1|c+0": 0.818,
+    "mean2|s+1|c+0": 0.825
+   },
+   "PHerc1447_w060": {
+    "argusv3|s+1|c+0": 0.659,
+    "mean2|s+1|c+0": 0.651
+   }
+  }
+ }
+}

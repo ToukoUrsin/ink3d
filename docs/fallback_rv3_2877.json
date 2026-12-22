@@ -1,0 +1,94 @@
+{
+ "note": "Report only (not checked). fallback = config quality_rv3 (infer.py --mode quality_rv3: the entry with reader-v3, named on the prize page, instead of argus-v3); entry = config quality (infer.py --mode quality). bench/metrics.py on bench/bench0841.py profiles blended as infer.py --seamless: point = AUC on the label mesh, max4 = max over -4..+4 along the normal, mean3 = mean over -3..+3, far_near_ink = bleed (above 1 = more signal on neighbouring sheets than on the labelled one). Means are unweighted over the sets of a group. #2877: 3 segments (PR #2877 tiles), bench0841 runs of bench/run_fallback_2877.sh; entry npz from env/repro.sh.",
+ "sets": {
+  "20260220213127": {
+   "fallback": {
+    "point": 0.7756,
+    "max4": 0.8647,
+    "mean3": 0.7861,
+    "far_near_ink": 0.9658,
+    "n": 30905
+   },
+   "entry": {
+    "point": 0.7846,
+    "max4": 0.8647,
+    "mean3": 0.8165,
+    "far_near_ink": 0.9564,
+    "n": 30905
+   },
+   "fallback_minus_entry": {
+    "point": -0.009,
+    "max4": 0.0,
+    "mean3": -0.0304,
+    "far_near_ink": 0.0094
+   }
+  },
+  "20260220214732": {
+   "fallback": {
+    "point": 0.7939,
+    "max4": 0.8702,
+    "mean3": 0.8024,
+    "far_near_ink": 0.814,
+    "n": 18750
+   },
+   "entry": {
+    "point": 0.8025,
+    "max4": 0.8717,
+    "mean3": 0.8231,
+    "far_near_ink": 0.7144,
+    "n": 18750
+   },
+   "fallback_minus_entry": {
+    "point": -0.0086,
+    "max4": -0.0015,
+    "mean3": -0.0207,
+    "far_near_ink": 0.0996
+   }
+  },
+  "20260221022814": {
+   "fallback": {
+    "point": 0.7511,
+    "max4": 0.8132,
+    "mean3": 0.7655,
+    "far_near_ink": 0.7697,
+    "n": 10558
+   },
+   "entry": {
+    "point": 0.7687,
+    "max4": 0.8291,
+    "mean3": 0.7962,
+    "far_near_ink": 0.7603,
+    "n": 10558
+   },
+   "fallback_minus_entry": {
+    "point": -0.0176,
+    "max4": -0.0159,
+    "mean3": -0.0307,
+    "far_near_ink": 0.0094
+   }
+  }
+ },
+ "means": {
+  "PHerc0841_2877": {
+   "sets": 3,
+   "fallback": {
+    "point": 0.7735,
+    "max4": 0.8494,
+    "mean3": 0.7847,
+    "far_near_ink": 0.8498
+   },
+   "entry": {
+    "point": 0.7853,
+    "max4": 0.8552,
+    "mean3": 0.8119,
+    "far_near_ink": 0.8104
+   },
+   "fallback_minus_entry": {
+    "point": -0.0118,
+    "max4": -0.0058,
+    "mean3": -0.0272,
+    "far_near_ink": 0.0394
+   }
+  }
+ }
+}
