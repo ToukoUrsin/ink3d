@@ -2,6 +2,7 @@
 (data/reserved_manifest.json, env/run_reserved.sh --dry-run), the mode names and the second-benchmark check's report-only
 argus-v3 rows. Run: python -m pytest -q tests.
 (The student / unroll smoke tests are in dev/student/test_student.py; the inference tiling tests in tests/test_infer.py.)"""
+import hashlib
 import json
 import shutil
 import subprocess
@@ -50,29 +51,46 @@ def test_reserved_guard():
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_reserved_manifest_matches_sources_and_is_aligned():
+def test_reserved_manifest_matches_sources_and_is_aligned(tmp_path):
     man = json.loads((ROOT / "data" / "reserved_manifest.json").read_text())
     res = {v["scroll"]: (k, v) for k, v in load_reserved().items() if not v.get("whole_volume_reserved")}
     assert set(man["scrolls"]) == set(res) and len(res) == 13
+    src = json.loads((ROOT / "data" / "umb" / "handmade" / "SOURCE.json").read_text())
+    assert src["licence"].startswith("MIT") and len(src["commit"]) == 40 and len(src["sha256"]) == 6
+    assert "MIT License" in (ROOT / "data" / "umb" / "handmade" / "LICENSE").read_text()
     for s, r in man["scrolls"].items():
         vid, v = res[s]
         z0, z1 = r["zroi"]
         assert z0 % 128 == 0 and 0 <= v["z_reserved_exact"] - z0 < 128 and z1 == v["shape_z"] == r["shape_zyx"][0]
         assert r["volume"].endswith("-masked.zarr") and f"/{s}/volumes/{vid}-" in r["volume"] and "vcd3d" not in r["volume"]
         off = ROOT / "data" / "umb" / "official" / f"{s}.json"
-        assert r["umbilicus"] == (f"data/umb/official/{s}.json" if off.exists() else f"data/umb/estimated_core/{s}.json")
-        assert r["umbilicus_estimated"] == (not off.exists()) and (ROOT / r["umbilicus"]).exists()
-        assert r["umbilicus_kind"] == ("official" if off.exists() else "estimated_core")
-        if not off.exists():                                       # the --method core estimate with its fit spread
-            assert json.loads((ROOT / r["umbilicus"]).read_text())["method"] == "core"
-            assert r["umbilicus_spread"]["slices"] > 10 and r["umbilicus_spread"]["median"] > 0
-            assert (ROOT / "data" / "umb" / "estimated" / f"{s}.json").exists(), "the legacy estimates stay (benchmarks)"
+        want = ("official", "official") if off.exists() else ("handmade", "hand-made (Drobkov)")
+        assert (r["umbilicus"], r["umbilicus_kind"]) == (f"data/umb/{want[0]}/{s}.json", want[1])
+        if not off.exists():                                       # the author's file, unchanged, drawn on this volume
+            f = ROOT / r["umbilicus"]
+            assert hashlib.sha256(f.read_bytes()).hexdigest() == src["sha256"][s]
+            assert r["volume"].endswith("/" + json.loads(f.read_text())["metadata"]["source_volume"])
         assert abs(r["l40s_hours_est"] - r["crops"] * 6.19 / 3600) < 0.06                  # single pass: each crop once
         assert abs(r["l40s_hours_est_block_schedule"] - r["crops"] * 1.953 * 6.19 / 3600) < 0.06
     sys.path.insert(0, str(ROOT))
     from bench.reserved_manifest import plan
     assert plan("all", remote=False) == 0
     assert plan("PHercX", remote=False) == 1
+    man["scrolls"]["PHerc1447"]["umbilicus_kind"] = "official"                 # a hand-made file must not pass as official
+    (tmp_path / "m.json").write_text(json.dumps(man))
+    assert plan("PHerc1447", remote=False, manifest=tmp_path / "m.json") == 1
+
+
+def test_two_centre_file_reads_as_its_dominant_centre():
+    """PHerc0268: the author's file also has two "branches"; infer.py reads the top-level (upper) centre only, and in the
+    reserved third the file has no second centre."""
+    from ink3d.infer import load_umbilicus
+    d = json.loads((ROOT / "data" / "umb" / "handmade" / "PHerc0268.json").read_text())
+    lower, upper = sorted(d["branches"], key=lambda b: max(p["z"] for p in b["control_points"]))
+    u = load_umbilicus(str(ROOT / "data" / "umb" / "handmade" / "PHerc0268.json"))
+    assert len(u) == len(d["control_points"]) and d["dominant_branch"] == "upper"
+    z0 = json.loads((ROOT / "data" / "reserved_manifest.json").read_text())["scrolls"]["PHerc0268"]["zroi"][0]
+    assert max(p["z"] for p in lower["control_points"]) < z0 < max(p["z"] for p in upper["control_points"]) == u[-1, 0]
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
@@ -85,9 +103,9 @@ def test_run_reserved_dry_run(tmp_path):
     cmds = [l.strip() for l in r.stdout.splitlines() if " ink3d infer " in l]
     assert len(cmds) == 26 and all("--resume" in c and "--workers 2" in c for c in cmds)
     assert "--zroi 12928 19416" in r.stdout and "data/umb/official/PHerc0211.json" in r.stdout
-    warn = [l for l in r.stdout.splitlines() if l.strip().startswith("WARNING: PHerc") and "no official umbilicus" in l]
-    assert len(warn) == 6 and all("median fit spread" in l for l in warn), warn      # one per estimated scroll
-    assert "WARNING: PHerc0211" not in r.stdout
+    assert "Umbilicus: 7 official, 6 hand-made (Drobkov)" in r.stdout and "estimated" not in r.stdout
+    hand = [l for l in r.stdout.splitlines() if l.startswith("== PHerc") and "hand-made (Drobkov) umbilicus data/umb/handmade/" in l]
+    assert len(hand) == 6, hand
     assert not (tmp_path / "o").exists()
     r = subprocess.run(["bash", str(ROOT / "env" / "run_reserved.sh"), "PHerc1447", "--dry-run", "--no-remote-check", "--workers", "4",
                         "--worker", "3", "--runner", "direct", "--out", str(tmp_path / "o"), "--", "--block", "768"],
@@ -95,7 +113,7 @@ def test_run_reserved_dry_run(tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     cmds = [l.strip() for l in r.stdout.splitlines() if "python -m ink3d.infer" in l]
     assert len(cmds) == 1 and "--worker 3 --workers 4 --resume" in cmds[0] and cmds[0].endswith("--block 768")
-    assert "data/umb/estimated_core/PHerc1447.json" in cmds[0] and "--zroi 16128 24297" in cmds[0]
+    assert "data/umb/handmade/PHerc1447.json" in cmds[0] and "--zroi 16128 24297" in cmds[0]
     r = subprocess.run(["bash", str(ROOT / "env" / "run_reserved.sh"), "PHercX", "--dry-run", "--no-remote-check"],
                        capture_output=True, text=True, cwd=tmp_path)
     assert r.returncode == 1 and "RESERVED CHECK FAILED" in r.stdout

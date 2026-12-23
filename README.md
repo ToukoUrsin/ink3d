@@ -63,20 +63,21 @@ env/run_reserved.sh does the same from the host, and `bash env/run_reserved.sh a
 command without a GPU (docs/reserved_dry_run.txt: 13 scrolls, ~1,346 L40S-hours; infer.py computes the seamless output in a
 single pass, each crop of the grid once). See WRITEUP.md, "Running the reserved regions".
 
-Umbilicus: the reserved runs use the official file where one exists (data/umb/official: PHerc0125, 0211, 0358, 0800, 0813,
-0826, 1203) and our CT-only estimate python -m ink3d.umbilicus --method core elsewhere (data/umb/estimated_core: PHerc0191,
-0257, 0268, 1218, 1447, 1545); the benchmarks keep the legacy estimate (data/umb/estimated). Below the reserved thirds core
-agrees with the 7 official files on 0.955 of the papyrus (legacy 0.928; docs/umbilicus_core_vs_official.json). Inside the
-reserved thirds its fit spread exceeds the warning level on 4 of 26 (PHerc0191) to 22 of 27 (PHerc1545) slices
-(docs/umbilicus_core_reserved.json); on the crushed PHerc1447 and PHerc1218 the CT does not show which centre is right
-(docs/umb_check_<scroll>.png). There the recto side may be wrong. Hand-made axes for all six exist and we recommend them:
-github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici (MIT; docs/umbilicus_check.md, section 6).
+Umbilicus (the scroll's centre line; it decides which side of a sheet is the recto): the reserved runs use the organisers' file
+where one exists (data/umb/official: PHerc0125, 0211, 0358, 0800, 0813, 0826, 1203) and otherwise a hand-made one by Aleksei
+Drobkov (data/umb/handmade: PHerc0191, 0257, 0268, 1218, 1447, 1545; MIT,
+github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici; not official files). On human-labelled meshes of PHerc1447 the
+hand-made file gives the right side at 99 % of the points, and the ink AUC is as good as with our own estimate (0.788 / 0.821
+against 0.786 / 0.815, recto / ±4). Inside the reserved regions there are no labels to check it. On PHerc0268 the author marks two
+winding centres, but only below the reserved third; there our single centre is right for one of them. On PHerc0800 and perhaps PHerc1447
+a short stretch inside the reserved third has more than one. The benchmarks keep our
+older estimate (data/umb/estimated), so their numbers did not change. Details: docs/umbilicus_check.md, section 7.
 
 Layout: ink3d/incrop.py (surface, sheets, reading, splat), ink3d/infer.py (whole-volume / z-range inference and crop
 blending), ink3d/single_pass.py (the default single-pass schedule), ink3d/umbilicus.py (CT-only umbilicus estimate,
---method legacy|core), data/umb/ (official, estimated_core and legacy estimated umbilici), bench/ (the
+--method legacy|core), data/umb/ (official and hand-made umbilici, and our own estimates for comparison and the benchmarks), bench/ (the
 #2877 benchmark, scoring of infer.py output, figures, overlap and reserved-region checks, crop counts), bench/clean/ (the
-second benchmark and its 2D control), tests/ (rule-fit and inference tests), env/run_reserved.sh and data/reserved_manifest.json (the reserved-region runs), dev/
+second benchmark and its 2D control), tests/ (rule-fit and inference tests; without a GPU: `sh run_tests.sh`, Python 3.12 or newer), env/run_reserved.sh and data/reserved_manifest.json (the reserved-region runs), dev/
 (development scripts, not maintained; the native-3D student we tried lives in dev/student/ and is not used by infer.py).
 
 Licence: MIT for our code (LICENSE); every third-party part with its owner and licence: **THIRD_PARTY.md**. Third-party code: Grudgeboy/incrop-3d-ink (vendored) and ScrollPrize villa, MIT.

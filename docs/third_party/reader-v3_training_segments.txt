@@ -1,4 +1,4 @@
-# Training segments named in the reader-v3 checkpoint's stored config (domenicor046/reader-v3, reader-v3.pth, sha256 ea405417…; read from the first 8 MB of the file on 21.12.2026). Two naming styles appear: <scroll>:<segment id> and pherc<scroll>-<winding>. No Grand Prize scroll appears.
+# Training segments named in the reader-v3 checkpoint's stored config (domenicor046/reader-v3, reader-v3.pth, sha256 ea405417…; read from the first 8 MB of the file on 21.12.2026). Two naming styles appear: <scroll>:<segment id> and pherc<scroll>-<winding>. No Grand Prize scroll appears. Volumes and boxes: reader-v3_training_regions.csv.
 0009B:20250510172804
 0009B:20250511200236
 0009B:20250919064353
@@ -79,7 +79,7 @@
 0814:20250926051122
 0814:20250926165636
 0814:20250926203608
-0814:46527rf
+0814:46527
 1667:w013
 1667:w018
 1667:w023

@@ -7,9 +7,9 @@ env/run_reserved.sh runs before it prints or starts anything. Standard library o
 Sources: ink3d/reserved.json (the 13 reserved level-0 volumes: scroll, shape_z, z_reserved_exact = floor(2 * shape_z / 3)),
 docs/count_<scroll>_t2.json (the open-data volume URL of that scan, the plain "-masked.zarr" level-0 volume, and the number of
 256^3 crops at stride 128 with >= 2 % papyrus in the reserved third, bench/count_third.py), data/umb/ (official/<scroll>.json
-when the organisers published one, else estimated_core/<scroll>.json from python -m ink3d.umbilicus --method core;
-"umbilicus_estimated" true, "umbilicus_kind" "estimated_core", with the estimate's fit spread over the run's z range;
-data/umb/estimated/ holds the older legacy estimates the benchmarks used).
+when the organisers published one, "umbilicus_kind" "official"; else handmade/<scroll>.json, annotated by hand by Aleksei
+Drobkov, MIT, copied unchanged from the commit in data/umb/handmade/SOURCE.json, "umbilicus_kind" "hand-made (Drobkov)").
+The same rule for every scroll. Our own CT-only estimates (data/umb/estimated_core/, data/umb/estimated/) are not used here.
 Per scroll: zroi = [floor(z_reserved_exact / 128) * 128, shape_z]: infer.py accepts only 128-aligned bounds (or the volume
 end), so the run starts up to 127 slices below the reserved start (slices_below_reserved; those slices are not reserved).
 L40S hours = crops x 1.0 (the single pass, infer.py's default: every crop of the grid once; the block schedule
@@ -18,14 +18,15 @@ L40S, end to end with the S3 read and TTA x8, docs/ablation.md; measured with ar
 reader-v3 the same pipeline ran 5.57 s per crop against 5.59 s for argus-v3 on the PHerc1447 w058 render) / 3600; the crop count is that of the reserved third
 (z_reserved_exact..shape_z), so the estimate leaves out the few slices below it. An estimate, not a measurement.
 plan checks, per scroll: the manifest agrees with ink3d/reserved.json and data/umb; zroi[0] is a multiple of 128, at most
-127 below z_reserved_exact and not above it, zroi[1] = shape_z; the umbilicus file exists and holds z/y/x points; the
-voxel spacing in the volume name gives a 256^3 crop of at most 2.5 mm a side; with --remote also that the volume's level-0
+127 below z_reserved_exact and not above it, zroi[1] = shape_z; the umbilicus file exists, holds z/y/x points, has the
+right label and, when hand-made, the sha256 of data/umb/handmade/SOURCE.json and was drawn on this volume; the voxel
+spacing in the volume name gives a 256^3 crop of at most 2.5 mm a side; with --remote also that the volume's level-0
 array (VOLUME/0/.zarray) has the manifest's shape (skipped with a note when the network is unreachable). It prints
 "CHECK ok|FAIL ..." lines and one tab-separated "ROW" line per scroll (scroll, volume, umbilicus, z0, z1, crops,
-L40S hours, official|estimated_core, slices below, the estimate's median spread in the run's z range, its slices above
-the warning level, its slices there; "-" for official files), and exits 1 when a check fails.
+L40S hours, official|hand-made (Drobkov), slices below), and exits 1 when a check fails.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -36,7 +37,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "reserved_manifest.json"
 CROPS_FACTOR = 1.0        # crops computed per crop of the grid: the single pass (infer.py default) computes each once
 BLOCK_FACTOR = 1.953      # the block schedule (--no-single-pass) at --block 1024 (ink3d/infer.py), for reference
-SPREAD_WARN = 700.0       # ink3d/umbilicus.py
+UMB = ROOT / "data" / "umb"
+HANDMADE = "hand-made (Drobkov)"
 SEC_PER_CROP = 6.19       # the entry, one L40S
 CROP, ALIGN, MAX_MM = 256, 128, 2.5
 
@@ -51,6 +53,12 @@ def remote_shape(url, timeout=20):
         return json.loads(r.read())["shape"]
 
 
+def umbilicus_for(s):
+    """(file, label) of a scroll: the organisers' file when there is one, else the hand-made one. One rule for all scrolls."""
+    off = UMB / "official" / f"{s}.json"
+    return (off, "official") if off.exists() else (UMB / "handmade" / f"{s}.json", HANDMADE)
+
+
 def build(out):
     res = json.loads((ROOT / "ink3d" / "reserved.json").read_text())
     scrolls = {}
@@ -62,18 +70,8 @@ def build(out):
         url = cnt["url"]
         assert f"/{s}/volumes/{vid}-" in url and url.endswith("-masked.zarr"), url
         assert cnt["z"] == [v["z_reserved_exact"], v["shape_z"]], (s, cnt["z"])
-        off = ROOT / "data" / "umb" / "official" / f"{s}.json"
-        umb = off if off.exists() else ROOT / "data" / "umb" / "estimated_core" / f"{s}.json"
+        umb, kind = umbilicus_for(s)
         z0 = v["z_reserved_exact"] // ALIGN * ALIGN
-        spread = None
-        if not off.exists():
-            u = json.loads(umb.read_text())
-            assert u.get("method") == "core", (s, "data/umb/estimated_core must hold --method core files")
-            sp = [r["spread"] for r in u["slices"] if z0 <= r["z"] < v["shape_z"] and r["spread"] is not None]
-            sp_sorted = sorted(sp)
-            med = (sp_sorted[len(sp) // 2] + sp_sorted[(len(sp) - 1) // 2]) / 2 if sp else None
-            spread = {"median": round(med, 1) if med is not None else None, "slices": len(sp),
-                      "above_warn": sum(x > SPREAD_WARN for x in sp), "warn": SPREAD_WARN}
         sp = spacing_from_name(url)
         try:
             shape = remote_shape(url)
@@ -83,9 +81,7 @@ def build(out):
         crops = int(cnt["crops_with_papyrus"])
         scrolls[s] = {"volume_id": vid, "volume": url, "shape_zyx": shape, "spacing_um": sp,
                       "crop_mm": round(CROP * sp / 1000, 3), "umbilicus": str(umb.relative_to(ROOT)),
-                      "umbilicus_estimated": not off.exists(),
-                      "umbilicus_kind": "official" if off.exists() else "estimated_core",
-                      **({"umbilicus_spread": spread} if spread else {}), "z_reserved_exact": v["z_reserved_exact"],
+                      "umbilicus_kind": kind, "z_reserved_exact": v["z_reserved_exact"],
                       "zroi": [z0, v["shape_z"]], "slices_below_reserved": v["z_reserved_exact"] - z0,
                       "crops": crops, "crops_source": f"docs/count_{s}_t2.json",
                       "l40s_hours_est": round(crops * CROPS_FACTOR * SEC_PER_CROP / 3600, 1),
@@ -95,11 +91,9 @@ def build(out):
                     "as env/run_reserved.sh runs them with the entry (infer.py defaults: --mode entry --seamless, single pass, "
                     "--resume). Written by python3 bench/reserved_manifest.py build; see its docstring for the sources and the "
                     "checks. volume = the open-data level-0 OME-Zarr ('-masked.zarr', not a vcd3d variant); umbilicus = "
-                    "data/umb/official/<scroll>.json when published, else data/umb/estimated_core/<scroll>.json "
-                    "(umbilicus_estimated true, umbilicus_kind estimated_core: the CT-only estimate of python -m "
-                    "ink3d.umbilicus --method core, with umbilicus_spread = its median fit spread over the run's z range in "
-                    "level-0 voxels, the slices above the warning level 700 and the slices counted; use an official file "
-                    "instead when one exists); zroi = "
+                    "data/umb/official/<scroll>.json when the organisers published one (umbilicus_kind official), else "
+                    "data/umb/handmade/<scroll>.json (umbilicus_kind hand-made (Drobkov): annotated by hand by Aleksei Drobkov, "
+                    "MIT, source and commit in data/umb/handmade/SOURCE.json; not an official file); zroi = "
                     "[floor(z_reserved_exact / 128) * 128, shape_z]: 128-aligned so infer.py accepts it, which starts the run "
                     "slices_below_reserved (< 128) slices below the reserved start (not reserved; ignore them when judging). "
                     "crops = 256^3 crops at stride 128 with >= 2 % papyrus in the reserved third (bench/count_third.py, "
@@ -110,7 +104,7 @@ def build(out):
            "scrolls": scrolls,
            "total": {"scrolls": len(scrolls), "crops": tot, "l40s_hours_est": round(tot * CROPS_FACTOR * SEC_PER_CROP / 3600, 1),
                      "l40s_hours_est_block_schedule": round(tot * BLOCK_FACTOR * SEC_PER_CROP / 3600, 1),
-                     "umbilicus_estimated": sorted(s for s, r in scrolls.items() if r["umbilicus_estimated"])}}
+                     "umbilicus": {k: [s for s, r in scrolls.items() if r["umbilicus_kind"] == k] for k in ("official", HANDMADE)}}}
     Path(out).write_text(json.dumps(man, indent=1) + "\n")
     print(f"wrote {out}: {len(scrolls)} scrolls, {tot} crops, ~{man['total']['l40s_hours_est']} L40S-h")
 
@@ -138,7 +132,6 @@ def plan(target, remote, manifest=MANIFEST):
         z0, z1 = r["zroi"]
         sp = spacing_from_name(r["volume"])
         u = ROOT / r["umbilicus"]
-        off = ROOT / "data" / "umb" / "official" / f"{s}.json"
         ok = (r["volume_id"] == vid and f"/{s}/volumes/{vid}-" in r["volume"] and r["volume"].endswith("-masked.zarr")
               and r["z_reserved_exact"] == v.get("z_reserved_exact") and r["shape_zyx"][0] == v.get("shape_z"))
         check(ok, f"{s}: volume {vid} (level-0 '-masked.zarr'), shape z {r['shape_zyx'][0]}, reserved from z "
@@ -159,12 +152,14 @@ def plan(target, remote, manifest=MANIFEST):
             cov = f"z {min(zs):.0f}..{max(zs):.0f}" + ("" if min(zs) <= z0 and max(zs) >= z1 - ALIGN else " (beyond its points the axis is held at the nearest point, np.interp)")
         except Exception as e:                                         # noqa: BLE001
             uok, cov = False, f"unreadable ({e})"
-        kind_ok = (("/official/" in r["umbilicus"] and r.get("umbilicus_kind", "official") == "official") if off.exists() else
-                   ("/estimated_core/" in r["umbilicus"] and r.get("umbilicus_kind") == "estimated_core"
-                    and uok and isinstance(d, dict) and d.get("method") == "core"))
-        check(uok and r["umbilicus_estimated"] == (not off.exists()) and kind_ok,
-              f"{s}: umbilicus {r['umbilicus']} ({'estimated_core (python -m ink3d.umbilicus --method core): no official file in data/umb/official' if r['umbilicus_estimated'] else 'official'}), "
-              f"{len(pts) if uok else 0} points, {cov}")
+        want, kind = umbilicus_for(s)
+        src_ok = True
+        if kind == HANDMADE and uok:
+            src = json.loads((UMB / "handmade" / "SOURCE.json").read_text())
+            src_ok = (hashlib.sha256(u.read_bytes()).hexdigest() == src["sha256"].get(s)
+                      and r["volume"].endswith("/" + d["metadata"]["source_volume"]))
+        check(uok and src_ok and u == want and r["umbilicus_kind"] == kind,
+              f"{s}: umbilicus {r['umbilicus']} ({kind}), {len(pts) if uok else 0} points, {cov}")
         if remote and reach is not False:
             try:
                 shp = remote_shape(r["volume"])
@@ -176,11 +171,8 @@ def plan(target, remote, manifest=MANIFEST):
                     print(f"NOTE remote check skipped: {r['volume']}/0/.zarray not readable ({type(e).__name__}: {e})")
                 else:
                     check(False, f"{s}: remote level-0 shape not readable ({e})")
-        spd = r.get("umbilicus_spread") or {}
         print("ROW\t" + "\t".join(map(str, (s, r["volume"], r["umbilicus"], z0, z1, r["crops"], r["l40s_hours_est"],
-                                              r.get("umbilicus_kind", "estimated" if r["umbilicus_estimated"] else "official"),
-                                              r["slices_below_reserved"], spd.get("median", "-"), spd.get("above_warn", "-"),
-                                              spd.get("slices", "-")))))
+                                              r["umbilicus_kind"], r["slices_below_reserved"]))))
     return 1 if bad else 0
 
 

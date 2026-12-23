@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Scope: this licence covers the code and documents written for this repository. Third-party code vendored or fetched
-(Grudgeboy/incrop-3d-ink, ScrollPrize villa) keeps its own MIT licence. Model weights are fetched from their owners under
-their own terms (TRAINING_DATA.md). CT scans, labels and figures derived from them (docs/*.png) are Vesuvius Challenge
-open data or third-party labels under their own terms (CC BY-NC 4.0 or MIT, see TRAINING_DATA.md).

@@ -82,6 +82,18 @@ control on the label meshes: control2d.json (reader-v3); overlap with the surfac
 training windows: overlap_second_benchmark.json. Command: docker run --rm --gpus all -v $PWD/out:/out ink3d clean
 (7,848 s on 4 L40S with -e CLEAN_GPUS="0 1 2 3" in release run ves-rel6-3b without argus-v3, docs/clean_timing.txt;
 one GPU runs the point sets one after another and takes longer).
-The umbilicus estimator rejected above ("Rules written before scoring") is the one the reserved runs now use for the six
-scrolls without an official file (ink3d.umbilicus --method core), chosen on agreement with official files, not on this set;
-this set's runs keep the legacy estimate (docs/umbilicus_check.md).
+The umbilicus estimator rejected above ("Rules written before scoring") is ink3d.umbilicus --method core; no run of the entry uses
+it. This set's runs keep the legacy estimate (docs/umbilicus_check.md).
+
+## Report only: PHerc1447 with the hand-made umbilicus (23.12.2026, run ves-rel7-3, docs/umbilicus_handmade_tests.json)
+The reserved run of PHerc1447 uses Aleksei Drobkov's hand-made file. The same point sets read with it, everything else equal:
+| point set | hand-made, point / ±4 | legacy (the numbers above), point / ±4 |
+|---|---|---|
+| PHerc1447_w058 | 0.785 / 0.802 | 0.785 / 0.803 |
+| PHerc1447_w060 | 0.528 / 0.506 | 0.524 / 0.504 |
+| w058_0 | 0.791 / 0.826 | 0.791 / 0.826 |
+| w058_1 | 0.803 / 0.851 | 0.801 / 0.848 |
+| w060_0 | 0.824 / 0.842 | 0.823 / 0.841 |
+| w060_1 | 0.733 / 0.765 | 0.727 / 0.746 |
+Nothing was decided on these numbers except that the hand-made file is not worse (rule written before the run: at most 0.01 lower on
+the windows, 0.02 on the tiles).

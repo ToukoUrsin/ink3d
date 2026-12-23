@@ -1,15 +1,16 @@
-# How good is the CT-only umbilicus estimate (ink3d/umbilicus.py)?
+# Which umbilicus files we use, and how good our CT-only estimate is (ink3d/umbilicus.py)
 
-The umbilicus only decides which side of each predicted sheet is the recto. Where the organisers have an official umbilicus
-file, use it (data/umb/official/). ink3d/umbilicus.py has two CT-only methods: legacy (the default; a fit of the point
+The umbilicus only decides which side of each predicted sheet is the recto. Use the organisers' file where there is one
+(data/umb/official/), else a hand-made one (data/umb/handmade/). For scrolls with neither, ink3d/umbilicus.py has two CT-only methods: legacy (the default; a fit of the point
 where the sheet normals converge) and core (the centre of the papyrus core per slice, smoothed along z).
-- **Reserved-region runs**: official files for PHerc0125, 0211, 0358, 0800, 0813, 0826, 1203; the core estimate
-  (data/umb/estimated_core/) for PHerc0191, 0257, 0268, 1218, 1447, 1545 (data/reserved_manifest.json, marked
-  "estimated_core"; the dry run prints a WARNING for each).
+- **Reserved-region runs**: official files for PHerc0125, 0211, 0358, 0800, 0813, 0826, 1203; hand-made files by Aleksei Drobkov
+  (data/umb/handmade/, MIT, "hand-made (Drobkov)" in data/reserved_manifest.json) for PHerc0191, 0257, 0268, 1218, 1447, 1545.
+  Until 22.12.2026 these six ran with our core estimate (data/umb/estimated_core/, kept for the comparisons below).
 - **Benchmarks**: the legacy estimate (bench/umb0841.json, data/umb/estimated/PHerc1447.json, and PHerc0846A estimated by
   the clean run), unchanged, so no benchmark number depends on core.
 Section 1 is about legacy on labelled meshes; sections 2–3 compare legacy and core on the official files; sections 4–5
-look inside the reserved thirds.
+compare them inside the reserved thirds; section 6 measures both against the hand-made axes; **section 7 tests the hand-made
+axes themselves**, with the case of PHerc0268, which has two winding centres.
 
 ## 1. Legacy: recto side on labelled meshes (fraction of mesh recto normals that point towards the umbilicus)
 Development runs; this table is their record.
@@ -102,9 +103,8 @@ level-0 voxels in each title:
   (z 22,601) and PHerc1447 (z 23,622) show the mount or loose fragments rather than the scroll; the distances there
   (1,072, 441, 983, 884) mean nothing.
 
-For PHerc1218 and PHerc1447 in particular, and wherever the spread is above 700, the recto side may be wrong over parts of
-the reserved third; official umbilicus files would remove the risk (data/umb/official/<scroll>.json, then
-python3 bench/reserved_manifest.py build).
+For PHerc1218 and PHerc1447 in particular, and wherever the spread is above 700, our estimate may put the recto on the wrong side
+over parts of the reserved third. This is why the reserved runs now use hand-made axes (sections 6 and 7).
 
 ## 6. Against hand-made axes of the same six scrolls (22.12.2026, docs/umbilicus_handmade.txt, docs/umbilicus_handmade_check.py)
 The organisers' bucket has no file for these six scrolls, but hand-made axes exist for all of them:
@@ -123,8 +123,81 @@ slices every 128 z, over the whole axis / inside the reserved third:
 | median of the six (first author) | 2.57 / 4.29 | 5.27 / 5.58 |
 Core is clearly closer than legacy on four of the six scrolls (PHerc0257, 1218, 1447, 1545) and level with it on PHerc0191 and PHerc0268
 (differences of about 0.1 mm, which change sign with the choice of slices). Inside the reserved third it is worse on PHerc1447.
-But 2.57 mm is not good: villa's own vc_gen_umbilicus --uncrush reports 1.66 mm on its held-out scrolls (PR #2123). **Use a
-hand-made axis where one exists**, and treat core as a fallback. infer.py reads the files as they are (--umbilicus FILE). For the
-reserved runs: copy <scroll>_umbilicus.json to data/umb/official/<scroll>.json, run python3 bench/reserved_manifest.py build,
-then env/run_reserved.sh as before (checked with all six files, dry run OK; the manifest will then call them "official").
-Our release runs did not use them, and we have not measured what they change in the ink output.
+2.57 mm is not good: villa's own vc_gen_umbilicus --uncrush reports 1.66 mm on its held-out scrolls (PR #2123). So the reserved
+runs use the hand-made axes, and core is a fallback for scrolls without any. The table is computed from the shipped files:
+python docs/umbilicus_handmade_check.py data/umb/handmade . PHerc0191 PHerc0257 PHerc0268 PHerc1218 PHerc1447 PHerc1545.
+
+## 7. The hand-made axes: what we checked before making them the default (22.–23.12.2026, docs/umbilicus_handmade_tests.json, docs/umbilicus_side_check.json)
+The pass rule was written before the runs. Every test passed. Same settings everywhere; only the umbilicus file differs.
+
+**On human labels (PHerc1447, z 11.0k–14.5k, below the reserved third; docs/umbilicus_mesh_side.py).** Share of the points of two labelled
+meshes where the file gives the right side: hand-made 0.993 / 0.992 (w058 / w060), core 0.990 / 0.989, legacy 0.981 / 0.982.
+AUC on the PHerc1447 point sets of the second benchmark, same points and code, hand-made against the legacy file the benchmark uses
+(point / ±4): mean of the 4 windows 0.788 / 0.821 against 0.786 / 0.815, mean of the 2 tile sets 0.656 / 0.654 against 0.655 / 0.653. So the
+hand-made axis is not worse here; the gain is small because both files already give the right side on nearly all of these points. We did
+not run core on them: it gives the same side as the hand-made file on 99.6 % of both meshes.
+
+**Without labels, inside the reserved thirds (docs/umbilicus_side_check.py, GPU).** The surface model marks the recto face of a sheet, so
+the papyrus body must lie behind it, away from the scroll centre. In 400 random 128³ windows per scroll we count the voxels where the CT
+behind the band is denser than in front of it. A wrong axis scores 1 − score, so 0.5 means no information. Brackets: 95 % interval over
+windows.
+| scroll | hand-made | core (old) | voxels where the two disagree | of those, body on the hand-made axis' side |
+|---|---|---|---|---|
+| PHerc0191 | 0.542 [0.533, 0.550] | 0.540 [0.531, 0.548] | 6.2 % | 0.515 [0.491, 0.535] |
+| PHerc0257 | 0.520 [0.511, 0.529] | 0.519 [0.510, 0.529] | 2.2 % | 0.515 [0.469, 0.554] |
+| PHerc0268 | 0.520 [0.513, 0.526] | 0.517 [0.510, 0.523] | 5.5 % | 0.529 [0.519, 0.539] |
+| PHerc1218 | 0.531 [0.526, 0.537] | 0.530 [0.524, 0.535] | 3.0 % | 0.523 [0.509, 0.538] |
+| PHerc1447 | 0.562 [0.555, 0.570] | 0.548 [0.540, 0.556] | 10.0 % | 0.571 [0.552, 0.591] |
+| PHerc1545 | 0.526 [0.516, 0.536] | 0.524 [0.514, 0.533] | 4.8 % | 0.525 [0.507, 0.541] |
+On our labelled regions, where the side is known, the same measure gives 0.691 (PHerc1447) and 0.619 (PHerc0841). It is a weak
+measure on whole sections: the seven scrolls with an official file score 0.517–0.561 below their reserved thirds. The hand-made
+axes score about the same, never below core, and win on four scrolls where the two disagree (PHerc0268, 1218, 1447, 1545); on PHerc0191
+and 0257 the interval includes 0.5. A second draw of 400 windows per scroll (--seed 1, 23.12.2026, "reserved_seed_1" in the same JSON) gives scores of 0.518–0.572, again never
+below core, but only three clear wins: PHerc0268 0.539 [0.521, 0.559], PHerc1447 0.589 [0.568, 0.609], PHerc1545 0.531 [0.515, 0.544];
+PHerc1218 falls to 0.513 [0.493, 0.532] and is undecided, like PHerc0191 and 0257. So this check favours the hand-made axes; it does not prove that the side is right at any given
+place. Where papyrus is folded back on itself, no single centre line can be right on both layers.
+
+**How much changes.** Over the whole reserved third the hand-made and the core axis give the same recto side on this share of the
+coherent papyrus pixels (mean over slices, lowest slice; bench/umb_core.py reserved-agree):
+PHerc0191 0.945 (0.846); PHerc0257 0.983 (0.951); PHerc0268 0.959 (0.847); PHerc1218 0.951 (0.708); PHerc1447 0.899 (0.227); PHerc1545 0.965 (0.841).
+Near the centre the change is large. End-to-end runs of env/run_reserved.sh on a slab of 128 × 128 × 1,536 voxels through the
+hand-made centre, once with each file:
+| scroll | z | distance of the two axes | voxels written (hand-made / core) | written voxels that change | correlation of ink where both wrote |
+|---|---|---|---|---|---|
+| PHerc0191 | 15,744–15,872 | 10.1 mm | 73 % / 71 % | 9 % | 0.66 |
+| PHerc0257 | 15,360–15,488 | 2.0 mm | 78 % / 79 % | 12 % | 0.69 |
+| PHerc0268 | 11,776–11,904 | 5.2 mm | 73 % / 67 % | 23 % | 0.57 |
+| PHerc1218 | 18,816–18,944 | 1.4 mm | 69 % / 68 % | 10 % | 0.67 |
+| PHerc1447 | 19,584–19,712 | 9.2 mm | 82 % / 82 % | 7 % | 0.53 |
+| PHerc1545 | 17,280–17,408 | 3.2 mm | 87 % / 87 % | 9 % | 0.73 |
+These slabs lie in reserved regions, so we show no picture of their ink.
+
+docs/umb_handmade_check.png shows three CT slices per scroll with both centres (yellow circle hand-made, cyan + core). On PHerc1447 the
+hand-made centre sits in the eye of the windings at z 17,547 and core does not.
+
+**PHerc0268 has two winding centres.** The author (README and the "branches" key of his file, both of September 2026) marks a lower
+centre from z 1,176 to 6,352 and an upper one from z 4,992 to 13,568, about 23 mm apart where they overlap. His file has the upper,
+dominant one at the top level, and that is the only line infer.py reads. So:
+- z 4,992–6,352: papyrus wound round the lower centre may get the wrong recto side.
+- below z 4,992: the axis is held at the upper centre's first point, which is the wrong centre there.
+- **the reserved third (z 9,888–14,833): the file has one centre, and we use it.** The author marks no second one there. His last point
+  is z 13,568; above it the axis is held. Our CT slice at z 14,008 shows no papyrus.
+Both problem ranges lie below the reserved region, so no judged output depends on them. A run of the lower part of this scroll would
+need the lower branch (PHerc0268/branch_lower_umbilicus.json in his repository) for the papyrus round that centre.
+
+**Places inside the reserved thirds where one centre per slice is not enough, by the author's own notes.** We checked these only in his notes,
+not in the CT, and infer.py follows the single line of the file in both:
+- PHerc0800 (the organisers' file, which we use, is his version of 23.9.2026; in his file of 30.9.2026 one of the 151 points, z 18,632, has
+  moved by 9.3 mm): between z 18,260 and 18,632 the axis doubles back. He placed three centres on
+  each of six slices, 9.0–13.6 mm from the first to the third; the file runs through one of them (multicentre/README.md in his repository).
+- PHerc1447: near z 20,632–20,672 he suspects a second centre and leaves it open.
+Papyrus wound round the other centres there may get the wrong recto side.
+
+**How the files were reviewed.** An outside review of his September submission failed five of these six axes (PHerc0191, 0257, 1218, 1447,
+1545), mostly for following the severe bends too loosely. The files we ship are his re-worked versions of 29–30.9.2026. All five improved, but by his own
+turn-per-node measure none reaches the range of the axes that passed. PHerc0268 was left as it was; the reviewer called it extremely
+hard. So these are the best axes we know of, not verified ones.
+
+Other limits the author states: on PHerc1218 his axis is off by up to about 7 mm at z 7,500–9,500 (below the reserved third; Iyán
+Dopico's axis is better there). On PHerc0191 he first judged the axis S-shaped, crossing some slices more than once, and later
+re-placed the points. PHerc0268 misses his own smoothness limit (13.5 % of points against 10 %).

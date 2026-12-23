@@ -1,6 +1,6 @@
 {
  "note": "Provenance of every file in docs/ (bench/provenance.py). 'run' = the job that made the file (machine, GPU, commit the docker image was built from, image id and manifest-list digest from its build log), sha256 = the bytes that run produced (compare with the committed file). Files without a stamped run: the last commit that changed them, the run when known, and whether they come from an earlier code version than the current entry. code_hash = bench/code_hash.py of the code that made the file (the run's code); code_hash at the top = this tree's code, which can be recomputed on the published files; same_code_as_this_tree compares the two.",
- "head": "20c15ee",
+ "head": "REL7",
  "files": {
   "docs/ablation.md": {
    "last_commit": "2379a69 2026-12-21T18:00:00+00:00 docs (R5): mode names entry / alt_argus, reserved-region run path, entry cross-section",
@@ -53,7 +53,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "6b3898ebdcd6f93b333bc9a69231e4d84ad13bdace9b867b5f17af4d27c0aab3",
    "bytes": 4520,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "status": "the check output (bench/clean/check_clean.py, OUT/clean/check_clean.txt) of the clean run named here: CLEAN PASS / FAIL against bench/clean/expect_clean.json, report-only rows after it",
    "committed_bytes_match_run": true
   },
@@ -79,7 +79,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "542d1ba51f1ca4f24c5a098da30e299c49c339e29338ef00fe9754ed2511dce6",
    "bytes": 829,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "status": "written by the job script from the clean run's wall times (out/build_time.txt)",
    "committed_bytes_match_run": true
   },
@@ -106,7 +106,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "5f7dae398467215f144727f894fc9584dd2bce8e38c911111d363f43dc02750f",
    "bytes": 17870,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/count_0211_t1.json": {
@@ -173,6 +173,9 @@
    "last_commit": "634c85e 2026-12-18T20:56:37+00:00 LICENSE, TRAINING_DATA (DINOvol scans and ink labels, ATLAS revision + full windows ha",
    "status": "earlier code version; a listing of the DINOvol pretraining scans (no model run)"
   },
+  "docs/examples": {
+   "status": "example, not used by any run"
+  },
   "docs/fallback_rv3_2877.json": {
    "last_commit": "b9aac5f 2026-12-20T19:11:29+00:00 docs: release run ves-rel3-1 of R3 (fresh g6e.4xlarge, image built from 2c87bdf, code ",
    "run": {
@@ -220,53 +223,55 @@
    "committed_bytes_match_run": true
   },
   "docs/fig2877.png": {
-   "last_commit": "5c262ff 2026-12-21T15:22:22+00:00 docs: release run ves-rel5-1 (R5, code hash ebbd630a...): REPRO PASS 12/12 in the defa",
-   "also_made_by_other_runs": [
-    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
-   ],
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
    "run": {
-    "run": "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
-    "start_utc": "2026-12-21T18:51:42Z",
-    "end_utc": "2026-12-21T21:13:40Z",
+    "run": "ves-rel7-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "start_utc": "2026-12-22T22:32:34Z",
+    "end_utc": "2026-12-23T00:53:06Z",
     "machine": "g6e.4xlarge (spot)",
     "gpu": "1 x NVIDIA L40S, 595.112.13",
-    "commit": "85abdc38c2a03f45927e6c141015acec3fd247c8",
-    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-    "image_id": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
-    "image_manifest_list": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
+    "image_manifest_list": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
     "note": "repro.sh alone on the GPU; reserved dry run before it (docker run ... ink3d reserved all --dry-run --runner docker --workers 4, no GPU)",
-    "code_hash_source": "repro/code_hash.txt (written by the run)"
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
    },
    "from": "repro/fig2877_entry.png",
-   "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
    "sha256": "29ca8001a53eadc02b763809069289b1c7652098545e6744faefb1493b5f2349",
    "bytes": 239910,
    "same_code_as_this_tree": true,
+   "also_made_by_other_runs": [
+    "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
+   ],
    "committed_bytes_match_run": true
   },
   "docs/fig2877_tiles.json": {
-   "last_commit": "5c262ff 2026-12-21T15:22:22+00:00 docs: release run ves-rel5-1 (R5, code hash ebbd630a...): REPRO PASS 12/12 in the defa",
-   "also_made_by_other_runs": [
-    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
-   ],
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
    "run": {
-    "run": "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
-    "start_utc": "2026-12-21T18:51:42Z",
-    "end_utc": "2026-12-21T21:13:40Z",
+    "run": "ves-rel7-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "start_utc": "2026-12-22T22:32:34Z",
+    "end_utc": "2026-12-23T00:53:06Z",
     "machine": "g6e.4xlarge (spot)",
     "gpu": "1 x NVIDIA L40S, 595.112.13",
-    "commit": "85abdc38c2a03f45927e6c141015acec3fd247c8",
-    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-    "image_id": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
-    "image_manifest_list": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
+    "image_manifest_list": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
     "note": "repro.sh alone on the GPU; reserved dry run before it (docker run ... ink3d reserved all --dry-run --runner docker --workers 4, no GPU)",
-    "code_hash_source": "repro/code_hash.txt (written by the run)"
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
    },
    "from": "repro/fig2877_tiles.json",
-   "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
    "sha256": "f244c92506abc6b2dce828f52cec227cb5dfd109dc3e7e4d047153ed08dae883",
    "bytes": 1582,
    "same_code_as_this_tree": true,
+   "also_made_by_other_runs": [
+    "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
+   ],
    "committed_bytes_match_run": true
   },
   "docs/fig_0211_slab.png": {
@@ -311,7 +316,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "aa6c88a613200711bc03f6a219bbdc8dee05cdaeec22376e46b6789e94ea3f3c",
    "bytes": 4357807,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "status": "mode entry (the entry, reader-v3; old name quality_rv3), infer.py --seamless output of the whole #2877 w00 segment bbox, sampled on the mesh by bench/render_seg.py --from-zarr",
    "committed_bytes_match_run": true
   },
@@ -334,7 +339,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "078f501394426c42dd7c80f16b28afd8f7784d9498ffb444bb725de19dff2bf0",
    "bytes": 531,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "status": "mode entry (the entry, reader-v3; old name quality_rv3); stats.json of the render behind docs/fig_0841_w00_infer.png",
    "committed_bytes_match_run": true
   },
@@ -483,33 +488,34 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "38bb9dff91d1ecf5205ecdfd88c9beb46d9b728503e9d8942dcf73fbb89ef061",
    "bytes": 2983,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "status": "pytest tests with INK3D_REQUIRE_GPU=1 in the image of the run named here (GPU tests must run)",
    "committed_bytes_match_run": true
   },
   "docs/metrics_2877.json": {
-   "last_commit": "ca828f6 2026-12-21T22:05:10+00:00 docs: release runs ves-rel6-1 / ves-rel6-1b / ves-rel6-2 (R6, code hash 6169e2fb...)",
-   "also_made_by_other_runs": [
-    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
-   ],
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
    "run": {
-    "run": "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
-    "start_utc": "2026-12-21T18:51:42Z",
-    "end_utc": "2026-12-21T21:13:40Z",
+    "run": "ves-rel7-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "start_utc": "2026-12-22T22:32:34Z",
+    "end_utc": "2026-12-23T00:53:06Z",
     "machine": "g6e.4xlarge (spot)",
     "gpu": "1 x NVIDIA L40S, 595.112.13",
-    "commit": "85abdc38c2a03f45927e6c141015acec3fd247c8",
-    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-    "image_id": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
-    "image_manifest_list": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
+    "image_manifest_list": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
     "note": "repro.sh alone on the GPU; reserved dry run before it (docker run ... ink3d reserved all --dry-run --runner docker --workers 4, no GPU)",
-    "code_hash_source": "repro/code_hash.txt (written by the run)"
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
    },
    "from": "repro/metrics.json",
-   "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-   "sha256": "82ff717e43857b6277e860e731e463e22f405f3028fbf0b961d9cdb07bf84943",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+   "sha256": "8a00906914944d640f18fe7cf79a4a95baf9a4a9954a3a95911b7c522f99f0bd",
    "bytes": 5978,
    "same_code_as_this_tree": true,
+   "also_made_by_other_runs": [
+    "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
+   ],
    "committed_bytes_match_run": true
   },
   "docs/negative_control.json": {
@@ -602,84 +608,90 @@
    "last_commit": "634c85e 2026-12-18T20:56:37+00:00 LICENSE, TRAINING_DATA (DINOvol scans and ink labels, ATLAS revision + full windows ha",
    "status": "earlier code version: made before the release commit by the code of the run named here (the entry was --mode quality (argus-v3) until 19.12.2026 08:44 UTC, --mode fast from then until the first release commit, quality again until 20.12.2026, and --mode quality_rv3 (reader-v3, named entry since 21.12.2026; quality is now alt_argus) from then on; infer.py's OME-Zarr output came with the fast period); render_seg on PHerc0211 with the fast config (argus-v3, syms [0], slab -4..3, as recorded in the file), before infer.py's OME-Zarr output"
   },
+  "docs/reader_v3_regions.py": {
+   "status": "script"
+  },
   "docs/release_jobs": {
    "last_commit": "42365c6 2026-12-22T03:29:14+00:00 docs: release run ves-rel6-3 (R6, code hash 6169e2fb...): the whole #2877 w00 segment ",
    "status": "host-side job scripts of the release runs (docker build, the image's commands, stamps); not part of the image, excluded from the code hash (docs/)"
   },
   "docs/repro_table.txt": {
-   "last_commit": "5c262ff 2026-12-21T15:22:22+00:00 docs: release run ves-rel5-1 (R5, code hash ebbd630a...): REPRO PASS 12/12 in the defa",
-   "also_made_by_other_runs": [
-    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
-   ],
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
    "run": {
-    "run": "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
-    "start_utc": "2026-12-21T18:51:42Z",
-    "end_utc": "2026-12-21T21:13:40Z",
+    "run": "ves-rel7-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "start_utc": "2026-12-22T22:32:34Z",
+    "end_utc": "2026-12-23T00:53:06Z",
     "machine": "g6e.4xlarge (spot)",
     "gpu": "1 x NVIDIA L40S, 595.112.13",
-    "commit": "85abdc38c2a03f45927e6c141015acec3fd247c8",
-    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-    "image_id": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
-    "image_manifest_list": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
+    "image_manifest_list": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
     "note": "repro.sh alone on the GPU; reserved dry run before it (docker run ... ink3d reserved all --dry-run --runner docker --workers 4, no GPU)",
-    "code_hash_source": "repro/code_hash.txt (written by the run)"
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
    },
    "from": "repro/table.txt",
-   "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
    "sha256": "ca53f8241808589f1d296a24926d6f004155ad6b361894966778baffc596387b",
    "bytes": 4719,
    "same_code_as_this_tree": true,
+   "also_made_by_other_runs": [
+    "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
+   ],
    "committed_bytes_match_run": true
   },
   "docs/repro_timing.txt": {
-   "last_commit": "ca828f6 2026-12-21T22:05:10+00:00 docs: release runs ves-rel6-1 / ves-rel6-1b / ves-rel6-2 (R6, code hash 6169e2fb...)",
-   "also_made_by_other_runs": [
-    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
-   ],
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
    "run": {
-    "run": "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
-    "start_utc": "2026-12-21T18:51:42Z",
-    "end_utc": "2026-12-21T21:13:40Z",
+    "run": "ves-rel7-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "start_utc": "2026-12-22T22:32:34Z",
+    "end_utc": "2026-12-23T00:53:06Z",
     "machine": "g6e.4xlarge (spot)",
     "gpu": "1 x NVIDIA L40S, 595.112.13",
-    "commit": "85abdc38c2a03f45927e6c141015acec3fd247c8",
-    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-    "image_id": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
-    "image_manifest_list": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
+    "image_manifest_list": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
     "note": "repro.sh alone on the GPU; reserved dry run before it (docker run ... ink3d reserved all --dry-run --runner docker --workers 4, no GPU)",
-    "code_hash_source": "repro/code_hash.txt (written by the run)"
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
    },
    "from": "repro_timing.txt",
-   "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-   "sha256": "307ab815f0b6ed1fc1f46521dc881967dede00da232d346467b8e0f308830541",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+   "sha256": "351cccae696c614dccfa113248e12a6bd9bb451c5ac13f151e7ada85c50ecd87",
    "bytes": 398,
    "same_code_as_this_tree": true,
+   "also_made_by_other_runs": [
+    "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
+   ],
    "status": "written by the job script from the run's build and repro wall times (out/build_time.txt, out/repro/timing.txt)",
    "committed_bytes_match_run": true
   },
   "docs/reserved_dry_run.txt": {
-   "last_commit": "ca828f6 2026-12-21T22:05:10+00:00 docs: release runs ves-rel6-1 / ves-rel6-1b / ves-rel6-2 (R6, code hash 6169e2fb...)",
-   "also_made_by_other_runs": [
-    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
-   ],
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
    "run": {
-    "run": "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
-    "start_utc": "2026-12-21T18:51:42Z",
-    "end_utc": "2026-12-21T21:13:40Z",
+    "run": "ves-rel7-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "start_utc": "2026-12-22T22:32:34Z",
+    "end_utc": "2026-12-23T00:53:06Z",
     "machine": "g6e.4xlarge (spot)",
     "gpu": "1 x NVIDIA L40S, 595.112.13",
-    "commit": "85abdc38c2a03f45927e6c141015acec3fd247c8",
-    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-    "image_id": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
-    "image_manifest_list": "sha256:b39b475a33c6a181f368fbe4b6ad1c2b6c6de9820d2967fab91214eb027180c6",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
+    "image_manifest_list": "sha256:8505dcf0955ba315a406256a2e96b40507515e3bd55fa782a17db99246d8bf12",
     "note": "repro.sh alone on the GPU; reserved dry run before it (docker run ... ink3d reserved all --dry-run --runner docker --workers 4, no GPU)",
-    "code_hash_source": "repro/code_hash.txt (written by the run)"
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
    },
    "from": "reserved_dry_run.txt",
-   "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
-   "sha256": "0cf6107b759e4f88afd9dea5c46c2be484f9088186b5076e1a58564039c37c05",
-   "bytes": 38010,
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+   "sha256": "6e3872e472f83209d43d466cf1fc4c466e6e8f59a63f8dfae6e4369c300f74cd",
+   "bytes": 34593,
    "same_code_as_this_tree": true,
+   "also_made_by_other_runs": [
+    "ves-rel6-1: docker build (default, no argus-v3) + env/run_reserved.sh all --dry-run in the image + env/repro.sh (the entry, --mode entry; infer.py step = single pass)",
+    "ves-rel5-1: docker build (default, no argus-v3) + env/repro.sh (the entry, --mode entry) + overlap2877 + negative_control + bootstrap (#2877) + env/run_reserved.sh all --dry-run in the image"
+   ],
    "status": "env/run_reserved.sh all --dry-run inside the image of the run named here: the 13 reserved-region commands (data/reserved_manifest.json), checked, nothing computed",
    "committed_bytes_match_run": true
   },
@@ -706,7 +718,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "d46a36b02981401e9969948deffdb2b64fede60bc8d39c19955bbd771bc7bd0e",
    "bytes": 6175,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/second_benchmark.md": {
@@ -736,7 +748,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "0742261fe62c1b285e08d90eb2b02664f870cb1fc68a95614d5e1cd18b3860d8",
    "bytes": 1249,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/single_pass_check.json": {
@@ -758,7 +770,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "025bdc72c14f3435dd9fb3a52d5dec5b89e393433f9a13da663cb660e4e21a48",
    "bytes": 5142,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/stos_pr2877.md": {
@@ -790,7 +802,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "f92c56ce28ebec98c6551051477447ade0f0fd6bef45e73283accbb3fe6c389f",
    "bytes": 588632,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/umb_check_PHerc0257.png": {
@@ -810,7 +822,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "873b02ebd5075138220fbfd1e1a51b5ab95454d3d6f7d75d5581500cf9cf1f63",
    "bytes": 375946,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/umb_check_PHerc0268.png": {
@@ -830,7 +842,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "4958fd03a03f9e93678371d1408ca2faa10a6846f6fa2472e0d91587238f86b7",
    "bytes": 458638,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/umb_check_PHerc1218.png": {
@@ -850,7 +862,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "2bb89d4e19f7f7ac459b06698045433a49551eb6ed94d91f5af3bb2315b5b769",
    "bytes": 321054,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/umb_check_PHerc1447.png": {
@@ -870,7 +882,7 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "4a4947766d3416aa524b092dd2d247c1ff2e6c1db2339f18907d35965572e783",
    "bytes": 458550,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
   },
   "docs/umb_check_PHerc1545.png": {
@@ -890,12 +902,34 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "3457a757a7fb638290ac2c45c979991ba45081a39ffdb48e8c3f9be8d92b0bb3",
    "bytes": 318859,
+   "same_code_as_this_tree": false,
+   "committed_bytes_match_run": true
+  },
+  "docs/umb_handmade_check.png": {
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
+   "run": {
+    "run": "ves-rel7-2: docker build (default) + env/run_reserved.sh SCROLL -- --bbox (thin slab) for the six scrolls with a hand-made umbilicus, the same boxes with data/umb/estimated_core/, and docs/umbilicus_side_check.py",
+    "start_utc": "2026-12-22T22:32:57Z",
+    "end_utc": "2026-12-23T01:52:07Z",
+    "machine": "g6e.4xlarge (spot)",
+    "gpu": "1 x NVIDIA L40S, 595.112.13",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:87ad6987c40b9f3093d2f058061bffe493d262496189fd7bd02f5263ef081e7a",
+    "image_manifest_list": "sha256:87ad6987c40b9f3093d2f058061bffe493d262496189fd7bd02f5263ef081e7a",
+    "note": "one L40S",
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
+   },
+   "from": "umb_handmade_check.png",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+   "sha256": "9e0bd8815f9d90805f6544e5f64cb54c4e6ec398c090229283ba76873183feeb",
+   "bytes": 474310,
    "same_code_as_this_tree": true,
+   "status": "docs/umbilicus_handmade_figure.py on level-3 CT slices, no model run",
    "committed_bytes_match_run": true
   },
   "docs/umbilicus_check.md": {
-   "last_commit": "2379a69 2026-12-21T18:00:00+00:00 docs (R5): mode names entry / alt_argus, reserved-region run path, entry cross-section",
-   "status": "earlier code version: made before the release commit by the code of the run named here (the entry was --mode quality (argus-v3) until 19.12.2026 08:44 UTC, --mode fast from then until the first release commit, quality again until 20.12.2026, and --mode quality_rv3 (reader-v3, named entry since 21.12.2026; quality is now alt_argus) from then on; infer.py's OME-Zarr output came with the fast period); umbilicus agreement (python -m ink3d.umbilicus), unaffected by the mode"
+   "status": "text; sections 1-5 from the runs named there, section 6 docs/umbilicus_handmade.txt, section 7 docs/umbilicus_handmade_tests.json and docs/umbilicus_side_check.json"
   },
   "docs/umbilicus_core_reserved.json": {
    "last_commit": "85abdc3 2026-12-21T18:48:54+00:00 R6: exact single-pass seamless inference (default), umbilicus --method core for the re",
@@ -914,8 +948,9 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "fa490b9164925d57c2e19ead6639f915c4a7496bd85af0fcc1eb98690efd90ad",
    "bytes": 3752,
-   "same_code_as_this_tree": true,
-   "committed_bytes_match_run": true
+   "same_code_as_this_tree": false,
+   "committed_bytes_match_run": false,
+   "status": "the run's file; one sentence of its note was corrected on 22.12.2026 (which file the reserved runs use), numbers unchanged"
   },
   "docs/umbilicus_core_vs_official.json": {
    "last_commit": "85abdc3 2026-12-21T18:48:54+00:00 R6: exact single-pass seamless inference (default), umbilicus --method core for the re",
@@ -934,14 +969,89 @@
    "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
    "sha256": "affd5d3e851dd6642117953c1c09b9fa6ef7438cba4d099f564a5ea349018a33",
    "bytes": 68657,
-   "same_code_as_this_tree": true,
+   "same_code_as_this_tree": false,
    "committed_bytes_match_run": true
+  },
+  "docs/umbilicus_handmade.txt": {
+   "status": "output of docs/umbilicus_handmade_check.py (CPU, no model run)"
+  },
+  "docs/umbilicus_handmade_check.py": {
+   "status": "script"
+  },
+  "docs/umbilicus_handmade_figure.py": {
+   "status": "script"
+  },
+  "docs/umbilicus_handmade_tests.json": {
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
+   "run": {
+    "run": "ves-rel7-2: docker build (default) + env/run_reserved.sh SCROLL -- --bbox (thin slab) for the six scrolls with a hand-made umbilicus, the same boxes with data/umb/estimated_core/, and docs/umbilicus_side_check.py",
+    "start_utc": "2026-12-22T22:32:57Z",
+    "end_utc": "2026-12-23T01:52:07Z",
+    "machine": "g6e.4xlarge (spot)",
+    "gpu": "1 x NVIDIA L40S, 595.112.13",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:87ad6987c40b9f3093d2f058061bffe493d262496189fd7bd02f5263ef081e7a",
+    "image_manifest_list": "sha256:87ad6987c40b9f3093d2f058061bffe493d262496189fd7bd02f5263ef081e7a",
+    "note": "one L40S",
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
+   },
+   "from": "slab/compare.jsonl, agree/*.json; auc/*.json of ves-rel7-3",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+   "sha256": "4009edb70dae4e86fdbc8fb3b8dfd538853ac66f84629a5ebe83b93f5b1d929e",
+   "bytes": 7200,
+   "same_code_as_this_tree": true,
+   "status": "collected from ves-rel7-2 (slabs, agreement), ves-rel7-3 (AUC) and docs/umbilicus_mesh_side.py (CPU)",
+   "also_from_run": {
+    "run": "ves-rel7-3: docker build (default) + bench/bench0841.py on the PHerc1447 point sets of ink3d clean with --umbilicus data/umb/handmade/PHerc1447.json (the clean run uses data/umb/estimated/PHerc1447.json)",
+    "start_utc": "2026-12-22T22:33:20Z",
+    "end_utc": "2026-12-23T01:20:13Z",
+    "machine": "g6e.4xlarge (spot)",
+    "gpu": "1 x NVIDIA L40S, 595.112.13",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:1c62b04b5e63e96cff278bf71cdef746b1c8b5f28fc30556981fff67b3dcf12f",
+    "image_manifest_list": "sha256:1c62b04b5e63e96cff278bf71cdef746b1c8b5f28fc30556981fff67b3dcf12f",
+    "note": "one L40S",
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
+   }
+  },
+  "docs/umbilicus_mesh_side.py": {
+   "status": "script"
+  },
+  "docs/umbilicus_side_check.json": {
+   "last_commit": "the commit that made the hand-made umbilici the default (REL7)",
+   "run": {
+    "run": "ves-rel7-2: docker build (default) + env/run_reserved.sh SCROLL -- --bbox (thin slab) for the six scrolls with a hand-made umbilicus, the same boxes with data/umb/estimated_core/, and docs/umbilicus_side_check.py",
+    "start_utc": "2026-12-22T22:32:57Z",
+    "end_utc": "2026-12-23T01:52:07Z",
+    "machine": "g6e.4xlarge (spot)",
+    "gpu": "1 x NVIDIA L40S, 595.112.13",
+    "commit": "REL7 working commit (not published; identified by the code hash)",
+    "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+    "image_id": "sha256:87ad6987c40b9f3093d2f058061bffe493d262496189fd7bd02f5263ef081e7a",
+    "image_manifest_list": "sha256:87ad6987c40b9f3093d2f058061bffe493d262496189fd7bd02f5263ef081e7a",
+    "note": "one L40S",
+    "code_hash_source": "code_hash_image.txt (computed inside the image)"
+   },
+   "from": "side/side_check.json, side/controls.json",
+   "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+   "sha256": "1599f7d8795ce01c9b0dbd1ed8cda5bfed15b514c223361661e8aac530fdf428",
+   "bytes": 10752,
+   "same_code_as_this_tree": true,
+   "status": "docs/umbilicus_side_check.py; the summaries of three runs in one file (seed 0, controls, seed 1), per-window counts left out",
+   "also_made_by_other_runs": [
+    "ves-chk2, 23.12.2026: the block reserved_seed_1 (docs/umbilicus_side_check.py --seed 1), one L40S, image built from code hash 3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432"
+   ]
+  },
+  "docs/umbilicus_side_check.py": {
+   "status": "script"
   },
   "docs/weights_sha256.txt": {
    "last_commit": "b14217d 2026-12-18T21:32:01+00:00 weights_sha256.txt: checksum lines only",
    "status": "checksums of the pinned weights, checked at every image build"
   }
  },
- "code_hash": "6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98",
- "note_runs": "Release runs of R6 (code hash 6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98 = this tree's code; infer.py --seamless runs as the exact single pass by default; umbilicus --method core for the reserved scrolls without an official file), all in the default image (no argus-v3): ves-rel6-1 (reserved dry run in the image DRY RUN OK; one-command repro REPRO PASS 12/12, every table value identical to REL5: metrics_2877.json, repro_table.txt, repro_timing.txt, fig2877.*, reserved_dry_run.txt), ves-rel6-1b (GPU tests 36 passed: gpu_tests.txt; single pass vs block schedule and --near-points vs the full run on a 640^3 #2877 bbox: single_pass_check.json), ves-rel6-2 (CPU: umbilicus --method core for the 6 scrolls, core vs official on the 7 others: umbilicus_core_*.json, umb_check_*.png), ves-rel6-3 (the whole #2877 w00 segment through the single pass, 3 workers: fig_0841_w00_infer.*), ves-rel6-3b (ink3d clean CLEAN PASS 35/35, identical check lines to REL5: second_benchmark.json, second_benchmark_summary.txt, control2d.json, clean_check.txt, clean_timing.txt). Files whose bytes R6 reproduced exactly from an R5 run (repro_table.txt, fig2877.png, fig2877_tiles.json) list the R6 run first and the R5 run under also_made_by_other_runs. Files still stamped by ves-rel5-* (R5, code hash ebbd630a9123a744c3371f15126ba8d336f433ae2c82ea82216495d1bc69b46f: the same entry; R5 -> R6 adds the single pass, the umbilicus core method, the dry-run gate and relative provenance paths) and ves-rel4-* (R4/R4', --mode quality_rv3 = --mode entry) were not rerun at R6: overlap2877, negative_control, bootstrap, overlap_second, full_slab_0211.*, fig_0211_slab.png, fig_volume.png, fig_1447_w058.*. fallback_rv3_*.json: report only, from the R3 code (bff4dca0...)."
+ "code_hash": "3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432",
+ "note_runs": "Release runs of REL7 (code hash 3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432 = this tree's code), in the default image (no argus-v3): ves-rel7-1 (reserved dry run DRY RUN OK, one-command repro REPRO PASS 12/12), ves-rel7-2 (env/run_reserved.sh on a slab of each of the six scrolls with a hand-made umbilicus, docs/umbilicus_side_check.py, bench/umb_core.py reserved-agree), ves-rel7-3 (PHerc1447 point sets with the hand-made umbilicus). REL6 -> REL7 changes only which umbilicus file the six reserved scrolls without an official one use (data/umb/handmade/, bench/reserved_manifest.py, data/reserved_manifest.json, env/run_reserved.sh, tests/test_smoke.py, a docstring in ink3d/umbilicus.py); the inference code is unchanged. Files stamped by ves-rel6-* come from the REL6 code and were not rerun. REL6, as recorded then: Release runs of R6 (code hash 6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98 = the tree of that time; infer.py --seamless runs as the exact single pass by default; umbilicus --method core for the reserved scrolls without an official file), all in the default image (no argus-v3): ves-rel6-1 (reserved dry run in the image DRY RUN OK; one-command repro REPRO PASS 12/12, every table value identical to REL5: metrics_2877.json, repro_table.txt, repro_timing.txt, fig2877.*, reserved_dry_run.txt), ves-rel6-1b (GPU tests 36 passed: gpu_tests.txt; single pass vs block schedule and --near-points vs the full run on a 640^3 #2877 bbox: single_pass_check.json), ves-rel6-2 (CPU: umbilicus --method core for the 6 scrolls, core vs official on the 7 others: umbilicus_core_*.json, umb_check_*.png), ves-rel6-3 (the whole #2877 w00 segment through the single pass, 3 workers: fig_0841_w00_infer.*), ves-rel6-3b (ink3d clean CLEAN PASS 35/35, identical check lines to REL5: second_benchmark.json, second_benchmark_summary.txt, control2d.json, clean_check.txt, clean_timing.txt). Files whose bytes R6 reproduced exactly from an R5 run (repro_table.txt, fig2877.png, fig2877_tiles.json) list the R6 run first and the R5 run under also_made_by_other_runs. Files still stamped by ves-rel5-* (R5, code hash ebbd630a9123a744c3371f15126ba8d336f433ae2c82ea82216495d1bc69b46f: the same entry; R5 -> R6 adds the single pass, the umbilicus core method, the dry-run gate and relative provenance paths) and ves-rel4-* (R4/R4', --mode quality_rv3 = --mode entry) were not rerun at R6: overlap2877, negative_control, bootstrap, overlap_second, full_slab_0211.*, fig_0211_slab.png, fig_volume.png, fig_1447_w058.*. fallback_rv3_*.json: report only, from the R3 code (bff4dca0...)."
 }

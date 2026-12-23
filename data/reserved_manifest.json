@@ -1,5 +1,5 @@
 {
- "note": "The 13 reserved regions of the 3D Ink Prize (top third of each listed level-0 volume, z >= z_reserved_exact) as env/run_reserved.sh runs them with the entry (infer.py defaults: --mode entry --seamless, single pass, --resume). Written by python3 bench/reserved_manifest.py build; see its docstring for the sources and the checks. volume = the open-data level-0 OME-Zarr ('-masked.zarr', not a vcd3d variant); umbilicus = data/umb/official/<scroll>.json when published, else data/umb/estimated_core/<scroll>.json (umbilicus_estimated true, umbilicus_kind estimated_core: the CT-only estimate of python -m ink3d.umbilicus --method core, with umbilicus_spread = its median fit spread over the run's z range in level-0 voxels, the slices above the warning level 700 and the slices counted; use an official file instead when one exists); zroi = [floor(z_reserved_exact / 128) * 128, shape_z]: 128-aligned so infer.py accepts it, which starts the run slices_below_reserved (< 128) slices below the reserved start (not reserved; ignore them when judging). crops = 256^3 crops at stride 128 with >= 2 % papyrus in the reserved third (bench/count_third.py, crops_source); l40s_hours_est = crops x crops_factor x sec_per_crop_l40s / 3600 (an estimate; the single pass computes each crop of the grid once; l40s_hours_est_block_schedule = the same with the block schedule --no-single-pass, x block_factor; split it over --workers).",
+ "note": "The 13 reserved regions of the 3D Ink Prize (top third of each listed level-0 volume, z >= z_reserved_exact) as env/run_reserved.sh runs them with the entry (infer.py defaults: --mode entry --seamless, single pass, --resume). Written by python3 bench/reserved_manifest.py build; see its docstring for the sources and the checks. volume = the open-data level-0 OME-Zarr ('-masked.zarr', not a vcd3d variant); umbilicus = data/umb/official/<scroll>.json when the organisers published one (umbilicus_kind official), else data/umb/handmade/<scroll>.json (umbilicus_kind hand-made (Drobkov): annotated by hand by Aleksei Drobkov, MIT, source and commit in data/umb/handmade/SOURCE.json; not an official file); zroi = [floor(z_reserved_exact / 128) * 128, shape_z]: 128-aligned so infer.py accepts it, which starts the run slices_below_reserved (< 128) slices below the reserved start (not reserved; ignore them when judging). crops = 256^3 crops at stride 128 with >= 2 % papyrus in the reserved third (bench/count_third.py, crops_source); l40s_hours_est = crops x crops_factor x sec_per_crop_l40s / 3600 (an estimate; the single pass computes each crop of the grid once; l40s_hours_est_block_schedule = the same with the block schedule --no-single-pass, x block_factor; split it over --workers).",
  "crops_factor": 1.0,
  "block_factor": 1.953,
  "sec_per_crop_l40s": 6.19,
@@ -17,7 +17,6 @@
    "spacing_um": 9.362,
    "crop_mm": 2.397,
    "umbilicus": "data/umb/official/PHerc0125.json",
-   "umbilicus_estimated": false,
    "umbilicus_kind": "official",
    "z_reserved_exact": 13893,
    "zroi": [
@@ -40,15 +39,8 @@
    ],
    "spacing_um": 9.362,
    "crop_mm": 2.397,
-   "umbilicus": "data/umb/estimated_core/PHerc0191.json",
-   "umbilicus_estimated": true,
-   "umbilicus_kind": "estimated_core",
-   "umbilicus_spread": {
-    "median": 603.3,
-    "slices": 26,
-    "above_warn": 4,
-    "warn": 700.0
-   },
+   "umbilicus": "data/umb/handmade/PHerc0191.json",
+   "umbilicus_kind": "hand-made (Drobkov)",
    "z_reserved_exact": 12651,
    "zroi": [
     12544,
@@ -71,7 +63,6 @@
    "spacing_um": 9.362,
    "crop_mm": 2.397,
    "umbilicus": "data/umb/official/PHerc0211.json",
-   "umbilicus_estimated": false,
    "umbilicus_kind": "official",
    "z_reserved_exact": 12944,
    "zroi": [
@@ -94,15 +85,8 @@
    ],
    "spacing_um": 9.362,
    "crop_mm": 2.397,
-   "umbilicus": "data/umb/estimated_core/PHerc0257.json",
-   "umbilicus_estimated": true,
-   "umbilicus_kind": "estimated_core",
-   "umbilicus_spread": {
-    "median": 632.5,
-    "slices": 23,
-    "above_warn": 7,
-    "warn": 700.0
-   },
+   "umbilicus": "data/umb/handmade/PHerc0257.json",
+   "umbilicus_kind": "hand-made (Drobkov)",
    "z_reserved_exact": 12581,
    "zroi": [
     12544,
@@ -124,15 +108,8 @@
    ],
    "spacing_um": 8.64,
    "crop_mm": 2.212,
-   "umbilicus": "data/umb/estimated_core/PHerc0268.json",
-   "umbilicus_estimated": true,
-   "umbilicus_kind": "estimated_core",
-   "umbilicus_spread": {
-    "median": 781.5,
-    "slices": 18,
-    "above_warn": 12,
-    "warn": 700.0
-   },
+   "umbilicus": "data/umb/handmade/PHerc0268.json",
+   "umbilicus_kind": "hand-made (Drobkov)",
    "z_reserved_exact": 9888,
    "zroi": [
     9856,
@@ -155,7 +132,6 @@
    "spacing_um": 9.362,
    "crop_mm": 2.397,
    "umbilicus": "data/umb/official/PHerc0358.json",
-   "umbilicus_estimated": false,
    "umbilicus_kind": "official",
    "z_reserved_exact": 9829,
    "zroi": [
@@ -179,7 +155,6 @@
    "spacing_um": 8.64,
    "crop_mm": 2.212,
    "umbilicus": "data/umb/official/PHerc0800.json",
-   "umbilicus_estimated": false,
    "umbilicus_kind": "official",
    "z_reserved_exact": 16198,
    "zroi": [
@@ -203,7 +178,6 @@
    "spacing_um": 9.362,
    "crop_mm": 2.397,
    "umbilicus": "data/umb/official/PHerc0813.json",
-   "umbilicus_estimated": false,
    "umbilicus_kind": "official",
    "z_reserved_exact": 11328,
    "zroi": [
@@ -227,7 +201,6 @@
    "spacing_um": 9.362,
    "crop_mm": 2.397,
    "umbilicus": "data/umb/official/PHerc0826.json",
-   "umbilicus_estimated": false,
    "umbilicus_kind": "official",
    "z_reserved_exact": 11280,
    "zroi": [
@@ -251,7 +224,6 @@
    "spacing_um": 9.362,
    "crop_mm": 2.397,
    "umbilicus": "data/umb/official/PHerc1203.json",
-   "umbilicus_estimated": false,
    "umbilicus_kind": "official",
    "z_reserved_exact": 12651,
    "zroi": [
@@ -274,15 +246,8 @@
    ],
    "spacing_um": 8.64,
    "crop_mm": 2.212,
-   "umbilicus": "data/umb/estimated_core/PHerc1218.json",
-   "umbilicus_estimated": true,
-   "umbilicus_kind": "estimated_core",
-   "umbilicus_spread": {
-    "median": 755.0,
-    "slices": 28,
-    "above_warn": 17,
-    "warn": 700.0
-   },
+   "umbilicus": "data/umb/handmade/PHerc1218.json",
+   "umbilicus_kind": "hand-made (Drobkov)",
    "z_reserved_exact": 15498,
    "zroi": [
     15488,
@@ -304,15 +269,8 @@
    ],
    "spacing_um": 8.64,
    "crop_mm": 2.212,
-   "umbilicus": "data/umb/estimated_core/PHerc1447.json",
-   "umbilicus_estimated": true,
-   "umbilicus_kind": "estimated_core",
-   "umbilicus_spread": {
-    "median": 615.9,
-    "slices": 29,
-    "above_warn": 6,
-    "warn": 700.0
-   },
+   "umbilicus": "data/umb/handmade/PHerc1447.json",
+   "umbilicus_kind": "hand-made (Drobkov)",
    "z_reserved_exact": 16198,
    "zroi": [
     16128,
@@ -334,15 +292,8 @@
    ],
    "spacing_um": 9.362,
    "crop_mm": 2.397,
-   "umbilicus": "data/umb/estimated_core/PHerc1545.json",
-   "umbilicus_estimated": true,
-   "umbilicus_kind": "estimated_core",
-   "umbilicus_spread": {
-    "median": 793.8,
-    "slices": 27,
-    "above_warn": 22,
-    "warn": 700.0
-   },
+   "umbilicus": "data/umb/handmade/PHerc1545.json",
+   "umbilicus_kind": "hand-made (Drobkov)",
    "z_reserved_exact": 13974,
    "zroi": [
     13952,
@@ -360,13 +311,24 @@
   "crops": 782646,
   "l40s_hours_est": 1345.7,
   "l40s_hours_est_block_schedule": 2628.2,
-  "umbilicus_estimated": [
-   "PHerc0191",
-   "PHerc0257",
-   "PHerc0268",
-   "PHerc1218",
-   "PHerc1447",
-   "PHerc1545"
-  ]
+  "umbilicus": {
+   "official": [
+    "PHerc0125",
+    "PHerc0211",
+    "PHerc0358",
+    "PHerc0800",
+    "PHerc0813",
+    "PHerc0826",
+    "PHerc1203"
+   ],
+   "hand-made (Drobkov)": [
+    "PHerc0191",
+    "PHerc0257",
+    "PHerc0268",
+    "PHerc1218",
+    "PHerc1447",
+    "PHerc1545"
+   ]
+  }
  }
 }

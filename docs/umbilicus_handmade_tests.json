@@ -1,0 +1,359 @@
+{
+ "note": "Tests of the hand-made umbilicus files (data/umb/handmade/) of 22.-23.12.2026, docs/umbilicus_check.md section 7. slab: env/run_reserved.sh SCROLL -- --bbox BOX with the hand-made file (new) and infer.py on the same box with data/umb/estimated_core/ (old); written_voxels_that_change = coverage in only one of the two / in either. recto_agreement: bench/umb_core.py reserved-agree, hand-made against our estimates, reserved third. label_meshes: docs/umbilicus_mesh_side.py. auc_PHerc1447: the point sets of the second benchmark, bench0841 as in bench/clean/run_clean.sh with --umbilicus data/umb/handmade/PHerc1447.json; legacy_as_published = docs/second_benchmark.json (code 6169e2fb, same inference code).",
+ "slab": {
+  "PHerc0191": {
+   "scroll": "PHerc0191",
+   "box": [
+    15744,
+    3584,
+    3712,
+    15872,
+    3712,
+    5248
+   ],
+   "entry_settings": [
+    true,
+    true
+   ],
+   "ct_nonzero": 1.0,
+   "coverage_new": 0.734,
+   "coverage_old": 0.7085,
+   "ink_max_new": 182,
+   "ink_mean_new_on_coverage": 0.2862,
+   "ink_mean_old_on_coverage": 0.2872,
+   "written_voxels_that_change": 0.0873,
+   "voxels_identical_within_1": 0.4497,
+   "ink_corr_where_both": 0.6645,
+   "axis_distance_mm": 10.08
+  },
+  "PHerc0257": {
+   "scroll": "PHerc0257",
+   "box": [
+    15360,
+    4224,
+    3584,
+    15488,
+    4352,
+    5120
+   ],
+   "entry_settings": [
+    true,
+    true
+   ],
+   "ct_nonzero": 0.9999,
+   "coverage_new": 0.7836,
+   "coverage_old": 0.7862,
+   "ink_max_new": 188,
+   "ink_mean_new_on_coverage": 0.2884,
+   "ink_mean_old_on_coverage": 0.2903,
+   "written_voxels_that_change": 0.1164,
+   "voxels_identical_within_1": 0.4234,
+   "ink_corr_where_both": 0.6913,
+   "axis_distance_mm": 1.96
+  },
+  "PHerc0268": {
+   "scroll": "PHerc0268",
+   "box": [
+    11776,
+    7168,
+    5760,
+    11904,
+    7296,
+    7296
+   ],
+   "entry_settings": [
+    true,
+    true
+   ],
+   "ct_nonzero": 1.0,
+   "coverage_new": 0.731,
+   "coverage_old": 0.6665,
+   "ink_max_new": 200,
+   "ink_mean_new_on_coverage": 0.3128,
+   "ink_mean_old_on_coverage": 0.3231,
+   "written_voxels_that_change": 0.2323,
+   "voxels_identical_within_1": 0.1293,
+   "ink_corr_where_both": 0.5666,
+   "axis_distance_mm": 5.21
+  },
+  "PHerc1218": {
+   "scroll": "PHerc1218",
+   "box": [
+    18816,
+    3584,
+    2816,
+    18944,
+    3712,
+    4352
+   ],
+   "entry_settings": [
+    true,
+    true
+   ],
+   "ct_nonzero": 1.0,
+   "coverage_new": 0.6884,
+   "coverage_old": 0.6752,
+   "ink_max_new": 190,
+   "ink_mean_new_on_coverage": 0.2825,
+   "ink_mean_old_on_coverage": 0.2788,
+   "written_voxels_that_change": 0.0999,
+   "voxels_identical_within_1": 0.4166,
+   "ink_corr_where_both": 0.6705,
+   "axis_distance_mm": 1.38
+  },
+  "PHerc1447": {
+   "scroll": "PHerc1447",
+   "box": [
+    19584,
+    5504,
+    2688,
+    19712,
+    5632,
+    4224
+   ],
+   "entry_settings": [
+    true,
+    true
+   ],
+   "ct_nonzero": 1.0,
+   "coverage_new": 0.8188,
+   "coverage_old": 0.8248,
+   "ink_max_new": 192,
+   "ink_mean_new_on_coverage": 0.2883,
+   "ink_mean_old_on_coverage": 0.2808,
+   "written_voxels_that_change": 0.0742,
+   "voxels_identical_within_1": 0.4225,
+   "ink_corr_where_both": 0.5329,
+   "axis_distance_mm": 9.19
+  },
+  "PHerc1545": {
+   "scroll": "PHerc1545",
+   "box": [
+    17280,
+    4864,
+    3200,
+    17408,
+    4992,
+    4736
+   ],
+   "entry_settings": [
+    true,
+    true
+   ],
+   "ct_nonzero": 0.9998,
+   "coverage_new": 0.8682,
+   "coverage_old": 0.8667,
+   "ink_max_new": 197,
+   "ink_mean_new_on_coverage": 0.2897,
+   "ink_mean_old_on_coverage": 0.2871,
+   "written_voxels_that_change": 0.0856,
+   "voxels_identical_within_1": 0.4085,
+   "ink_corr_where_both": 0.7263,
+   "axis_distance_mm": 3.24
+  }
+ },
+ "recto_agreement_reserved_third": {
+  "PHerc0191": {
+   "core": {
+    "n_slices": 50,
+    "agree_mean": 0.9447,
+    "agree_min": 0.846,
+    "dist_median": 630.0
+   },
+   "legacy": {
+    "n_slices": 50,
+    "agree_mean": 0.9404,
+    "agree_min": 0.8252,
+    "dist_median": 666.8
+   }
+  },
+  "PHerc0257": {
+   "core": {
+    "n_slices": 45,
+    "agree_mean": 0.9834,
+    "agree_min": 0.9512,
+    "dist_median": 304.9
+   },
+   "legacy": {
+    "n_slices": 45,
+    "agree_mean": 0.9414,
+    "agree_min": 0.8354,
+    "dist_median": 469.7
+   }
+  },
+  "PHerc0268": {
+   "core": {
+    "n_slices": 33,
+    "agree_mean": 0.9588,
+    "agree_min": 0.8467,
+    "dist_median": 917.6
+   },
+   "legacy": {
+    "n_slices": 33,
+    "agree_mean": 0.9678,
+    "agree_min": 0.8949,
+    "dist_median": 884.7
+   }
+  },
+  "PHerc1218": {
+   "core": {
+    "n_slices": 58,
+    "agree_mean": 0.9507,
+    "agree_min": 0.7077,
+    "dist_median": 285.7
+   },
+   "legacy": {
+    "n_slices": 58,
+    "agree_mean": 0.9194,
+    "agree_min": 0.773,
+    "dist_median": 444.6
+   }
+  },
+  "PHerc1447": {
+   "core": {
+    "n_slices": 60,
+    "agree_mean": 0.8987,
+    "agree_min": 0.2267,
+    "dist_median": 833.7
+   },
+   "legacy": {
+    "n_slices": 60,
+    "agree_mean": 0.9447,
+    "agree_min": 0.8104,
+    "dist_median": 455.4
+   }
+  },
+  "PHerc1545": {
+   "core": {
+    "n_slices": 53,
+    "agree_mean": 0.9651,
+    "agree_min": 0.8408,
+    "dist_median": 259.0
+   },
+   "legacy": {
+    "n_slices": 53,
+    "agree_mean": 0.8338,
+    "agree_min": 0.579,
+    "dist_median": 681.9
+   }
+  }
+ },
+ "label_meshes_PHerc1447": {
+  "w058": {
+   "points": 1809501,
+   "z": [
+    11002,
+    14499
+   ],
+   "right_side": {
+    "hand-made": 0.9929,
+    "core": 0.9895,
+    "legacy": 0.9808
+   },
+   "hand_made_equals_core": 0.9959,
+   "hand_made_equals_legacy": 0.9861
+  },
+  "w060": {
+   "points": 1878445,
+   "z": [
+    11005,
+    14498
+   ],
+   "right_side": {
+    "hand-made": 0.992,
+    "core": 0.9887,
+    "legacy": 0.9816
+   },
+   "hand_made_equals_core": 0.996,
+   "hand_made_equals_legacy": 0.9881
+  }
+ },
+ "auc_PHerc1447": {
+  "sets": {
+   "PHerc1447_w058": {
+    "hand_made": {
+     "point": 0.7846,
+     "max4": 0.8024
+    },
+    "legacy_as_published": {
+     "point": 0.7849,
+     "max4": 0.8029
+    }
+   },
+   "PHerc1447_w060": {
+    "hand_made": {
+     "point": 0.5277,
+     "max4": 0.5064
+    },
+    "legacy_as_published": {
+     "point": 0.5241,
+     "max4": 0.5039
+    }
+   },
+   "w058_1": {
+    "hand_made": {
+     "point": 0.8029,
+     "max4": 0.8509
+    },
+    "legacy_as_published": {
+     "point": 0.8012,
+     "max4": 0.8484
+    }
+   },
+   "w058_0": {
+    "hand_made": {
+     "point": 0.7912,
+     "max4": 0.8261
+    },
+    "legacy_as_published": {
+     "point": 0.7911,
+     "max4": 0.8259
+    }
+   },
+   "w060_1": {
+    "hand_made": {
+     "point": 0.7331,
+     "max4": 0.7646
+    },
+    "legacy_as_published": {
+     "point": 0.7273,
+     "max4": 0.7456
+    }
+   },
+   "w060_0": {
+    "hand_made": {
+     "point": 0.8236,
+     "max4": 0.8416
+    },
+    "legacy_as_published": {
+     "point": 0.8234,
+     "max4": 0.8412
+    }
+   }
+  },
+  "means": {
+   "windows": {
+    "n": 4,
+    "hand_made": {
+     "point": 0.7877,
+     "max4": 0.8208
+    },
+    "legacy_as_published": {
+     "point": 0.7857,
+     "max4": 0.8153
+    }
+   },
+   "tiles": {
+    "n": 2,
+    "hand_made": {
+     "point": 0.6562,
+     "max4": 0.6544
+    },
+    "legacy_as_published": {
+     "point": 0.6545,
+     "max4": 0.6534
+    }
+   }
+  }
+ }
+}

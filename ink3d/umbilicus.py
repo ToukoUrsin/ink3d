@@ -19,8 +19,9 @@ coherent papyrus pixels on average, worst scroll 0.905, against 0.946 / 0.859 fo
 docs/umbilicus_core_vs_official.json); on PHerc0846A it puts the recto side right on 25 of the 28 label tiles (legacy 9).
 Its "spread" is the legacy fit-quality number evaluated at the core centre (the median distance of the slice's coherent
 sheet-normal lines from the smoothed centre the run uses), so the SPREAD_WARN level means the same for both methods.
-The reserved-region runs use core for the scrolls without an official file (data/umb/estimated_core/,
-data/reserved_manifest.json).
+The reserved-region runs do not use this estimate: hand-made axes exist for the six scrolls without an official file
+(data/umb/handmade/, data/reserved_manifest.json), and core lies a median 2.6 mm from them (docs/umbilicus_check.md,
+section 6). It is for scrolls that have neither.
 
 Quality. A small spread means the sheet normals converge on one axis. A large one means they do not (compressed or
 flattened papyrus, strong deformation), and then the recto side can come out wrong, which makes the reader see the
@@ -29,8 +30,8 @@ sheets from behind. Logged runs: PHerc0841 394, PHerc0191 535, 0257 552, 1218 58
 tiles' mesh normals) of 6 of the 7 clean label sheets, all in the top of the volume (z > ~10.8k; agreement 0.000-0.261),
 and right only on the seventh sheet, low in the volume (z 3.1-4.7k) (docs/umbilicus_check.md).
 The script prints a WARNING when the median spread exceeds SPREAD_WARN and lists the z of the slices above it.
-What to do: wherever an official umbilicus exists (or the organisers can make one), use it instead of this estimate
-(data/umb/official/, or the scroll's published umbilicus file); otherwise check the estimate visually on a few slices,
+What to do: wherever an official or a hand-made umbilicus exists, use it instead of this estimate (data/umb/official/,
+data/umb/handmade/, or the scroll's published umbilicus file); otherwise check the estimate visually on a few slices,
 and treat results in the flagged z ranges as low confidence.
 """
 from __future__ import annotations

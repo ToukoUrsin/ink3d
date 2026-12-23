@@ -1,0 +1,15 @@
+{
+ "author": "Aleksei Drobkov",
+ "repository": "https://github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici",
+ "commit": "de7642ac9b38266e95192489e22fb13b7e2d13b6",
+ "licence": "MIT (LICENSE in this folder)",
+ "note": "byte-for-byte copies of <scroll>_umbilicus.json, renamed to <scroll>.json; checked by bench/reserved_manifest.py plan",
+ "sha256": {
+  "PHerc0191": "1fa00e25eedf3bd20d86b077afe91ec3edf184457cbf204700f5d06e1c832c25",
+  "PHerc0257": "a1e82c46d1f0089dd4573b6aa4aca432ef50c1d546447b881892f72d0dd03139",
+  "PHerc0268": "2ed7018c9e99292630c983a8cfa6599696fcb73e4abd5ce884c738a205cea52f",
+  "PHerc1218": "4a375784575ae27bdd0c028d3b857f381c5b6481262a20fddfc807d881a59310",
+  "PHerc1447": "399d17fbddcb8d1cbd7303daff3d478fd504d5a23041fd98bce94feec73ed4fc",
+  "PHerc1545": "c7a6a929471fdf7c0f71a15f7f3518016994c007eacca7bad288e4e4bf36c189"
+ }
+}

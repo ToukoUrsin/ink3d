@@ -1,0 +1,697 @@
+{
+ "note": "Which side of the sheets do the umbilicus files call the recto? A check without ink labels, run on a GPU in the image.\n\n  python docs/umbilicus_side_check.py OUT.json [--scrolls PHerc0191,...] [--windows 400] [--calib DIR_WITH_1447_POINTS]\n                                      [--controls PHerc0125,PHerc0211,...] [--seed 0]\n\nThe allowed surface model (atlas-mini-h-allowed) marks the recto FACE of a sheet, so the papyrus body lies behind that band, on\nthe side away from the scroll centre. In random 128^3 windows of the reserved third (chunk-aligned, uniform over windows with at\nleast half non-zero CT, --seed 0 unless stated, z inside the hand-made file's range), at up to 4,000 voxels with band > 0.5 per window: is the mean\nCT 1..6 voxels behind the band (away from the axis) higher than 1..6 voxels in front of it? score = share of voxels where it is;\nan axis on the wrong side scores 1 - score. Only the sign of the model's normal is taken from the axis, as in infer.py.\n\"disagree\" = the voxels where the hand-made and the estimated (core) axis call different sides: which one has the body behind?\nCalibration where human-labelled meshes give the side: PHerc1447 z 11.7k-14.4k (points of bench/prep1447.py) and PHerc0841 #2877.\nControls: the same uniform windows in scrolls with an official file, z below the reserved third, side from the official file: what\na good axis scores when the windows cover the whole section and not only the outer sheets people have labelled.\n\"_raw_normal\" = share of voxels where the model's own unflipped normal points to the axis: near 0.5 over whole sections, so the\nmodel's sign says nothing about the side. 95 % intervals: bootstrap over windows.\n",
+ "calibration": {
+  "PHerc1447_labelled": {
+   "windows": 382,
+   "voxels": 1528000,
+   "hand": [
+    0.6912,
+    0.6848,
+    0.6979
+   ],
+   "hand_raw_normal": [
+    0.1213,
+    0.0929,
+    0.151
+   ],
+   "core": [
+    0.6912,
+    0.6847,
+    0.6979
+   ],
+   "core_raw_normal": [
+    0.1214,
+    0.093,
+    0.1511
+   ],
+   "legacy": [
+    0.6877,
+    0.6806,
+    0.6949
+   ],
+   "legacy_raw_normal": [
+    0.132,
+    0.1035,
+    0.1608
+   ],
+   "disagree_share": [
+    0.0004,
+    0.0002,
+    0.0007
+   ],
+   "disagree_hand_right": [
+    0.5369,
+    0.4418,
+    0.6181
+   ]
+  },
+  "PHerc0841": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.6188,
+    0.6133,
+    0.6247
+   ],
+   "hand_raw_normal": [
+    0.1501,
+    0.1219,
+    0.1776
+   ]
+  }
+ },
+ "controls_below_reserved": {
+  "PHerc0125": {
+   "windows": 400,
+   "voxels": 1598313,
+   "official": [
+    0.5167,
+    0.5073,
+    0.5258
+   ],
+   "official_raw_normal": [
+    0.557,
+    0.5121,
+    0.597
+   ]
+  },
+  "PHerc0211": {
+   "windows": 400,
+   "voxels": 1600000,
+   "official": [
+    0.5512,
+    0.5406,
+    0.5616
+   ],
+   "official_raw_normal": [
+    0.495,
+    0.4522,
+    0.5381
+   ]
+  },
+  "PHerc0358": {
+   "windows": 400,
+   "voxels": 1600000,
+   "official": [
+    0.5606,
+    0.5499,
+    0.5708
+   ],
+   "official_raw_normal": [
+    0.5487,
+    0.5074,
+    0.5927
+   ]
+  },
+  "PHerc0800": {
+   "windows": 400,
+   "voxels": 1600000,
+   "official": [
+    0.5597,
+    0.5517,
+    0.5673
+   ],
+   "official_raw_normal": [
+    0.5247,
+    0.4815,
+    0.5658
+   ]
+  },
+  "PHerc0813": {
+   "windows": 400,
+   "voxels": 1597951,
+   "official": [
+    0.5323,
+    0.5235,
+    0.5408
+   ],
+   "official_raw_normal": [
+    0.4844,
+    0.4459,
+    0.527
+   ]
+  },
+  "PHerc0826": {
+   "windows": 400,
+   "voxels": 1595397,
+   "official": [
+    0.5512,
+    0.5384,
+    0.5629
+   ],
+   "official_raw_normal": [
+    0.4995,
+    0.4551,
+    0.5398
+   ]
+  },
+  "PHerc1203": {
+   "windows": 400,
+   "voxels": 1597469,
+   "official": [
+    0.5489,
+    0.5391,
+    0.5584
+   ],
+   "official_raw_normal": [
+    0.5242,
+    0.4826,
+    0.5674
+   ]
+  }
+ },
+ "reserved": {
+  "PHerc0191": {
+   "windows": 400,
+   "voxels": 1599731,
+   "hand": [
+    0.5417,
+    0.533,
+    0.5498
+   ],
+   "hand_raw_normal": [
+    0.5176,
+    0.4772,
+    0.5602
+   ],
+   "core": [
+    0.5399,
+    0.5307,
+    0.5482
+   ],
+   "core_raw_normal": [
+    0.5041,
+    0.4633,
+    0.5446
+   ],
+   "legacy": [
+    0.5389,
+    0.5298,
+    0.5473
+   ],
+   "legacy_raw_normal": [
+    0.496,
+    0.4547,
+    0.5365
+   ],
+   "disagree_share": [
+    0.0625,
+    0.0475,
+    0.0784
+   ],
+   "disagree_hand_right": [
+    0.5148,
+    0.4911,
+    0.5352
+   ]
+  },
+  "PHerc0257": {
+   "windows": 400,
+   "voxels": 1595205,
+   "hand": [
+    0.5201,
+    0.5108,
+    0.5291
+   ],
+   "hand_raw_normal": [
+    0.4262,
+    0.3842,
+    0.4684
+   ],
+   "core": [
+    0.5195,
+    0.51,
+    0.5286
+   ],
+   "core_raw_normal": [
+    0.4353,
+    0.3918,
+    0.4768
+   ],
+   "legacy": [
+    0.514,
+    0.5045,
+    0.5228
+   ],
+   "legacy_raw_normal": [
+    0.3838,
+    0.3423,
+    0.4246
+   ],
+   "disagree_share": [
+    0.0219,
+    0.0155,
+    0.0297
+   ],
+   "disagree_hand_right": [
+    0.5146,
+    0.4691,
+    0.5539
+   ]
+  },
+  "PHerc0268": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.52,
+    0.5135,
+    0.5264
+   ],
+   "hand_raw_normal": [
+    0.5457,
+    0.5057,
+    0.5848
+   ],
+   "core": [
+    0.5168,
+    0.5104,
+    0.5232
+   ],
+   "core_raw_normal": [
+    0.5505,
+    0.5111,
+    0.5909
+   ],
+   "legacy": [
+    0.5171,
+    0.5108,
+    0.5235
+   ],
+   "legacy_raw_normal": [
+    0.5512,
+    0.5122,
+    0.5916
+   ],
+   "disagree_share": [
+    0.0554,
+    0.0428,
+    0.0699
+   ],
+   "disagree_hand_right": [
+    0.5292,
+    0.519,
+    0.5392
+   ]
+  },
+  "PHerc1218": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.5313,
+    0.5256,
+    0.5369
+   ],
+   "hand_raw_normal": [
+    0.5503,
+    0.5058,
+    0.594
+   ],
+   "core": [
+    0.5299,
+    0.5243,
+    0.5354
+   ],
+   "core_raw_normal": [
+    0.5213,
+    0.4773,
+    0.5659
+   ],
+   "legacy": [
+    0.5261,
+    0.5205,
+    0.532
+   ],
+   "legacy_raw_normal": [
+    0.4757,
+    0.4318,
+    0.5182
+   ],
+   "disagree_share": [
+    0.0296,
+    0.0192,
+    0.0407
+   ],
+   "disagree_hand_right": [
+    0.5233,
+    0.5086,
+    0.5378
+   ]
+  },
+  "PHerc1447": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.5621,
+    0.5549,
+    0.5695
+   ],
+   "hand_raw_normal": [
+    0.4593,
+    0.4159,
+    0.5008
+   ],
+   "core": [
+    0.548,
+    0.5403,
+    0.5558
+   ],
+   "core_raw_normal": [
+    0.5138,
+    0.4701,
+    0.5567
+   ],
+   "legacy": [
+    0.5497,
+    0.5418,
+    0.5574
+   ],
+   "legacy_raw_normal": [
+    0.5443,
+    0.5009,
+    0.5864
+   ],
+   "disagree_share": [
+    0.0999,
+    0.0779,
+    0.1226
+   ],
+   "disagree_hand_right": [
+    0.5707,
+    0.5518,
+    0.5909
+   ]
+  },
+  "PHerc1545": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.5262,
+    0.5161,
+    0.5358
+   ],
+   "hand_raw_normal": [
+    0.4498,
+    0.4079,
+    0.4922
+   ],
+   "core": [
+    0.5239,
+    0.5137,
+    0.5332
+   ],
+   "core_raw_normal": [
+    0.4945,
+    0.4521,
+    0.5376
+   ],
+   "legacy": [
+    0.5098,
+    0.4998,
+    0.5194
+   ],
+   "legacy_raw_normal": [
+    0.659,
+    0.6214,
+    0.6974
+   ],
+   "disagree_share": [
+    0.0478,
+    0.0359,
+    0.0607
+   ],
+   "disagree_hand_right": [
+    0.5249,
+    0.5072,
+    0.5409
+   ]
+  }
+ },
+ "reserved_seed_1": {
+  "PHerc0191": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.5491,
+    0.5394,
+    0.5584
+   ],
+   "hand_raw_normal": [
+    0.5191,
+    0.4737,
+    0.561
+   ],
+   "core": [
+    0.5476,
+    0.538,
+    0.5574
+   ],
+   "core_raw_normal": [
+    0.5029,
+    0.4586,
+    0.5451
+   ],
+   "legacy": [
+    0.5475,
+    0.5379,
+    0.5573
+   ],
+   "legacy_raw_normal": [
+    0.4939,
+    0.4491,
+    0.5357
+   ],
+   "disagree_share": [
+    0.071,
+    0.054,
+    0.0902
+   ],
+   "disagree_hand_right": [
+    0.5105,
+    0.4862,
+    0.5336
+   ]
+  },
+  "PHerc0257": {
+   "windows": 400,
+   "voxels": 1594519,
+   "hand": [
+    0.5213,
+    0.5134,
+    0.5293
+   ],
+   "hand_raw_normal": [
+    0.4939,
+    0.4505,
+    0.5362
+   ],
+   "core": [
+    0.5202,
+    0.5124,
+    0.528
+   ],
+   "core_raw_normal": [
+    0.5009,
+    0.4565,
+    0.5432
+   ],
+   "legacy": [
+    0.5133,
+    0.5056,
+    0.5212
+   ],
+   "legacy_raw_normal": [
+    0.4208,
+    0.3778,
+    0.4609
+   ],
+   "disagree_share": [
+    0.0251,
+    0.0182,
+    0.0336
+   ],
+   "disagree_hand_right": [
+    0.522,
+    0.4956,
+    0.5432
+   ]
+  },
+  "PHerc0268": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.5218,
+    0.515,
+    0.5281
+   ],
+   "hand_raw_normal": [
+    0.5583,
+    0.5169,
+    0.6007
+   ],
+   "core": [
+    0.518,
+    0.5113,
+    0.5246
+   ],
+   "core_raw_normal": [
+    0.5724,
+    0.5305,
+    0.6135
+   ],
+   "legacy": [
+    0.5191,
+    0.5124,
+    0.5256
+   ],
+   "legacy_raw_normal": [
+    0.5745,
+    0.5323,
+    0.6158
+   ],
+   "disagree_share": [
+    0.0488,
+    0.0367,
+    0.0624
+   ],
+   "disagree_hand_right": [
+    0.5389,
+    0.5208,
+    0.5586
+   ]
+  },
+  "PHerc1218": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.5317,
+    0.5264,
+    0.5367
+   ],
+   "hand_raw_normal": [
+    0.5502,
+    0.5071,
+    0.5933
+   ],
+   "core": [
+    0.5311,
+    0.5259,
+    0.5361
+   ],
+   "core_raw_normal": [
+    0.5288,
+    0.485,
+    0.5719
+   ],
+   "legacy": [
+    0.5271,
+    0.522,
+    0.5321
+   ],
+   "legacy_raw_normal": [
+    0.4749,
+    0.4328,
+    0.5161
+   ],
+   "disagree_share": [
+    0.0221,
+    0.0162,
+    0.0291
+   ],
+   "disagree_hand_right": [
+    0.5127,
+    0.4928,
+    0.5321
+   ]
+  },
+  "PHerc1447": {
+   "windows": 400,
+   "voxels": 1600000,
+   "hand": [
+    0.572,
+    0.5641,
+    0.5801
+   ],
+   "hand_raw_normal": [
+    0.4979,
+    0.4558,
+    0.5425
+   ],
+   "core": [
+    0.5545,
+    0.546,
+    0.5634
+   ],
+   "core_raw_normal": [
+    0.5496,
+    0.5068,
+    0.5935
+   ],
+   "legacy": [
+    0.5557,
+    0.5473,
+    0.564
+   ],
+   "legacy_raw_normal": [
+    0.5845,
+    0.5427,
+    0.626
+   ],
+   "disagree_share": [
+    0.0991,
+    0.076,
+    0.1228
+   ],
+   "disagree_hand_right": [
+    0.5886,
+    0.5677,
+    0.609
+   ]
+  },
+  "PHerc1545": {
+   "windows": 400,
+   "voxels": 1592923,
+   "hand": [
+    0.5178,
+    0.5058,
+    0.5283
+   ],
+   "hand_raw_normal": [
+    0.4885,
+    0.4453,
+    0.533
+   ],
+   "core": [
+    0.5155,
+    0.5039,
+    0.526
+   ],
+   "core_raw_normal": [
+    0.5208,
+    0.478,
+    0.5667
+   ],
+   "legacy": [
+    0.5092,
+    0.4978,
+    0.5197
+   ],
+   "legacy_raw_normal": [
+    0.7191,
+    0.6815,
+    0.7559
+   ],
+   "disagree_share": [
+    0.0374,
+    0.0267,
+    0.0491
+   ],
+   "disagree_hand_right": [
+    0.5308,
+    0.5145,
+    0.5441
+   ]
+  }
+ },
+ "run": "ves-rel7-2; per-window counts are not shipped",
+ "run_seed_1": "ves-chk2, 23.12.2026, one L40S, image built from this repository's code (code hash 3668c87e...): python docs/umbilicus_side_check.py OUT.json --seed 1"
+}

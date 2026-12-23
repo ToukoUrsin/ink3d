@@ -3,20 +3,29 @@
 This is the long form of WRITEUP.md. Every number names its evidence file in docs/; docs/PROVENANCE.json says which run
 made each file and with which code. Commit hashes in docs/ refer to our development history (the published repository is
 a fresh history); the code is identified by its code hash (python bench/code_hash.py: sha256 over every tracked file
-except docs/, *.md and LICENSE). This repository has code hash 6169e2fb…bc98
-(6169e2fb67eb1028d4b754038692e5605103d403546b2af51f5340621c0bbc98).
+except docs/, *.md and LICENSE). This repository has code hash 3668c87e…0432
+(3668c87e5ce563725d8b5836e4c489ee6c8900eea38c82dc3c97da88b28c0432).
+**What changed on 22.12.2026** (code hash before: 6169e2fb…bc98): the six reserved scrolls without an official umbilicus now use
+hand-made files (data/umb/handmade/) instead of our estimate, so bench/reserved_manifest.py, data/reserved_manifest.json,
+env/run_reserved.sh, tests/test_smoke.py and a docstring in ink3d/umbilicus.py differ. The inference code, models and settings are the
+same byte for byte. **Run again on this code**: the CPU tests (35 passed, 2 GPU tests skipped), the GPU tests of the
+reproduction (35 passed, among them the crop-only test with the real networks), the 13-scroll dry run and the one-command reproduction
+(ves-rel7-1: REPRO PASS 12/12, table and figure byte-identical to ves-rel6-1), env/run_reserved.sh on a slab of each of the six
+scrolls (ves-rel7-2) and the PHerc1447 point sets with the hand-made file (ves-rel7-3).
+**Not run again, still from code 6169e2fb** (nothing they use changed): the full GPU test file list with the single-pass comparison
+(ves-rel6-1b), the whole w00 segment and its figure (ves-rel6-3) and "ink3d clean" (ves-rel6-3b).
 
 **The entry is infer.py --mode entry** (the default; named quality_rv3 before 21.12.2026, same settings): sheets read by
 **reader-v3**, which the prize page names as allowed. Mode alt_argus (formerly quality) is the same pipeline with
 argus-v3 instead; it was the entry until 20.12.2026 and is now an alternative, available only in an image built with
 --build-arg WITH_ARGUS=1. Release runs (the names under which docs/PROVENANCE.json records each job, with its machine,
-image and code hash) of this code, in the default image without argus-v3: ves-rel6-1 (the reserved-region dry run in the
+image and code hash) of code 6169e2fb, in the default image without argus-v3: ves-rel6-1 (the reserved-region dry run in the
 image, DRY RUN OK; the one-command reproduction, REPRO PASS 12/12; the #2877 figure), ves-rel6-1b (the GPU tests; the
 single pass against the block schedule and --near-points against a full run on the GPU), ves-rel6-2 (CPU: the umbilicus
 --method core files and their checks), ves-rel6-3 (the whole #2877 w00 segment through the single pass, figure) and
 ves-rel6-3b ("ink3d clean", CLEAN PASS 35/35). Every value of the reproduction table and every clean check line is
 identical to those of the previous release code (R5, code ebbd630a…; docs/PROVENANCE.json, "note_runs"), which differs
-from this code by the single pass, the umbilicus core method, the dry-run gate and relative provenance paths. Files from
+from it by the single pass, the umbilicus core method, the dry-run gate and relative provenance paths. Files from
 earlier code are labelled where they are cited: from R5 (release runs ves-rel5-1/2/3, the same entry, block schedule)
 docs/overlap2877.json, docs/negative_control.json, docs/bootstrap.json, docs/overlap_second_benchmark.json and the full
 PHerc0211 cross-section (docs/full_slab_0211.*, docs/fig_0211_slab.png); the w058 figure (ves-rel4-2) and the volume
@@ -100,7 +109,7 @@ ink3d/single_pass.py).
 - **Resume**: a checkpoint every --ckpt-sec (default 600 s); a killed worker restarted with --resume loses at most the
   crops since its last checkpoint and never adds a crop twice; a finished worker restarted with --resume retries the
   merges.
-- **Where it ran**: the reproduction's infer.py step (3,557 s, docs/repro_timing.txt; REPRO PASS 12/12 with every table
+- **Where it ran**: the reproduction's infer.py step (3,554 s, docs/repro_timing.txt; REPRO PASS 12/12 with every table
   value identical to R5's block-schedule runs) and the whole w00 segment of the figure (3 workers on 3 L40S, release run
   ves-rel6-3; "What it looks like" below).
 
@@ -156,9 +165,8 @@ untouched**: it decided six things about the entry (docs/second_benchmark.md):
 3. **The reader: reader-v3 instead of argus-v3**, decided after seeing this set, without a prior rule: reader-v3 is named
    on the prize page, argus-v3 is not and the teachers behind its labels are undocumented, and the two score close here (differences
    above).
-4. **An improved umbilicus estimator** was rejected by a rule written before scoring (for the benchmarks; it is now
-   --method core and gives the recto side of the six reserved scrolls without an official file, chosen on its agreement
-   with official files, not on this set; "Umbilicus" below).
+4. **An improved umbilicus estimator** was rejected by a rule written before scoring (it is now --method core, a fallback
+   that no run of the entry uses; "Umbilicus" below).
 5. **A reader fine-tuned on our own sheet charts** was rejected by a rule written before scoring.
 6. **Frozen-feature heads** were scored here and rejected without a prior rule (0.57–0.61; development history).
 
@@ -270,11 +278,11 @@ entry's output (infer.py, --mode entry) on the recto marks 35 % of blank papyrus
 also read neighbours; papyrologists should treat isolated strokes in our output with suspicion.
 
 ### Speed and cost (docs/profile_stages.json, docs/ablation.md, docs/repro_timing.txt, docs/clean_timing.txt, docs/single_pass_check.json, docs/full_slab_0211.json)
-Release runs of the entry with this code: the one-command reproduction took 7,252 s (~2.0 h: bench 3,542 s, infer.py path
-3,557 s with the single pass) on one L40S; "ink3d clean" 7,848 s (~2.2 h) on 4 L40S with CLEAN_GPUS="0 1 2 3" (one bench
-process per point set; the entry and the incrop-3d-ink reference configuration; the argus-v3 rows are not run in the
-default image; one GPU runs the point sets one after another and takes longer, not timed with this code); docker build
-1,223 s on a 16-vCPU host (847 s on 48 vCPU). The per-crop stage timings below were measured with the argus-v3 reader
+Release runs of the entry: the one-command reproduction took 7,169 s (~2.0 h: bench 3,460 s, infer.py path
+3,554 s with the single pass) on one L40S with this code; "ink3d clean" 7,848 s (~2.2 h) on 4 L40S with CLEAN_GPUS="0 1 2 3" (one bench
+process per point set, code 6169e2fb; the entry and the incrop-3d-ink reference configuration; the argus-v3 rows are not run in the
+default image; one GPU runs the point sets one after another and takes longer, not timed); docker build
+1,221 s on a 16-vCPU host (847 s on 48 vCPU). The per-crop stage timings below were measured with the argus-v3 reader
 (earlier code); reader-v3 has the same architecture, so the read costs the same: the entry's cross-section run took
 6.06 s per crop busy on an L40S, S3 read included (docs/full_slab_0211.json), the reader-v3 render of the w058 figure
 5.57 s per crop (docs/fig_1447_w058_stats.json), and the single-pass check 5.69 s per crop (docs/single_pass_check.json).
@@ -289,50 +297,66 @@ GPUs with --worker i --workers n (the only safe concurrent split). The surface p
 TTA). Output size: uint8, 128³ chunks; mostly empty chunks compress to almost nothing (comment in ink3d/infer.py; the
 cross-section run's 512 slices of PHerc0211 took 1.18 GB). Scratch disk of the single pass: see "Exact single pass".
 
-### Reserved-region dry run (docs/reserved_dry_run.txt, release run ves-rel6-1, in the image)
+### Reserved-region dry run (docs/reserved_dry_run.txt, release run ves-rel7-1, in the image)
 env/run_reserved.sh all --dry-run checked all 13 scrolls (DRY RUN OK) and printed their commands; per scroll the volume
 (level-0 "-masked.zarr", remote shape = manifest), --zroi from the reserved start rounded down to a multiple of 128 to
 the volume end, voxel spacing from the volume name (crop 2.397 mm at 9.362 µm, 2.212 mm at 8.64 µm), umbilicus file and
 crop count. The reproduction runs this dry run and fails (REPRO FAIL) unless it ends with DRY RUN OK (env/repro.sh).
 L40S-h = crops × 6.19 s (single pass; the block schedule would take ×1.953). Umbilicus: official = data/umb/official/,
-core = data/umb/estimated_core/ (python -m ink3d.umbilicus --method core; the dry run prints a WARNING for each, with the
-fit spread over the run's z range: slices above the 700-voxel warning level of the slices counted).
+hand-made = data/umb/handmade/ (Aleksei Drobkov; not official).
 | scroll | --zroi | slices below the reserved start | umbilicus | crops | L40S-h |
 |---|---|---|---|---|---|
 | PHerc0125 | 13824 20840 | 69 | official | 56,104 | 96.5 |
-| PHerc0191 | 12544 18977 | 107 | core (4 of 26 slices above 700) | 69,525 | 119.5 |
+| PHerc0191 | 12544 18977 | 107 | hand-made | 69,525 | 119.5 |
 | PHerc0211 | 12928 19416 | 16 | official | 55,013 | 94.6 |
-| PHerc0257 | 12544 18872 | 37 | core (7 of 23 slices above 700) | 42,981 | 73.9 |
-| PHerc0268 | 9856 14833 | 32 | core (12 of 18 slices above 700) | 112,694 | 193.8 |
+| PHerc0257 | 12544 18872 | 37 | hand-made | 42,981 | 73.9 |
+| PHerc0268 | 9856 14833 | 32 | hand-made | 112,694 | 193.8 |
 | PHerc0358 | 9728 14744 | 101 | official | 38,922 | 66.9 |
 | PHerc0800 | 16128 24298 | 70 | official | 115,619 | 198.8 |
 | PHerc0813 | 11264 16993 | 64 | official | 47,634 | 81.9 |
 | PHerc0826 | 11264 16920 | 16 | official | 30,835 | 53.0 |
 | PHerc1203 | 12544 18977 | 107 | official | 50,722 | 87.2 |
-| PHerc1218 | 15488 23247 | 10 | core (17 of 28 slices above 700) | 51,372 | 88.3 |
-| PHerc1447 | 16128 24297 | 70 | core (6 of 29 slices above 700) | 76,685 | 131.9 |
-| PHerc1545 | 13952 20961 | 22 | core (22 of 27 slices above 700) | 34,540 | 59.4 |
-| total | | | 7 official, 6 core | 782,646 | 1,345.7 (~1,346) |
+| PHerc1218 | 15488 23247 | 10 | hand-made | 51,372 | 88.3 |
+| PHerc1447 | 16128 24297 | 70 | hand-made | 76,685 | 131.9 |
+| PHerc1545 | 13952 20961 | 22 | hand-made | 34,540 | 59.4 |
+| total | | | 7 official, 6 hand-made | 782,646 | 1,345.7 (~1,346) |
 The first slices below each reserved start are computed only because infer.py needs 128-aligned bounds; they are not
 reserved. With --workers 4 the dry run prints ~336 h per worker.
 
-## Umbilicus (docs/umbilicus_check.md, docs/umbilicus_core_vs_official.json, docs/umbilicus_core_reserved.json, docs/umb_check_<scroll>.png)
+## Umbilicus (docs/umbilicus_check.md, docs/umbilicus_core_vs_official.json, docs/umbilicus_core_reserved.json, docs/umb_check_<scroll>.png, docs/umbilicus_handmade_tests.json, docs/umbilicus_side_check.json, docs/umb_handmade_check.png)
 The umbilicus only decides which side of a predicted sheet is the recto; where it is wrong, the sheet is read from behind.
 - **Which file each run uses.** The reserved runs use the organisers' file (data/umb/official/) for PHerc0125, 0211, 0358,
-  0800, 0813, 0826 and 1203. For the six reserved scrolls without one, PHerc0191, 0257, 0268, 1218, 1447 and 1545, they use
-  our CT-only estimate python -m ink3d.umbilicus --method core (data/umb/estimated_core/; data/reserved_manifest.json,
-  "umbilicus_kind": "estimated_core"; the dry run prints a WARNING for each). The benchmarks keep the legacy estimate
-  (--method legacy, the tool's default: data/umb/estimated/PHerc1447.json, bench/umb0841.json for PHerc0841, and the clean
-  run's own estimate for PHerc0846A), so no benchmark number changed. PHerc1447 is in both: its benchmark windows (below
-  the reserved third) are read with the legacy file, its reserved run with the core file.
+  0800, 0813, 0826 and 1203. The six reserved scrolls without one, PHerc0191, 0257, 0268, 1218, 1447 and 1545, use hand-made
+  files by Aleksei Drobkov (data/umb/handmade/, github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici @ de7642a, MIT,
+  unmodified; data/reserved_manifest.json, "umbilicus_kind": "hand-made (Drobkov)"). They are not official files. One rule for
+  all 13 scrolls; nothing else depends on the scroll. The benchmarks keep our legacy estimate (--method legacy, the tool's
+  default: data/umb/estimated/PHerc1447.json, bench/umb0841.json for PHerc0841, and the clean run's own estimate for
+  PHerc0846A), so no benchmark number changed. PHerc1447 is in both: its benchmark windows (below the reserved third) are read
+  with the legacy file, its reserved run with the hand-made one.
+- **Checks of the hand-made files** (docs/umbilicus_check.md, section 7; docs/umbilicus_handmade_tests.json,
+  docs/umbilicus_side_check.json; runs ves-rel7-2 and -3). On two labelled PHerc1447 meshes they give the right side at 0.993 /
+  0.992 of the points (core 0.990 / 0.989, legacy 0.981 / 0.982). AUC on the PHerc1447 point sets, hand-made against legacy, point / ±4: windows
+  0.788 / 0.821 against 0.786 / 0.815, tiles 0.656 / 0.654 against 0.655 / 0.653. Inside the reserved thirds, without labels, the
+  papyrus body lies behind the predicted recto face slightly more often with the hand-made than with the core axis on all six scrolls;
+  where the two disagree (2–10 % of the voxels) the hand-made side wins clearly on PHerc0268, 1447 and 1545 in two random draws and on
+  PHerc1218 in one of them, and is undecided on PHerc0191 and PHerc0257. The measure is weak on whole sections (0.52–0.56, 0.5 = no information), also with official files.
+- **PHerc0268 has two winding centres** between z 4,992 and 6,352 (the author's note), below the reserved third. In the reserved
+  third his file has one, and infer.py uses it. Below z 6,352 our single centre is wrong for the papyrus round the lower centre;
+  no judged region lies there.
+- **More than one centre inside a reserved third** (the author's notes; docs/umbilicus_check.md, section 7): PHerc0800 has three on
+  z 18,260–18,632, where the axis doubles back, and PHerc1447 perhaps two near z 20,632–20,672. The files hold one line, so papyrus
+  round the other centres there may be read from behind.
+- **Above a file's last point** the axis is held: the last 1,264 slices of PHerc0268, 1,232 of PHerc1447, 1,182 of PHerc1218, 631 of
+  PHerc0257, 360 of PHerc1545, 136 of PHerc0191 (official files: 128–1,289).
+- **Our estimate, core, is no longer used by any run of the entry.** The next points describe it; it is a fallback for scrolls
+  with neither kind of file.
 - **What core does** (ink3d/umbilicus.py): per slice the centre of the papyrus core (the centroid of the section pixels
   deeper than half the maximum distance to the section edge); slices whose section is under half the median area (scroll
   ends, broken-off fragments) carry the nearest trusted estimate; robust smoothing along z. Its settings were chosen on 12
   published umbilici, z below the reserved thirds only, including the 7 official files below, so the comparison with them
   is in-sample. It is the "improved umbilicus estimator" of the second benchmark: as a change to the benchmark runs it
   failed the rule written before scoring (PHerc0846A +0.055 ±4 / +0.023 point with argus-v3, PHerc1447 w060 −0.024;
-  docs/second_benchmark.md), which is why the benchmarks keep legacy. We use it for the reserved runs because it agrees
-  better with the official files, a test that involves no ink labels.
+  docs/second_benchmark.md), which is why the benchmarks keep legacy. It gave the recto side of the six scrolls until 22.12.2026.
 - **Against the 7 official files of reserved scrolls**, z below the reserved third only (release run ves-rel6-2,
   docs/umbilicus_core_vs_official.json): the recto side agrees on 0.955 of the coherent papyrus pixels on average (worst
   scroll PHerc0813 0.905; mean over scrolls of the 10th percentile over slices 0.904) against 0.928 for legacy (worst
@@ -363,9 +387,8 @@ The umbilicus only decides which side of a predicted sheet is the recto; where i
   lie 232–588 (1218) and 57–709 (1447) voxels apart, both inside the papyrus, and the CT does not show which one is right.
   The top slice of PHerc0257 (z 18,347) holds only a small fragment, and those of PHerc0268 (z 14,420), 1218 (z 22,601)
   and 1447 (z 23,622) show the mount or loose fragments rather than the scroll; the distances there mean nothing.
-- **Hand-made axes exist for all six scrolls** (Aleksei Drobkov, github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici, MIT).
-  We found them after the release runs. Core lies a median 2.57 mm from them (legacy 5.27 mm; docs/umbilicus_check.md, section 6).
-  We recommend them over our estimate: put one at data/umb/official/<scroll>.json and run python3 bench/reserved_manifest.py build.
+- **Distance to the hand-made axes**: core lies a median 2.57 mm from them (legacy 5.27 mm), inside the reserved thirds 4.29 mm
+  (docs/umbilicus_check.md, section 6).
 
 ## Limits
 - No legible text: our column renders show blurred letter shapes where 2D readers on a mesh show text. We show nothing
@@ -376,9 +399,9 @@ The umbilicus only decides which side of a predicted sheet is the recto; where i
   were blank). Nothing was tuned on them, the 2D readers showed no text there either, and no image of them is published.
   These runs used the argus-v3 reader of that time.
 - Tightly packed papyrus: on PHerc0846A the predicted sheets miss the labelled sheet; near chance there.
-- The recto side depends on the umbilicus. 7 of the 13 reserved scrolls have an official file; the other 6 run with our
-  CT-only core estimate, which on PHerc1545 is visibly better than the legacy one but on the crushed PHerc1447 and
-  PHerc1218 cannot be checked from the CT ("Umbilicus" above). Where the side is wrong, sheets are read from behind.
+- The recto side depends on the umbilicus. 7 of the 13 reserved scrolls have an official file, the other 6 a hand-made one
+  ("Umbilicus" above). Where
+  papyrus is folded back on itself, no single centre line can be right on both layers, whoever draws it. Where the side is wrong, sheets are read from behind.
 - The remaining loss on #2877 is mostly geometry: on the Dec 14 version (argus-v3), 8 % of #2877 label points had no sheet
   within 6 voxels (AUC ~0.55 there), and where the sheet sat on the mesh argus-v3 read our charts at 0.87–0.89 against
   0.94–0.96 on the mesh render (docs/gap_2877.json: development diagnostics, dev/diag_gap.py, not regenerated by the
@@ -398,8 +421,8 @@ The umbilicus only decides which side of a predicted sheet is the recto; where i
   50/50 with argus-v3: +0.011 (±4) / +0.008 (point) on the 1447 windows; below the +0.02 we required, not used.
 - The improved umbilicus estimator: official-file agreement 0.946 → 0.966 on 12 published umbilici, 846A label tiles
   9 → 25 of 28 right; failed its rule on the second benchmark (docs/umbilicus_check.md, docs/second_benchmark.md), so the
-  benchmarks do not use it. It is now ink3d.umbilicus --method core, used only for the reserved runs of the six scrolls
-  without an official file ("Umbilicus" above; on the 7 official files of reserved scrolls 0.928 → 0.955 in release run
+  benchmarks do not use it. It is now ink3d.umbilicus --method core; the reserved runs of the six scrolls without an official
+  file used it until 22.12.2026 ("Umbilicus" above; on the 7 official files of reserved scrolls 0.928 → 0.955 in release run
   ves-rel6-2).
 - The entry's reader was argus-v3 until 20.12.2026 (mode quality, briefly mode fast on 19.12.2026; now the alternative
   modes alt_argus and alt_argus_fast); the switch to
@@ -418,7 +441,7 @@ The umbilicus only decides which side of a predicted sheet is the recto; where i
   exception.
 - **Training data:** we train nothing, so there is no training-data list of our own; the models' own training data and
   the reserved-region check of the surface model's training windows (docs/atlas_windows_reserved_check.json) are in
-  TRAINING_DATA.md. The entry's reader, reader-v3, is named on the prize page.
+  TRAINING_DATA.md; reader-v3's 99 training entries with volume and box: docs/third_party/reader-v3_training_regions.csv. The entry's reader, reader-v3, is named on the prize page.
 - **Same code, weights and settings on every scroll.** Weights are read offline at pinned, checksummed revisions. They
   are fetched from their owners' Hugging Face repositories at build time (sha256 in docs/weights_sha256.txt; argus-v3 only
   for an image built with --build-arg WITH_ARGUS=1, for the alternative modes); the MIT ones can be mirrored with the release if the organisers prefer, the

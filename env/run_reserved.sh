@@ -25,16 +25,15 @@
 #                sudo); direct (default inside the image): "python -m ink3d.infer ..." in this tree.
 #   --out DIR    output directory (default ./reserved_out on a host, /out/reserved in the image)
 #   -- ARGS      passed on to infer.py (e.g. -- --acc-ram-gb 8 on a host with less RAM; same value for every worker)
-# Umbilicus: official files where the organisers published one, else the CT-only estimate of python -m ink3d.umbilicus
-# --method core (data/umb/estimated_core/, marked "estimated_core"; a WARNING with its fit spread is printed for each);
-# replace the estimate by an official file when one exists (data/umb/official/<scroll>.json, then python3
-# bench/reserved_manifest.py build). Cost: ~1,350 L40S-hours for all 13 with the single pass (see the dry run; the block
-# schedule --no-single-pass needs x1.95); split with --workers / --worker. Resources per worker: one GPU (one crop at a
-# time), --acc-ram-gb of RAM (default 16) and scratch disk under OUT/<scroll>.zarr/ink3d_sp (ink3d/infer.py, "Single pass").
+# Umbilicus: the organisers' file where they published one (data/umb/official/), else the hand-made file by Aleksei Drobkov
+# (data/umb/handmade/, MIT, "hand-made (Drobkov)"; not official); the same rule for every scroll, nothing to choose.
+# Cost: ~1,350 L40S-hours for all 13 with the single pass (see the dry run; the block schedule --no-single-pass needs
+# x1.95); split with --workers / --worker. Resources per worker: one GPU (one crop at a time), --acc-ram-gb of RAM
+# (default 16) and scratch disk under OUT/<scroll>.zarr/ink3d_sp (ink3d/infer.py, "Single pass").
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 PY=$(command -v python3 || command -v python) || { echo "env/run_reserved.sh needs python3"; exit 2; }
-usage() { sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 TARGET=""; WORKERS=1; WORKER=""; DRY=0; OUT=""; RUNNER=""; GPUS=""; IMAGE=${IMAGE:-ink3d}; REMOTE=--remote; EXTRA=()
 while [ $# -gt 0 ]; do
   case $1 in
@@ -96,17 +95,14 @@ cmd_for() {  # $1 scroll $2 volume $3 umbilicus $4 z0 $5 z1 $6 worker $7 gpu
   fi
 }
 
-N=0; TOTC=0; FAIL=0; NEST=0
-while IFS=$'\t' read -r tag s vol umb z0 z1 crops hours kind below spread nhigh nsl; do
+N=0; TOTC=0; FAIL=0; NHAND=0
+while IFS=$'\t' read -r tag s vol umb z0 z1 crops hours kind below; do
   [ "$tag" = ROW ] || continue
   N=$((N + 1)); TOTC=$((TOTC + crops))
   per=$("$PY" -c "print(f'{$hours / $WORKERS:.1f}')")
   echo
   echo "== $s: $kind umbilicus $umb; --zroi $z0 $z1 ($((z1 - z0)) slices; reserved from z $((z0 + below)), the first $below below it are not reserved); $crops crops; ~$hours L40S-h (~$per h per worker with $WORKERS)"
-  if [ "$kind" != official ]; then
-    NEST=$((NEST + 1))
-    echo "   WARNING: $s has no official umbilicus: the recto side comes from a CT-only estimate ($umb, python -m ink3d.umbilicus --method core); median fit spread over this z range $spread level-0 voxels, $nhigh of $nsl slices above 700 (docs/umbilicus_core_reserved.json, hand check docs/umb_check_$s.png). Use an official umbilicus file if one exists (data/umb/official/$s.json, then python3 bench/reserved_manifest.py build)."
-  fi
+  [ "$kind" = official ] || NHAND=$((NHAND + 1))
   echo "   volume $vol"
   PIDS=(); k=0
   for i in $MINE; do
@@ -137,6 +133,6 @@ TOTH=$("$PY" -c "print(f'{$TOTC * 6.19 / 3600:,.0f}')")
 PERW=$("$PY" -c "print(f'{$TOTC * 6.19 / 3600 / $WORKERS:,.0f}')")
 echo
 echo "TOTAL $N scroll(s), $TOTC crops, ~$TOTH L40S-hours (single pass: each crop of the grid once, x 6.19 s; ~$PERW h per worker with $WORKERS)"
-[ $NEST = 0 ] || echo "WARNING: $NEST scroll(s) run with a CT-only umbilicus estimate (estimated_core; see the WARNING lines above)"
+echo "Umbilicus: $((N - NHAND)) official, $NHAND hand-made (Drobkov)"
 if [ $DRY = 1 ]; then echo "DRY RUN OK: $N scroll(s) checked, commands above (nothing computed)"; exit 0; fi
 if [ $FAIL = 0 ]; then echo "RESERVED RUN DONE: $N scroll(s), outputs in $OUT"; else echo "RESERVED RUN: some workers failed (see above)"; exit 1; fi

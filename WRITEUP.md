@@ -68,18 +68,19 @@ whole PHerc0211 cross-section, one worker killed and resumed; APPENDIX.md), a re
   recto as ink against 17 % for reader-v3 in 2D on the mesh (docs/negative_control.json). The outward slab that raises the
   recto AUC also raises the bleed; a variant that stops the slab at the sheet's own papyrus (CT gate, ink3d/incrop.py)
   scored lower on #2877 in development and is not offered.
-- **Umbilicus**: the recto side depends on it. The reserved runs use the official file for 7 scrolls (PHerc0125, 0211,
-  0358, 0800, 0813, 0826, 1203) and our CT-only estimate (--method core, data/umb/estimated_core/) for the 6 without one
-  (PHerc0191, 0257, 0268, 1218, 1447, 1545); the benchmarks keep the legacy estimate. Below the reserved thirds core agrees
-  with the 7 official files on 0.955 of the papyrus (worst scroll 0.905; legacy 0.928 / 0.859;
-  docs/umbilicus_core_vs_official.json). Inside the reserved thirds its fit spread is above the warning level on 4 of 26
-  slices (PHerc0191) up to 22 of 27 (PHerc1545), and the two estimates give a different recto side on 1–15 % of the
-  papyrus on average (docs/umbilicus_core_reserved.json). In the hand-check images (docs/umb_check_<scroll>.png) core is
-  visibly better on PHerc1545, where legacy sits at the edge of the section on the lowest slices; on the crushed PHerc1447
-  and PHerc1218 the two centres lie up to 709 and 588 voxels apart inside the papyrus, and the CT does not show which one
-  is right. Hand-made axes by Aleksei Drobkov (MIT, github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici) exist for all six;
-  we found them after our runs. Core lies a median 2.57 mm from them (legacy 5.27 mm), 6.8 mm inside the reserved third of
-  PHerc1447. **We recommend them over our estimate**; how to switch: docs/umbilicus_check.md, section 6.
+- **Umbilicus**: the recto side depends on it. The reserved runs use the organisers' file for 7 scrolls (PHerc0125, 0211,
+  0358, 0800, 0813, 0826, 1203) and hand-made files by Aleksei Drobkov for the 6 without one (PHerc0191, 0257, 0268, 1218,
+  1447, 1545; data/umb/handmade/, MIT, github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici). The benchmarks keep our older
+  estimate. On labelled meshes of PHerc1447 (below the reserved third) the hand-made file gives the right side at 0.993 /
+  0.992 of the points (our estimates 0.981–0.990) and the same ink AUC (4 windows 0.788 / 0.821 against 0.786 / 0.815). Inside
+  the reserved thirds, without labels, we have only a weak check; it never favours our estimate, which gave another side on
+  2–10 % of the papyrus voxels. Where papyrus is folded back on itself, no single centre line can be right on both layers. On
+  PHerc0268 the author marks two winding centres between z 4,992 and 6,352, below the reserved third (z 9,888 up), where his
+  file has one centre; our input is that one. Inside a reserved third he marks three centres on PHerc0800 (z 18,260–18,632, the
+  organisers' file, an earlier copy of his, follows one) and suspects a second on PHerc1447 (z 20,632–20,672). Earlier versions of five of his six files failed an outside
+  review and were re-worked. Above the last point of each hand-made file the axis is held there (the last
+  1,264 slices of PHerc0268, 136–1,232 on the others; mostly mount and loose fragments). Details: docs/umbilicus_check.md,
+  section 7.
 - **Cost**: ~1,350 L40S-hours for all 13 reserved thirds (782,646 crops, each computed once, × 6.19 s;
   docs/reserved_dry_run.txt). Tested on NVIDIA L40S (46 GB) only: the reproduction, the second benchmark, the GPU tests
   (docs/gpu_tests.txt), a 4-GPU cross-section run and a whole #2877 segment on 3 GPUs.
@@ -119,11 +120,10 @@ start and are not reserved) to the end of the volume. Every command runs the ent
 worker is restarted with the same command and continues from its last checkpoint (every 600 s) without adding a crop
 twice. The dry run, also part of the one-command reproduction, checks the manifest against ink3d/reserved.json, the alignment, the umbilicus files, the crop size and the
 volumes' shapes: 13 scrolls, 782,646 crops, ~1,346 L40S-hours (docs/reserved_dry_run.txt); a failed dry run fails the
-reproduction. Six scrolls have no official umbilicus and use our CT-only estimate (python -m ink3d.umbilicus --method core,
-data/umb/estimated_core/; PHerc0191, 0257, 0268, 1218, 1447, 1545; the dry run prints a WARNING for each); replace it
-with a hand-made axis (docs/umbilicus_check.md, section 6): data/umb/official/<scroll>.json, then python3 bench/reserved_manifest.py build.
+reproduction. The umbilicus file is the organisers' where there is one, else the hand-made one (one rule for all 13 scrolls; the
+dry run names the kind for each).
 
 ## Credits
 Grudgeboy/incrop-3d-ink (MIT) for the surface and sheet code; ScrollPrize villa (MIT); reader-v3 (Domenico Russo, MIT);
 argus-v3 (MIT; alternative modes only); atlas-mini-h-allowed (MIT) and the ATLAS-15k dataset; DINOvol (Vesuvius Challenge); PHerc1447 labels and
-v8-in (YoussefMoNader); the hand-made umbilici of PHerc0358, 0800, 0813 and 1203 (Aleksei Drobkov, MIT); PHerc0846A labels and meshes (Jeff and David Chen, HercUeNet).
+v8-in (YoussefMoNader); the hand-made umbilici of PHerc0191, 0257, 0268, 0358, 0800, 0813, 1203, 1218, 1447 and 1545 (Aleksei Drobkov, MIT); PHerc0846A labels and meshes (Jeff and David Chen, HercUeNet).

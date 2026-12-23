@@ -2,8 +2,7 @@
 
   python docs/umbilicus_handmade_check.py HAND_DIR REPO PHerc0191 PHerc0257 PHerc0268 PHerc1218 PHerc1447 PHerc1545
 
-HAND_DIR holds <scroll>.json files, the <scroll>_umbilicus.json of github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici
-(MIT; not shipped here), and optionally PHerc1218_dopico.json (Iyan Dopico's axis, as collected in the Hugging Face dataset
+HAND_DIR holds <scroll>.json files: data/umb/handmade/ (github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici, MIT), and optionally PHerc1218_dopico.json (Iyan Dopico's axis, as collected in the Hugging Face dataset
 SharpMeow/vesuvius-center-lines). Slices every 128 level-0 z where all three axes have points; median distance in mm, over
 all of them and over those in the reserved third. Result of 22.12.2026: docs/umbilicus_handmade.txt.
 """

@@ -29,7 +29,7 @@ GPU tests (pytest tests, INK3D_REQUIRE_GPU=1) on GPU 0 meanwhile (docs/gpu_tests
 records the zarr's mode (zarr_ink3d_attrs).
 REL6 (commit R6: infer.py --seamless runs as an exact single pass by default (ink3d/single_pass.py: every crop of the grid
 once, bit-identical to the block schedule --no-single-pass), python -m ink3d.umbilicus --method core and its estimates for
-the 6 reserved scrolls without an official umbilicus (data/umb/estimated_core/, used by data/reserved_manifest.json), a
+the 6 reserved scrolls without an official umbilicus (data/umb/estimated_core/, used by data/reserved_manifest.json until REL7), a
 failed reserved dry run fails the repro): rel6_job_1.sh = default build, env/run_reserved.sh all --dry-run in the image,
 one-command repro (must print REPRO PASS 12/12). rel6_job_1b.sh = default build, GPU tests (docs/gpu_tests.txt) and, on a
 640^3 #2877 bbox, the block schedule vs the single pass and --near-points vs the full run (bench/check_single_pass.py ->
@@ -37,3 +37,9 @@ docs/single_pass_check.json). rel6_job_3.sh = default build on a 4-GPU machine: 
 whole #2877 w00 segment through infer.py (single pass, --worker i --workers 3 on GPUs 1-3, --near-points of the mesh) +
 bench/render_seg.py --from-zarr -> docs/fig_0841_w00_infer.png. The umbilicus work (CPU, run ves-rel6-2) ran the
 commands in bench/umb_core.py and bench/umb_calib.py on level-3 stacks fetched by bench/umb_fetch.py.
+REL7 (hand-made umbilici, data/umb/handmade/, for the six reserved scrolls without an official file; the inference code is that of
+REL6): rel7_job_1.sh = default build, reserved dry run in the image, one-command repro (REPRO PASS 12/12). rel7_job_2.sh = default
+build, env/run_reserved.sh on a thin slab of each of the six scrolls (rel7_box.py picks the box, rel7_slabcmp.py compares with the
+same box read with data/umb/estimated_core/); beside it on the same machine rel7_job_2_side.sh and rel7_job_2_controls.sh
+(docs/umbilicus_side_check.py) and rel7_job_2_agree.sh (bench/umb_core.py reserved-agree, docs/umb_handmade_check.png).
+rel7_job_3.sh = the PHerc1447 point sets of the second benchmark with the hand-made file.
